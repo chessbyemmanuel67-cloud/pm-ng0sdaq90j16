@@ -668,7 +668,7 @@ html.fit,html.fit body{height:100%;overflow:hidden}
   /* iPad: right after a tap the browser says the finger "left" (pointerout/leave). Charts read that as the mouse moving away
      and hide the detail at once, so touch leave/out never reaches them; we close details ourselves on the next tap. */
   ["pointerout","pointerleave","pointercancel"].forEach(t=>addEventListener(t,e=>{if(isTouch(e))e.stopImmediatePropagation()},true));
-  addEventListener("pointerdown",e=>{if(!isTouch(e))return;down=true;x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
+  addEventListener("pointerdown",e=>{if(!isTouch(e))return;down=true;x0=e.clientX;y0=e.clientY;t0=Date.now();ripple(x0,y0)},true);
   const tap=(x,y)=>{
     const el=D.elementFromPoint(x,y);if(!el)return;
     const same=last&&last.el===el;off();if(same)return;
@@ -677,9 +677,15 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     last={el,x,y}};
   addEventListener("pointerup",e=>{if(!isTouch(e)||!down)return;down=false;
     if(Math.hypot(e.clientX-x0,e.clientY-y0)>12||Date.now()-t0>700)return;
-    const x=e.clientX,y=e.clientY;setTimeout(()=>tap(x,y),40)},true);
-  /* older iPad webviews without touch pointer events: fall back to touchend */
-  if(!window.PointerEvent)addEventListener("touchend",e=>{const t=e.changedTouches[0];if(t)setTimeout(()=>tap(t.clientX,t.clientY),40)},true);
+    const x=e.clientX,y=e.clientY;lastTap=Date.now();setTimeout(()=>tap(x,y),40)},true);
+  /* touch events too (some app webviews report finger taps oddly); one tap is handled once */
+  let tx0=0,ty0=0,tt0=0,lastTap=0;
+  addEventListener("touchstart",e=>{const t=e.touches[0];if(t){tx0=t.clientX;ty0=t.clientY;tt0=Date.now();ripple(tx0,ty0)}},{capture:true,passive:true});
+  addEventListener("touchend",e=>{const t=e.changedTouches[0];if(!t||Math.hypot(t.clientX-tx0,t.clientY-ty0)>12||Date.now()-tt0>700)return;
+    const x=t.clientX,y=t.clientY;setTimeout(()=>{if(Date.now()-lastTap>250)tap(x,y)},60)},{capture:true,passive:true});
+  /* a soft gold ripple where the finger lands: a tap feels like a click */
+  const rs=D.createElement("style");rs.textContent=".tapr{position:fixed;z-index:99999;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,200,120,.55),rgba(255,140,70,.18) 60%,transparent 70%);animation:tapr .55s cubic-bezier(.22,1,.36,1) forwards}@keyframes tapr{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}";D.head.appendChild(rs);
+  let lastR=0;function ripple(x,y){if(Date.now()-lastR<120)return;lastR=Date.now();const r=D.createElement("i");r.className="tapr";r.style.left=x+"px";r.style.top=y+"px";D.body.appendChild(r);setTimeout(()=>r.remove(),600)}
   addEventListener("scroll",off,true);
 })();
 </script>
