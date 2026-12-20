@@ -358,13 +358,16 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 .fdesc span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fdesc.none{display:none}
 .fdesc.swap span{animation:fdin .35s var(--ease,ease) both}@keyframes fdin{from{opacity:0;transform:translateY(3px)}}
+/* inside the iPad app the app bar already names the page: drop the repeated logo + title, keep the tabs and clock */
+.inapp .top .brand,.inapp .fbrand{display:none!important}
+.inapp .fbar{justify-content:space-between}
 </style><script>/* fit mode pager: groups every [data-tab] block into one view per tab, so the whole dashboard
    fits Notion's frame with no dragging. Tap a tab, swipe, or press the arrow keys. */
 (function(){
   const blocks=[...document.querySelectorAll("[data-tab]")];
   if(!blocks.length)return;
   const D=document,R=D.documentElement,B=D.body;
-  R.classList.add("fit");
+  R.classList.add("fit");if(/[?&]app=1/.test(location.search))R.classList.add("inapp");
   const main=D.querySelector(".wrap");main.classList.add("fmain");
   let names=[...new Set(blocks.map(b=>b.dataset.tab))];
   if(B.dataset.forder)names=B.dataset.forder.split("|").filter(n=>names.includes(n));
