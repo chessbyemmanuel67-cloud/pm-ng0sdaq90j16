@@ -66,13 +66,13 @@ function go(i){if(i===cur)return;const f=frame(i);$("load").style.opacity=loaded
 function refresh(all){$("rf").classList.remove("spin");void $("rf").offsetWidth;$("rf").classList.add("spin");
   frames.forEach((f,j)=>{if(f&&(all||j===cur)){loadedAt[j]=0;f.src=P[j][2]+"?app=1&t="+Date.now()}});if(!all)$("load").style.opacity=1}
 $("rf").onclick=()=>refresh(false);
-/* coming back to the app after a while: fresh numbers (the dashboards update every 6 hours) */
+/* coming back to the app after a while: fresh numbers (the dashboards update at 06:30 and 19:30) */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&frames.some((f,j)=>f&&Date.now()-(loadedAt[j]||0)>20*60e3))refresh(true)});
 addEventListener("resize",()=>{const b=btns[cur];if(b){pill.style.transition="none";pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px";requestAnimationFrame(()=>pill.style.transition="")}});
-/* badge on Plan when something waits on you; red refresh button when numbers are over 8 hours old */
+/* badge on Plan when something waits on you; red refresh button when numbers are over 15 hours old */
 async function status(){try{const s=await (await fetch("status.json?t="+Date.now(),{cache:"no-store"})).json();
   const pb=btns[3];let bd=pb.querySelector(".bd");if(s.needs>0){if(!bd){bd=document.createElement("b");bd.className="bd";pb.appendChild(bd)}bd.textContent=s.needs;pb.title=(s.what||[]).join(" · ")}else if(bd)bd.remove();
-  const old=s.updated&&(Date.now()-new Date(s.updated))/36e5>8;$("rf").classList.toggle("old",!!old);$("rf").title=old?"Numbers are old: a refresh didn't finish":"Refresh"}catch(e){}}
+  const old=s.updated&&(Date.now()-new Date(s.updated))/36e5>15;$("rf").classList.toggle("old",!!old);$("rf").title=old?"Numbers are old: a refresh didn't finish":"Refresh"}catch(e){}}
 status();setInterval(status,10*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)status()});
 function placePill(){const b=btns[cur];if(!b||!b.offsetWidth)return;pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px"}
 if(window.ResizeObserver){const ro=new ResizeObserver(placePill);ro.observe(bar);btns.forEach(b=>ro.observe(b))}

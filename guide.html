@@ -300,15 +300,15 @@ html.fit,html.fit body{height:100%;overflow:hidden}
   addEventListener("scroll",off,true);
 })();
 
-/* old-numbers warning (owner 2026-12-20): the dashboards refresh every 6 hours. If the last refresh is more than
-   8 hours old (a refresh failed, e.g. Studio signed out), say so plainly instead of showing old numbers silently. */
+/* old-numbers warning (owner 2026-12-20): the dashboards refresh twice a day (06:30 + 19:30, gaps up to 13 h). If the last refresh is more than
+   15 hours old (a refresh failed, e.g. Studio signed out), say so plainly instead of showing old numbers silently. */
 (function(){
   const D=document;let up=null;try{up=typeof S!=="undefined"&&S.updated?new Date(S.updated):null}catch(e){}
   if(!up||isNaN(up))return;
   const st=D.createElement("style");st.textContent=".fstale{flex:none;display:flex;align-items:center;gap:8px;margin:-4px 2px -2px;padding:6px 11px;border-radius:10px;font-size:12px;line-height:1.35;color:#ffd5d0;background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.35)}.fstale i{flex:none;width:8px;height:8px;border-radius:50%;background:#ff5d6c;box-shadow:0 0 10px #ff5d6c;animation:fsp 1.6s ease-in-out infinite}@keyframes fsp{50%{opacity:.35}}";D.head.appendChild(st);
   let el=null;
   function check(){const h=(Date.now()-up)/36e5;
-    if(h<=8){if(el){el.remove();el=null}return}
+    if(h<=15){if(el){el.remove();el=null}return}
     if(!el){el=D.createElement("div");el.className="fstale";const anchor=D.querySelector(".fdesc")||D.querySelector(".fbar");if(!anchor)return;anchor.after(el)}
     const t=h<48?Math.round(h)+" hours":Math.round(h/24)+" days";
     el.innerHTML=`<i></i><span><b>Old numbers:</b> last updated ${t} ago. A refresh didn't finish; Claude retries at the next one.</span>`;
