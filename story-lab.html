@@ -288,5 +288,33 @@ html.fit,html.fit body{height:100%;overflow:hidden}
   addEventListener("load",()=>setTimeout(nudge,60));
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(refit);
 })();
+
+/* tap = hover on touch screens (owner 2026-12-20: "i cant hover on the tablet"). One layer for every dashboard:
+   - every CSS :hover rule gets a .tap-hov twin, and a tap puts .tap-hov on the tapped element and its parents;
+   - a tap also sends the pointer events that charts listen to (over/move), so their tooltips and highlights show;
+   - tapping somewhere else (or the same spot again) closes it: the old spot gets pointerleave/out. Swipes are ignored. */
+(function(){
+  const D=document;
+  const twin=list=>{for(const r of [...list]){try{
+    if(r.cssRules&&!r.selectorText)twin(r.cssRules);
+    else if(r.selectorText&&r.selectorText.includes(":hover")){
+      const sel=r.selectorText.split(",").filter(s=>s.includes(":hover")).map(s=>s.replace(/:hover/g,".tap-hov")).join(",");
+      const host=r.parentRule||r.parentStyleSheet;host.insertRule(`${sel}{${r.style.cssText}}`,(host.cssRules||[]).length)}}catch(e){}}};
+  const prep=()=>{for(const s of D.styleSheets){try{twin(s.cssRules)}catch(e){}}};
+  if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",prep);else prep();
+  let last=null,x0=0,y0=0,t0=0;
+  const chain=el=>{const a=[];for(let e=el;e&&e!==D.documentElement;e=e.parentElement)a.push(e);return a};
+  const fire=(el,type,x,y,bub)=>el.dispatchEvent(new PointerEvent(type,{bubbles:bub,cancelable:true,clientX:x,clientY:y,pointerId:7,pointerType:"mouse",isPrimary:true}));
+  const off=()=>{if(!last)return;chain(last.el).forEach(e=>{e.classList.remove("tap-hov");fire(e,"pointerleave",last.x,last.y,false)});fire(last.el,"pointerout",last.x,last.y,true);last=null};
+  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;x0=e.clientX;y0=e.clientY;t0=Date.now()},true);
+  addEventListener("pointerup",e=>{
+    if(e.pointerType==="mouse"||Math.hypot(e.clientX-x0,e.clientY-y0)>12||Date.now()-t0>700)return;
+    const el=D.elementFromPoint(e.clientX,e.clientY);if(!el)return;
+    const same=last&&last.el===el;off();if(same)return;
+    chain(el).forEach(c=>c.classList.add("tap-hov"));
+    fire(el,"pointerover",e.clientX,e.clientY,true);fire(el,"pointermove",e.clientX,e.clientY,true);
+    last={el,x:e.clientX,y:e.clientY}},true);
+  addEventListener("scroll",off,true);
+})();
 </script>
 </body></html>
