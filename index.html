@@ -35,6 +35,9 @@ main{position:relative;flex:1;min-height:0}
 main iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);opacity:0;visibility:hidden;transform:translateX(24px) scale(.99);transition:opacity .4s var(--ease),transform .6s var(--spring),visibility 0s .4s}
 main iframe.left{transform:translateX(-24px) scale(.99)}
 main iframe.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .6s var(--spring),visibility 0s}
+.pages button b.bd{position:absolute;top:3px;right:5px;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:linear-gradient(140deg,var(--gold),var(--ember));color:#1b0f05;font:800 10.5px/17px inherit;font-family:inherit;box-shadow:0 0 12px rgba(255,160,80,.8);animation:bdp 2s ease-in-out infinite}
+@keyframes bdp{50%{box-shadow:0 0 2px rgba(255,160,80,.4)}}
+.rf.old{color:#ff8b95;border-color:rgba(255,93,108,.5);box-shadow:0 0 14px -2px rgba(255,93,108,.6)}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;pointer-events:none;transition:opacity .3s}
 .load b{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.08);border-top-color:var(--gold);animation:spin .8s linear infinite;margin:0 auto 10px;display:block}
 @media (max-width:700px){.pages button i{display:none}.pages button{padding:10px 10px;font-size:13px}.logo{display:none}}
@@ -66,6 +69,11 @@ $("rf").onclick=()=>refresh(false);
 /* coming back to the app after a while: fresh numbers (the dashboards update every 6 hours) */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&frames.some((f,j)=>f&&Date.now()-(loadedAt[j]||0)>20*60e3))refresh(true)});
 addEventListener("resize",()=>{const b=btns[cur];if(b){pill.style.transition="none";pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px";requestAnimationFrame(()=>pill.style.transition="")}});
+/* badge on Plan when something waits on you; red refresh button when numbers are over 8 hours old */
+async function status(){try{const s=await (await fetch("status.json?t="+Date.now(),{cache:"no-store"})).json();
+  const pb=btns[3];let bd=pb.querySelector(".bd");if(s.needs>0){if(!bd){bd=document.createElement("b");bd.className="bd";pb.appendChild(bd)}bd.textContent=s.needs;pb.title=(s.what||[]).join(" · ")}else if(bd)bd.remove();
+  const old=s.updated&&(Date.now()-new Date(s.updated))/36e5>8;$("rf").classList.toggle("old",!!old);$("rf").title=old?"Numbers are old: a refresh didn't finish":"Refresh"}catch(e){}}
+status();setInterval(status,10*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)status()});
 let start=0;try{start=+localStorage.getItem("pm-page")||0}catch(e){}
 go(Math.min(start,P.length-1));
 </script>
