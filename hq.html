@@ -109,6 +109,12 @@ html,body{background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta San
 .mini.win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,15,.95) 0,rgba(7,9,15,.9) 50%,rgba(7,9,15,.55));border-radius:inherit}
 .mini.win>*{position:relative;z-index:1}
 .fire{color:var(--ember);font-weight:800}
+/* iPad / narrow: the climb card lays out side by side so Today fits without shrinking (owner 2026-12-20: "a bit squashed on my ipad") */
+@media (max-width:860px){.today>.tc:first-child{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:26px;padding:16px 20px 14px}
+ .today>.tc:first-child .eb{grid-column:1/-1;margin-bottom:6px}.today>.tc:first-child .goal{grid-row:2/4;padding:0;gap:16px}
+ .today>.tc:first-child .gproj{grid-column:2;align-self:end;margin:0 0 12px}.today>.tc:first-child .gbar{grid-column:2}
+ .gr{width:104px}.gr .in b{font-size:22px}.gv{font-size:23px}.today .tc{padding:16px 18px 14px}}
+.fit .feed{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
 @media (max-width:860px){.today{grid-template-columns:1fr 1fr}.today>.tc:first-child{grid-column:1/-1;min-height:0}.today .tc{min-height:0}.todo .td:nth-child(n+3){display:none}.nr:nth-child(n+4){display:none}.minis{display:none}}
 @media (max-width:600px){.today{grid-template-columns:1fr}}
 
@@ -309,7 +315,7 @@ html,body{background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta San
     <div class="reel freel" id="reel"></div>
   </div>
 
-  <div class="glass feed" data-tab="News" data-desc="The latest updates from Claude and the Kerno chat, newest first.">
+  <div class="glass feed" data-fill data-tab="News" data-desc="The latest updates from Claude and the Kerno chat, newest first.">
     <div class="h"><h4>Latest from Claude and Kerno</h4></div>
     <div class="tl" id="tl"></div>
     <div class="job">📤 <b>Your only job:</b> say yes to each finished Short in the Kerno chat. Kerno uploads each finished Short <b>unlisted</b> after your yes; you make it <b>Public</b> at its time (17:00 or 22:00).</div>
