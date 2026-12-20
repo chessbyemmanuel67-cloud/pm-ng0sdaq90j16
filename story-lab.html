@@ -241,14 +241,18 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 
   /* fit one view: zoom it down a little if it is taller than the frame; scroll only as a last resort */
   function fitView(v){
+    /* fit one view: shrink only as much as needed (zoom reflows the layout, so search for the biggest zoom that fits),
+       then let the biggest block grow so a taller frame never leaves a hole at the bottom; scroll only as a last resort */
     const fin=v.firstChild;v.classList.remove("spill");
     if(fin.classList.contains("ffill")){fin.style.zoom="";return}
-    fin.style.zoom="";const H=v.clientHeight;let h=fin.getBoundingClientRect().height;
-    if(h<=H+1)return;
-    let z=Math.max(.74,H/h);fin.style.zoom=z;
-    h=fin.getBoundingClientRect().height;
-    if(h>H+1&&z>.74){z=Math.max(.74,z*H/h);fin.style.zoom=z;h=fin.getBoundingClientRect().height}
-    if(h>H+1)v.classList.add("spill");
+    fin.style.zoom="";fin.style.height="";[...fin.children].forEach(c=>{c.style.flex="";c.style.minHeight=""});
+    const H=v.clientHeight;if(!H)return;
+    const hAt=z=>{fin.style.zoom=z===1?"":z;return fin.getBoundingClientRect().height};
+    let z=1,h=hAt(1);
+    if(h>H+1){let lo=.74,hi=1;if(hAt(lo)>H-2){z=lo}else{for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo}h=hAt(z)}
+    if(h>H+1){v.classList.add("spill");return}
+    if(h<H-24){const big=[...fin.children].sort((x,y)=>y.getBoundingClientRect().height-x.getBoundingClientRect().height)[0];
+      if(big){fin.style.height=(100/z)+"%";big.style.flex="1 1 auto";big.style.minHeight="0"}}
   }
   let cur=-1;
   function replay(v){v.querySelectorAll("*").forEach(el=>{const a=getComputedStyle(el).animationName;if(a&&a!=="none"&&/rise|slide|sl/.test(a)&&!/spin|ping|sheen|breathe/.test(a)){el.style.animation="none";void el.offsetWidth;el.style.animation=""}})}
@@ -260,7 +264,7 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     const b=btns[i];P.style.left=b.offsetLeft+"px";P.style.width=b.offsetWidth+"px";
     T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:quiet?"auto":"smooth"});
     {const sp=DS.querySelector("span"),t=DESC[names[i]]||"";DS.classList.toggle("none",!t);if(sp.textContent!==t){DS.classList.remove("swap");void DS.offsetWidth;sp.textContent=t;DS.title=t;DS.classList.add("swap")}}
-    cur=i;fitView(views[i]);reelsUpd();
+    cur=i;fitView(views[i]);reelsUpd();clearTimeout(go.t);go.t=setTimeout(()=>{fitView(views[i]);reelsUpd()},500);
     if(!quiet){replay(views[i]);views[i].querySelectorAll(".reveal").forEach(el=>el.classList.add("in"))}
     try{sessionStorage.setItem("ftab:"+location.pathname,i)}catch(e){}
   }

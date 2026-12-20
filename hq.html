@@ -62,11 +62,19 @@ html,body{background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta San
 .today{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px;margin-bottom:16px}
 .tc{padding:20px 22px 18px;display:flex;flex-direction:column;min-height:248px}
 .tc .eb{font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.goal{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center}
-.gr{position:relative;width:118px;height:118px}
-.gr svg{width:118px;height:118px;transform:rotate(-90deg)}
+.goal{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;flex:1;align-content:center;padding:4px 0 8px}
+.gr{position:relative;width:clamp(118px,14vw,140px);aspect-ratio:1}
+.gr svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.gr .gdot{fill:#fff;filter:drop-shadow(0 0 6px #7cc8ff) drop-shadow(0 0 2px #fff)}
+.gproj{margin:2px 0 14px}
+.gproj .tk{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:visible}
+.gproj .fl{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#5ef0b1,#7cc8ff);box-shadow:0 0 14px -2px rgba(94,240,177,.6);width:0;transition:width 1.6s var(--ease)}
+.gproj .pj{position:absolute;top:0;bottom:0;border-radius:0 99px 99px 0;background:linear-gradient(90deg,rgba(124,200,255,.42),rgba(124,200,255,.14));box-shadow:inset 0 0 0 1px rgba(124,200,255,.25);width:0;transition:width 1.6s .5s var(--ease)}
+.gproj .fg{position:absolute;right:-1px;top:-5px;bottom:-5px;width:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.gproj .lb{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.gproj .lb b{color:#e8ecf4;font-weight:700}
 .gr .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.gr .in b{font-size:24px;font-weight:800;letter-spacing:-.5px;display:block;line-height:1}
+.gr .in b{font-size:clamp(24px,2.3vw,28px);font-weight:800;letter-spacing:-.5px;display:block;line-height:1}
 .gr .in small{font-size:10.5px;color:var(--mute);letter-spacing:.4px}
 .gv{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.05;font-variant-numeric:tabular-nums}
 .gv small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:4px}
@@ -271,10 +279,11 @@ html,body{background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta San
   <div class="today" data-tab="Today" data-desc="Your quick check: how close we are to 10M engaged views, anything waiting for you, and the next posts.">
     <div class="glass tc"><div class="eb"><span>The climb</span><span id="gDays"></span></div>
       <div class="goal"><div class="gr"><svg viewBox="0 0 118 118"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#5ef0b1"/><stop offset="1" stop-color="#7cc8ff"/></linearGradient></defs>
-        <circle cx="59" cy="59" r="50" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/>
-        <circle id="gRing" cx="59" cy="59" r="50" stroke="url(#gg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" style="filter:drop-shadow(0 0 6px rgba(94,240,177,.55))"/></svg>
+        <circle cx="59" cy="59" r="50" stroke="rgba(255,255,255,.08)" stroke-width="9" fill="none"/>
+        <circle id="gRing" cx="59" cy="59" r="50" stroke="url(#gg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" style="filter:drop-shadow(0 0 6px rgba(94,240,177,.55))"/><circle id="gDot" class="gdot" cx="109" cy="59" r="4.2"/></svg>
         <div class="in"><div><b id="gPct">0%</b><small>of 10M</small></div></div></div>
         <div><div class="gv" id="gVal">0<small>engaged views</small></div><div id="gPill"></div></div></div>
+      <div class="gproj" id="gProj"></div>
       <div class="gbar" id="gBar"></div></div>
     <div class="glass tc"><div class="eb"><span>Needs you</span><span id="tdN"></span></div><div class="todo" id="todo"></div></div>
     <div class="glass tc"><div class="eb"><span>Next posts</span><span>SAST</span></div><div class="np" id="np"></div></div>
@@ -426,7 +435,11 @@ $("foot").textContent="Updated every morning from YouTube Studio and the Kerno c
  $("gBar").innerHTML=`<span>This week <b>${fK(M.pace7)}</b>/day</span><span>Need <b>${fK(M.need)}</b>/day</span><span style="color:${even?"var(--ice)":dl>0?"var(--mint)":"var(--gold)"}">${even?"● Level":dl>0?"▲ "+fK(dl)+" ahead":"▼ "+fK(-dl)+" short"}</span>`;
  const t0=performance.now()+83;(function f(n){const p=Math.min(Math.max((n-t0)/600,0),1),e=1-Math.pow(1-p,4);
   $("gVal").firstChild.nodeValue=Math.round(eng*e).toLocaleString("en");$("gPct").textContent=(pct*e).toFixed(1)+"%";
-  $("gRing").style.strokeDashoffset=314.2*(1-pct/100*e);if(p<1)requestAnimationFrame(f)})(t0);
+  $("gRing").style.strokeDashoffset=314.2*(1-pct/100*e);{const a=2*Math.PI*Math.min(pct,100)/100*e;$("gDot").setAttribute("cx",59+50*Math.cos(a));$("gDot").setAttribute("cy",59+50*Math.sin(a))}if(p<1)requestAnimationFrame(f)})(t0);
+ {const T=G.target||1e7,pace=M.pace7||0,proj=eng+pace*(M.days||0),hit=pace>0?Math.ceil((T-eng)/pace):0,hd=new Date(Date.now()+hit*864e5);
+  const w1=Math.min(eng/T*100,100),w2=Math.max(Math.min(proj/T*100,100)-w1,0);
+  $("gProj").innerHTML=`<div class="tk"><div class="pj" style="left:${w1}%"></div><div class="fl"></div><i class="fg" title="10M"></i></div><div class="lb"><span>Now <b>${fK(eng)}</b></span><span>${proj>=T?`At this pace <b style="color:var(--mint)">10M by ${hd.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</b>`:`At this pace <b style="color:var(--gold)">${fK(proj)}</b> by ${tgD.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`}</span><span>Goal <b>10M</b></span></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$("gProj").querySelector(".fl").style.width=w1+"%";$("gProj").querySelector(".pj").style.width=w2+"%"}))}
  /* needs you */
  const items=[];
  (S.ready||[]).forEach(r=>{if(r.scheduled)return;
@@ -580,14 +593,18 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 
   /* fit one view: zoom it down a little if it is taller than the frame; scroll only as a last resort */
   function fitView(v){
+    /* fit one view: shrink only as much as needed (zoom reflows the layout, so search for the biggest zoom that fits),
+       then let the biggest block grow so a taller frame never leaves a hole at the bottom; scroll only as a last resort */
     const fin=v.firstChild;v.classList.remove("spill");
     if(fin.classList.contains("ffill")){fin.style.zoom="";return}
-    fin.style.zoom="";const H=v.clientHeight;let h=fin.getBoundingClientRect().height;
-    if(h<=H+1)return;
-    let z=Math.max(.74,H/h);fin.style.zoom=z;
-    h=fin.getBoundingClientRect().height;
-    if(h>H+1&&z>.74){z=Math.max(.74,z*H/h);fin.style.zoom=z;h=fin.getBoundingClientRect().height}
-    if(h>H+1)v.classList.add("spill");
+    fin.style.zoom="";fin.style.height="";[...fin.children].forEach(c=>{c.style.flex="";c.style.minHeight=""});
+    const H=v.clientHeight;if(!H)return;
+    const hAt=z=>{fin.style.zoom=z===1?"":z;return fin.getBoundingClientRect().height};
+    let z=1,h=hAt(1);
+    if(h>H+1){let lo=.74,hi=1;if(hAt(lo)>H-2){z=lo}else{for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo}h=hAt(z)}
+    if(h>H+1){v.classList.add("spill");return}
+    if(h<H-24){const big=[...fin.children].sort((x,y)=>y.getBoundingClientRect().height-x.getBoundingClientRect().height)[0];
+      if(big){fin.style.height=(100/z)+"%";big.style.flex="1 1 auto";big.style.minHeight="0"}}
   }
   let cur=-1;
   function replay(v){v.querySelectorAll("*").forEach(el=>{const a=getComputedStyle(el).animationName;if(a&&a!=="none"&&/rise|slide|sl/.test(a)&&!/spin|ping|sheen|breathe/.test(a)){el.style.animation="none";void el.offsetWidth;el.style.animation=""}})}
@@ -599,7 +616,7 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     const b=btns[i];P.style.left=b.offsetLeft+"px";P.style.width=b.offsetWidth+"px";
     T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:quiet?"auto":"smooth"});
     {const sp=DS.querySelector("span"),t=DESC[names[i]]||"";DS.classList.toggle("none",!t);if(sp.textContent!==t){DS.classList.remove("swap");void DS.offsetWidth;sp.textContent=t;DS.title=t;DS.classList.add("swap")}}
-    cur=i;fitView(views[i]);reelsUpd();
+    cur=i;fitView(views[i]);reelsUpd();clearTimeout(go.t);go.t=setTimeout(()=>{fitView(views[i]);reelsUpd()},500);
     if(!quiet){replay(views[i]);views[i].querySelectorAll(".reveal").forEach(el=>el.classList.add("in"))}
     try{sessionStorage.setItem("ftab:"+location.pathname,i)}catch(e){}
   }
