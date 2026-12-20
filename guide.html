@@ -213,6 +213,8 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     let z=1,h=hAt(1);
     if(h>H+1){let lo=.74,hi=1;if(hAt(lo)>H-2){z=lo}else{for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo}h=hAt(z)}
     if(h>H+1){v.classList.add("spill");return}
+    /* lots of spare height (iPad portrait, full-screen app): enlarge instead of stretching cards into empty boxes */
+    if(z===1&&h<H*.8){let lo=1,hi=1.45;if(hAt(hi)<=H-2)lo=hi;else for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo;h=hAt(z)}
     if(h<H-24){const big=[...fin.children].sort((x,y)=>y.getBoundingClientRect().height-x.getBoundingClientRect().height)[0];
       if(big){fin.style.height="100%";big.style.flex="1 1 auto";big.style.minHeight="0"}}
   }
