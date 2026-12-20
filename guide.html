@@ -208,14 +208,14 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     const fin=v.firstChild;v.classList.remove("spill");
     const H=v.clientHeight,W=v.clientWidth;if(!H)return;
     /* stretch-to-fill views: on a tall screen enlarge them (never narrower than 600 px of layout) instead of stretching */
-    if(fin.classList.contains("ffill")){const z=Math.min(1.4,H/600,W/600);fin.style.zoom=z>1.02?z:"";return}
+    if(fin.classList.contains("ffill")){const z=H<=600?1:Math.min(1.4,H/600,W/600);fin.style.zoom=z>1.02?z:"";return}
     fin.style.zoom="";fin.style.height="";[...fin.children].forEach(c=>{c.style.flex="";c.style.minHeight=""});
     const hAt=z=>{fin.style.zoom=z===1?"":z;return fin.getBoundingClientRect().height};
     let z=1,h=hAt(1);
     if(h>H+1){let lo=.74,hi=1;if(hAt(lo)>H-2){z=lo}else{for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo}h=hAt(z)}
     if(h>H+1){v.classList.add("spill");return}
     /* lots of spare height (iPad portrait, full-screen app): enlarge instead of stretching cards into empty boxes */
-    if(z===1&&h<H*.8){let lo=1,hi=Math.max(1,Math.min(1.45,W/600));if(hAt(hi)<=H-2)lo=hi;else for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo;h=hAt(z)}
+    if(z===1&&H>600&&h<H*.8){let lo=1,hi=Math.max(1,Math.min(1.45,W/600));if(hAt(hi)<=H-2)lo=hi;else for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo;h=hAt(z)}
     if(h<H-24){const big=[...fin.children].sort((x,y)=>y.getBoundingClientRect().height-x.getBoundingClientRect().height)[0];
       if(big){fin.style.height="100%";big.style.flex="1 1 auto";big.style.minHeight="0"}}
   }
