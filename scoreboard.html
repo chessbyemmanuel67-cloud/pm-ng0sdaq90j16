@@ -429,7 +429,7 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     const b=btns[i];P.style.left=b.offsetLeft+"px";P.style.width=b.offsetWidth+"px";
     T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:quiet?"auto":"smooth"});
     {const sp=DS.querySelector("span"),t=DESC[names[i]]||"";DS.classList.toggle("none",!t);if(sp.textContent!==t){DS.classList.remove("swap");void DS.offsetWidth;sp.textContent=t;DS.title=t;DS.classList.add("swap")}}
-    cur=i;fitView(views[i]);reelsUpd();clearTimeout(go.t);go.t=setTimeout(()=>{fitView(views[i]);reelsUpd()},500);
+    cur=i;fitView(views[i]);reelsUpd();(go.t||[]).forEach(clearTimeout);go.t=[500,1300].map(ms=>setTimeout(()=>{fitView(views[i]);reelsUpd()},ms));
     if(!quiet){replay(views[i]);views[i].querySelectorAll(".reveal").forEach(el=>el.classList.add("in"))}
     try{sessionStorage.setItem("ftab:"+location.pathname,i)}catch(e){}
   }
