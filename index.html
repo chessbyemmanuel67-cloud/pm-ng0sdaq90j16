@@ -1,1 +1,72 @@
-<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow,noarchive"><title>.</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Peak Mainz">
+<meta name="theme-color" content="#07090f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Peak Mainz HQ</title>
+<!-- iPad app (owner 2026-12-20): Notion's iPad app doesn't pass taps into embeds, so this home-screen app shows the
+     6 dashboards full screen. Each page loads once and stays loaded; switching is instant. Refreshes itself when reopened. -->
+<style>
+:root{--bg:#07090f;--ink:#f3f5fa;--mute:#8a93a8;--line:rgba(255,255,255,.08);--gold:#ffc46b;--ember:#ff7a45;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 "Plus Jakarta Sans","Inter",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+nav{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px 8px;background:linear-gradient(#0b0e18,#07090f);border-bottom:1px solid var(--line)}
+.logo{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),var(--ember));box-shadow:0 6px 22px -6px rgba(255,140,70,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+.logo svg{width:20px;height:20px}
+.pages{position:relative;flex:1;display:flex;gap:2px;padding:4px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pages button{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--mute);font:650 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:color .35s var(--ease)}
+.pages button i{font-style:normal;margin-right:6px}
+.pages button.on{color:#1b0f05}
+.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:10px;background:linear-gradient(140deg,var(--gold),var(--ember));box-shadow:0 6px 20px -6px rgba(255,140,70,.85);transition:left .55s var(--spring),width .55s var(--spring)}
+.rf{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--spring),color .3s}
+.rf svg{width:18px;height:18px}.rf.spin svg{animation:spin .9s var(--ease)}@keyframes spin{to{transform:rotate(360deg)}}
+.rf:active{transform:scale(.9)}
+main{position:relative;flex:1;min-height:0}
+main iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);opacity:0;visibility:hidden;transform:translateX(24px) scale(.99);transition:opacity .4s var(--ease),transform .6s var(--spring),visibility 0s .4s}
+main iframe.left{transform:translateX(-24px) scale(.99)}
+main iframe.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .6s var(--spring),visibility 0s}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;pointer-events:none;transition:opacity .3s}
+.load b{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.08);border-top-color:var(--gold);animation:spin .8s linear infinite;margin:0 auto 10px;display:block}
+@media (max-width:700px){.pages button i{display:none}.pages button{padding:10px 10px;font-size:13px}.logo{display:none}}
+</style></head><body>
+<div class="app">
+  <nav>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M2 20 9 7l4 7 2.5-4L22 20Z" fill="#1b0f05"/><path d="m9 7 1.6 3H7.4Z" fill="#fff" opacity=".9"/></svg></div>
+    <div class="pages" id="pages"><span class="pill" id="pill"></span></div>
+    <button class="rf" id="rf" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+  </nav>
+  <main id="main"><div class="load" id="load"><div><b></b>Loading</div></div></main>
+</div>
+<script>
+const P=[["HQ","⛰️","hq.html"],["Report","📊","report.html"],["Scoreboard","🏆","scoreboard.html"],["Plan","🎯","plan.html"],["Story Lab","🎞️","story-lab.html"],["Guide","🧭","guide.html"]];
+const $=id=>document.getElementById(id),bar=$("pages"),pill=$("pill"),main=$("main");
+const btns=P.map(([n,ic],i)=>{const b=document.createElement("button");b.innerHTML=`<i>${ic}</i>${n}`;b.onclick=()=>go(i);bar.appendChild(b);return b});
+const frames=[];let cur=-1,loadedAt=[];
+function frame(i){if(frames[i])return frames[i];const f=document.createElement("iframe");f.title=P[i][0];f.src=P[i][2]+"?app=1&t="+Date.now();
+  f.onload=()=>{loadedAt[i]=Date.now();if(i===cur)$("load").style.opacity=0};main.appendChild(f);return frames[i]=f}
+function go(i){if(i===cur)return;const f=frame(i);$("load").style.opacity=loadedAt[i]?0:1;
+  frames.forEach((g,j)=>{if(!g)return;g.classList.toggle("on",j===i);g.classList.toggle("left",j<i)});
+  btns.forEach((b,j)=>b.classList.toggle("on",j===i));const b=btns[i];pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px";
+  bar.scrollTo({left:b.offsetLeft-bar.clientWidth/2+b.offsetWidth/2,behavior:"smooth"});cur=i;try{localStorage.setItem("pm-page",i)}catch(e){}
+  /* load the rest quietly in the background so later switches are instant */
+  setTimeout(()=>P.forEach((_,j)=>frame(j)),900)}
+function refresh(all){$("rf").classList.remove("spin");void $("rf").offsetWidth;$("rf").classList.add("spin");
+  frames.forEach((f,j)=>{if(f&&(all||j===cur)){loadedAt[j]=0;f.src=P[j][2]+"?app=1&t="+Date.now()}});if(!all)$("load").style.opacity=1}
+$("rf").onclick=()=>refresh(false);
+/* coming back to the app after a while: fresh numbers (the dashboards update every 6 hours) */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&frames.some((f,j)=>f&&Date.now()-(loadedAt[j]||0)>20*60e3))refresh(true)});
+addEventListener("resize",()=>{const b=btns[cur];if(b){pill.style.transition="none";pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px";requestAnimationFrame(()=>pill.style.transition="")}});
+let start=0;try{start=+localStorage.getItem("pm-page")||0}catch(e){}
+go(Math.min(start,P.length-1));
+</script>
+</body></html>
