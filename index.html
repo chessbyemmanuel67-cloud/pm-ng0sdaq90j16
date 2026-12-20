@@ -59,7 +59,7 @@ function frame(i){if(frames[i])return frames[i];const f=document.createElement("
   f.onload=()=>{loadedAt[i]=Date.now();if(i===cur)$("load").style.opacity=0};main.appendChild(f);return frames[i]=f}
 function go(i){if(i===cur)return;const f=frame(i);$("load").style.opacity=loadedAt[i]?0:1;
   frames.forEach((g,j)=>{if(!g)return;g.classList.toggle("on",j===i);g.classList.toggle("left",j<i)});
-  btns.forEach((b,j)=>b.classList.toggle("on",j===i));const b=btns[i];pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px";
+  btns.forEach((b,j)=>b.classList.toggle("on",j===i));const b=btns[i];cur=i;placePill();
   bar.scrollTo({left:b.offsetLeft-bar.clientWidth/2+b.offsetWidth/2,behavior:"smooth"});cur=i;try{localStorage.setItem("pm-page",i)}catch(e){}
   /* load the rest quietly in the background so later switches are instant */
   setTimeout(()=>P.forEach((_,j)=>frame(j)),900)}
@@ -74,6 +74,9 @@ async function status(){try{const s=await (await fetch("status.json?t="+Date.now
   const pb=btns[3];let bd=pb.querySelector(".bd");if(s.needs>0){if(!bd){bd=document.createElement("b");bd.className="bd";pb.appendChild(bd)}bd.textContent=s.needs;pb.title=(s.what||[]).join(" · ")}else if(bd)bd.remove();
   const old=s.updated&&(Date.now()-new Date(s.updated))/36e5>8;$("rf").classList.toggle("old",!!old);$("rf").title=old?"Numbers are old: a refresh didn't finish":"Refresh"}catch(e){}}
 status();setInterval(status,10*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)status()});
+function placePill(){const b=btns[cur];if(!b||!b.offsetWidth)return;pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px"}
+if(window.ResizeObserver){const ro=new ResizeObserver(placePill);ro.observe(bar);btns.forEach(b=>ro.observe(b))}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placePill);addEventListener("load",placePill);
 let start=0;try{start=+localStorage.getItem("pm-page")||0}catch(e){}
 go(Math.min(start,P.length-1));
 </script>

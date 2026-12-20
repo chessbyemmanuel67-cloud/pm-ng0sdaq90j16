@@ -226,7 +226,7 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     views.forEach((v,j)=>{v.classList.toggle("on",j===i);v.classList.toggle("left",j<i)});
     btns.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});
     dots.forEach((d,j)=>d.classList.toggle("on",j===i));
-    const b=btns[i];P.style.left=b.offsetLeft+"px";P.style.width=b.offsetWidth+"px";
+    const b=btns[i];placeP(b);
     T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:quiet?"auto":"smooth"});
     {const sp=DS.querySelector("span"),t=DESC[names[i]]||"";DS.classList.toggle("none",!t);if(sp.textContent!==t){DS.classList.remove("swap");void DS.offsetWidth;sp.textContent=t;DS.title=t;DS.classList.add("swap")}}
     cur=i;fitView(views[i]);reelsUpd();(go.t||[]).forEach(clearTimeout);go.t=[500,1300].map(ms=>setTimeout(()=>{fitView(views[i]);reelsUpd()},ms));
@@ -241,7 +241,11 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 
   /* charts that size themselves (rail, mountain) redraw on resize: tell them once the layout is final */
   let W0=innerWidth,H0=innerHeight,busy=false;
-  function refit(){views.forEach(fitView);const b=btns[cur];if(b){P.style.left=b.offsetLeft+"px";P.style.width=b.offsetWidth+"px"}reelsUpd()}
+  function refit(){views.forEach(fitView);placeP();reelsUpd()}
+  /* the gold highlight sits behind the tab you're on. Re-measure it whenever the tab bar or a tab changes size
+     (fonts loading, frame resizing), so it never ends up as a thin sliver at the left (owner 2026-12-20) */
+  function placeP(b){b=b||btns[cur];if(!b||!b.offsetWidth)return;P.style.left=b.offsetLeft+"px";P.style.width=b.offsetWidth+"px"}
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>placeP());ro.observe(T);btns.forEach(b=>ro.observe(b))}
   addEventListener("resize",()=>{if(busy)return;if(innerWidth===W0&&innerHeight===H0)return;W0=innerWidth;H0=innerHeight;clearTimeout(refit.t);refit.t=setTimeout(refit,140)});
   function nudge(){busy=true;dispatchEvent(new Event("resize"));busy=false;setTimeout(refit,260)}
   D.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
