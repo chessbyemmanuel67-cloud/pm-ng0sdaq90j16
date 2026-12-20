@@ -411,7 +411,7 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     if(h>H+1){let lo=.74,hi=1;if(hAt(lo)>H-2){z=lo}else{for(let k=0;k<7;k++){const m=(lo+hi)/2;if(hAt(m)<=H-2)lo=m;else hi=m}z=lo}h=hAt(z)}
     if(h>H+1){v.classList.add("spill");return}
     if(h<H-24){const big=[...fin.children].sort((x,y)=>y.getBoundingClientRect().height-x.getBoundingClientRect().height)[0];
-      if(big){fin.style.height=(100/z)+"%";big.style.flex="1 1 auto";big.style.minHeight="0"}}
+      if(big){fin.style.height="100%";big.style.flex="1 1 auto";big.style.minHeight="0"}}
   }
   let cur=-1;
   function replay(v){v.querySelectorAll("*").forEach(el=>{const a=getComputedStyle(el).animationName;if(a&&a!=="none"&&/rise|slide|sl/.test(a)&&!/spin|ping|sheen|breathe/.test(a)){el.style.animation="none";void el.offsetWidth;el.style.animation=""}})}
