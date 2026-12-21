@@ -190,7 +190,7 @@ body.solo .tabs{visibility:hidden}
 .mt i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transform-origin:left;animation:mtg 1.2s cubic-bezier(.34,1.56,.64,1) .2s both}
 .mt u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:#fff;opacity:.85}
 @keyframes mtg{from{transform:scaleX(0)}}
-.rows{display:flex;flex-direction:column;gap:7px;min-height:0;flex:1;justify-content:space-between;overflow:hidden}
+.rows{display:flex;flex-direction:column;gap:clamp(7px,1.6vh,14px);min-height:0;flex:1;overflow:hidden}
 .rw{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center}
 .rw .th{width:30px;aspect-ratio:9/14;border-radius:6px;background:#1a1f2c center/cover}
 .rw .t{font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
