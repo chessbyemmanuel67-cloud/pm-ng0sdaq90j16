@@ -111,7 +111,7 @@ body{font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.005em}
 .lt u{width:14px;height:14px;top:-3px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--mint)}
 .lt em{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:700;color:var(--mute);white-space:nowrap}
 .lt i.hit em{color:var(--gold);transform:translateX(-80%)}.lt u em{top:-20px;color:#fff}
-.h24{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;height:100%}
+.h24{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;height:100%}.h24.one{grid-template-columns:1fr!important}
 .h24 .hc{padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0}
 .hh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .ht{display:flex;align-items:center;gap:10px;margin-top:4px}.ht b{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
@@ -131,7 +131,7 @@ body{font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.005em}
 @media (max-width:600px){.h24{grid-template-columns:1fr}}
 .sp{cursor:crosshair;padding-top:2px}.sp.on i{opacity:.35;transition:opacity .15s}.sp.on i.hi{opacity:1;filter:brightness(1.35);box-shadow:0 0 10px var(--c)}
 </style></head>
-<body data-fname="Hourly views" data-ficon="📊" data-fsub="" data-forder="24 hours|Newest"><div class="aura"></div><div class="grain"></div>
+<body data-fname="Hourly views" data-ficon="📊" data-fsub="" data-forder="Channel|Shorts|Newest"><div class="aura"></div><div class="grain"></div>
 <div class="wrap">
  <div class="two" data-tab="Today" data-desc="Today&#x27;s verdict: are we on pace for 10M by 20 Jan, and the key numbers from yesterday." data-fill>
   <div class="glass hero rise" id="hero">
@@ -145,9 +145,11 @@ body{font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.005em}
    <div class="glass todo rise" style="animation-delay:.3s"><div class="ic">✅</div><div><b>Do today</b><span id="todo"></span></div></div>
   </div>
  </div>
- <div class="h24" data-tab="24 hours" data-desc="Views per hour over the last 24 hours. Only Shorts bringing in 10%+ of the views get a graph, plus the newest Short. Hover a bar for details." data-fill>
+ <div class="h24 one" data-tab="Channel" data-desc="All views per hour over the last 24 hours. Hover or tap a bar for that hour." data-fill>
   <div class="glass hc rise"><div class="hh"><div><div class="eyebrow" style="color:var(--ice)">Last 24 hours · views per hour</div><div class="ht"><b id="h24n">0</b><span class="pl" id="h24d"></span></div></div><div class="hn" id="h24now"></div></div>
    <div class="plot" id="hplot"></div><div class="hins" id="hins"></div></div>
+ </div>
+ <div class="h24 one" data-tab="Shorts" data-desc="The Shorts bringing in 10%+ of the last 24 hours' views, plus the newest one, hour by hour." data-fill>
   <div class="hs" id="hs"></div>
  </div>
  <div class="pod" data-tab="Winning" data-desc="The 3 Shorts that got the most views in the last 2 days, and whether YouTube is still pushing them." data-fill id="pod"></div>
