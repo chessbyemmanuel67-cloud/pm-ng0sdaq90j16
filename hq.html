@@ -340,7 +340,7 @@ const cur0=S.current;
 const cur=S.current;
 if(cur){
   const idx=S.stages.indexOf(cur.stage), pct=Math.round(idx/(S.stages.length-1)*100);
-  $("spot").innerHTML=`<div class="img" style="background-image:url(${S.imgs[cur.yt]})"></div>
+  $("spot").innerHTML=`<div class="img" style="background-image:url(${S.imgs[cur.yt]||""})"></div>
   <div class="cap"><small>In the making · ${cur.stage}</small><h3>${cur.title}</h3><div style="color:#c3c9d8;font-size:13px;margin-top:6px;max-width:78%">${cur.note||""}</div>
   <svg class="ring" width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" stroke="rgba(255,255,255,.12)" stroke-width="5" fill="none"/>
   <circle id="rg" cx="31" cy="31" r="26" stroke="url(#rgG)" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(-90 31 31)" stroke-dasharray="163.4" stroke-dashoffset="163.4" style="transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1)"/>

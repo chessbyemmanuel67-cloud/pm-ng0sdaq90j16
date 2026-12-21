@@ -246,13 +246,13 @@ const win=R.filter(r=>r.stayed>=75).length,bestS=[...R].sort((a,b)=>b.stayed-a.s
 $("chan").innerHTML=R.length?[[(ch.stayed_28d||"–")+"%","stayed to watch, last 28 days",""],[`${win} of ${R.length}`,"Shorts in the winner zone (75 %+)",""],[bestS.stayed+"%",`best: ${(bestS.title||"").slice(0,26)}…`,""],[(avgE(hiE)/Math.max(avgE(loE),1)).toFixed(1)+"×","more engaged views at 80 %+ stayed",""]].map(([b,l,e],i)=>`<div class="glass rise" style="animation-delay:${.15+i*.07}s"><b>${b}${e?`<em>${e}</em>`:""}</b><span>${l}</span></div>`).join(""):"";
 const md=["🥇","🥈","🥉"],ord=[1,0,2];
 $("pod").innerHTML=!R.length?`<div class="glass" style="grid-column:1/-1;padding:40px;text-align:center"><div style="font-size:40px">🎬</div><h3>No Shorts posted yet</h3></div>`:
- ord.filter(i=>R[i]).map(i=>{const r=R[i],[vt,c]=V(r.stayed);return `<div class="pc rise ${i===0?"first":""}" style="animation-delay:${.25+i*.1}s"><div class="ph" style="background-image:url(${S.imgs[r.yt]})"></div><div class="md">${md[i]}</div>
+ ord.filter(i=>R[i]).map(i=>{const r=R[i],[vt,c]=V(r.stayed);return `<div class="pc rise ${i===0?"first":""}" style="animation-delay:${.25+i*.1}s"><div class="ph" style="background-image:url(${S.imgs[r.yt]||""})"></div><div class="md">${md[i]}</div>
  <div class="tx"><div class="v" data-n="${r.engaged||r.views}">0</div><h5>${r.title}</h5><span class="pill" style="--c:${c}">${r.stayed}% stayed · ${vt}</span><div class="pmeta">${new Date(r.posted+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · ${Math.round((r.engaged||0)/(R.reduce((a,r)=>a+(r.engaged||0),0)||1)*100)}% of all our engaged views</div></div></div>`}).join("");
 document.querySelectorAll("[data-n]").forEach((el,i)=>{const t=+el.dataset.n,t0=performance.now()+133+i*40;(function f(n){const p=Math.min(Math.max((n-t0)/600,0),1);el.textContent=fmt(Math.round(t*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(f)})(t0)});
 const mx=Math.log10(R[0]?(R[0].engaged||R[0].views):10);
 const HOT=new Set(((S.hot48||{}).items||[]).filter(h=>{const r=R.find(x=>x.yt===h.yt);return r&&h.views48/r.views>=.4}).map(h=>h.yt)),NEWEST=[...R].sort((a,b)=>b.posted.localeCompare(a.posted))[0];
 function drawList(k){const L=[...R].sort((a,b)=>k==="posted"?b.posted.localeCompare(a.posted):(b[k]||0)-(a[k]||0));
-$("list").innerHTML=L.map((r,i)=>{const [vt,c]=V(r.stayed),d=new Date(r.posted+"T12:00:00");return `<div class="row"><div class="n">${i+1}</div><div class="th" style="background-image:url(${S.imgs[r.yt]})"></div>
+$("list").innerHTML=L.map((r,i)=>{const [vt,c]=V(r.stayed),d=new Date(r.posted+"T12:00:00");return `<div class="row"><div class="n">${i+1}</div><div class="th" style="background-image:url(${S.imgs[r.yt]||""})"></div>
  <div><b>${r.title}${r===NEWEST?'<em class="tg new">NEW</em>':""}${HOT.has(r.yt)?'<em class="tg hot">🔥<span> taking off</span></em>':""}</b><small>${d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · ${r.avd||""} avg watch · ${r.likes.toLocaleString("en")} likes</small></div>
  <div class="vbw"><div class="vb"><i data-w="${Math.max(6,Math.log10(r.engaged||r.views)/mx*100)}"></i></div><div class="vn"><b style="display:inline;font-size:12px">${(r.engaged||0).toLocaleString("en")} engaged</b> · ${r.views.toLocaleString("en")} views</div></div>
  <div><span class="pill" style="--c:${c}">${r.stayed}%</span></div><div class="sb">+${r.subs.toLocaleString("en")} subs</div></div>`}).join("");
@@ -262,7 +262,7 @@ $("sorts").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.
 const lo=60,hi=90,X=v=>(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*100;
 $("lane").style.background=`linear-gradient(90deg,rgba(255,93,108,.16) 0 ${X(65)}%,rgba(255,196,107,.16) ${X(65)}% ${X(75)}%,rgba(94,240,177,.18) ${X(75)}%)`;
 $("lane").innerHTML=[65,70,75,80,85].map(v=>`<div class="tk" style="left:${X(v)}%"></div><div class="lb" style="left:${X(v)}%">${v}</div>`).join("")+
- R.map((r,i)=>`<div class="dot" data-i="${i}" data-x="${X(r.stayed)}" style="left:0%;top:50%;--c:${V(r.stayed)[1]};background-image:url(${S.imgs[r.yt]})"></div>`).join("");
+ R.map((r,i)=>`<div class="dot" data-i="${i}" data-x="${X(r.stayed)}" style="left:0%;top:50%;--c:${V(r.stayed)[1]};background-image:url(${S.imgs[r.yt]||""})"></div>`).join("");
 /* stack dots that would overlap (beeswarm) so every Short can be seen and hovered */
 function swarm(){const ln=$("lane"),w=ln.clientWidth||800,gap=30/w*100,rows=[];
  [...ln.querySelectorAll(".dot")].sort((a,b)=>a.dataset.x-b.dataset.x).forEach(d=>{let k=0;while(rows[k]!=null&&d.dataset.x-rows[k]<gap)k++;rows[k]=+d.dataset.x;
@@ -272,7 +272,7 @@ swarm();addEventListener("resize",()=>setTimeout(place,160));setTimeout(place,50
 const hc=document.createElement("div");hc.className="hcard";document.documentElement.appendChild(hc);let pin=null;
 function show(d){const r=R[d.dataset.i],[vt,c]=V(r.stayed),dt=new Date(r.posted+"T12:00:00");
  hc.style.setProperty("--c",c);
- hc.innerHTML=`<div class="hp" style="background-image:url(${S.imgs[r.yt]})"></div><div><b>${r.title}</b><div class="hs">${r.stayed}%<small>stayed to watch</small></div>
+ hc.innerHTML=`<div class="hp" style="background-image:url(${S.imgs[r.yt]||""})"></div><div><b>${r.title}</b><div class="hs">${r.stayed}%<small>stayed to watch</small></div>
  <div class="hm">${(r.engaged||0).toLocaleString("en")} engaged views · posted ${dt.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</div><span class="hv">${vt}</span></div>`;
  const b=d.getBoundingClientRect(),W=innerWidth,H=innerHeight,cw=270,ch=hc.offsetHeight||110;
  let x=b.left+b.width/2-cw/2;x=Math.max(8,Math.min(W-cw-8,x));let y=b.top-ch-12;if(y<8)y=b.bottom+12;y=Math.min(y,H-ch-8);
