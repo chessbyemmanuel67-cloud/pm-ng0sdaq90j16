@@ -139,6 +139,7 @@ body{font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.005em}
 .f48 .rule{padding:18px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:#c3c9d8;line-height:1.5}
 .rule .eyebrow{color:var(--ice)}.rule b{color:#fff}
 .rule .st{display:flex;gap:9px;align-items:flex-start}.rule .st i{flex:none;font-style:normal;font-size:15px}
+@media(max-width:900px) and (min-height:760px){.plan{grid-template-columns:1fr}}@media(max-width:900px) and (max-height:759px){.dc .tt{display:none}}
 @media(max-width:760px){.dc .tt{display:none}.dc{padding:3px 5px}.plan,.track,.f48{grid-template-columns:1fr}.pside .math,.pnote,.tnote,.f48 .rule{display:none}}
 .fit .wrap{padding:0}
 </style></head>
@@ -519,5 +520,14 @@ html.fit,html.fit body{height:100%;overflow:hidden}
     D.querySelectorAll(".fview.on").forEach(v=>dispatchEvent(new Event("resize")))}
   check();setInterval(check,5*60e3);
 })();
+
+/* old iPad app frames upgrade themselves (2026-12-21): an app frame from before the BUILD check has no window.BUILD.
+   Any page loaded inside it tells that frame to reload once, so the owner never has to reinstall the app. */
+(function(){try{
+  if(!/[?&]app=1/.test(location.search)||window.parent===window)return;
+  const p=window.parent;if(typeof p.BUILD!=="undefined")return;
+  if(p.sessionStorage.getItem("pm-up"))return;p.sessionStorage.setItem("pm-up","1");
+  p.location.replace(p.location.pathname+"?v="+Date.now());
+}catch(e){}})();
 </script>
 </body></html>
