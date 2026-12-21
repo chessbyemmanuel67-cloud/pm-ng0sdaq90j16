@@ -51,10 +51,10 @@ main iframe.on{opacity:1;visibility:visible;transform:none;transition:opacity .4
   <main id="main"><div class="load" id="load"><div><b></b>Loading</div></div></main>
 </div>
 <script>
-const P=[["HQ","⛰️","hq.html"],["Live views","📈","report.html"],["Going off","🔥","scoreboard.html"],["Newest","🆕","newest.html"],["Coming up","🗓️","next.html"],["10M climb","🎯","plan.html"]];  /* owner 2026-12-21: one screen per menu item, no tabs inside */
+const P=[["HQ","⛰️","hq.html"],["Going off","🔥","scoreboard.html"],["Newest","🆕","newest.html"],["Coming up","🗓️","next.html"],["Live views","📈","report.html"],["10M climb","🎯","plan.html"]];  /* owner 2026-12-21: one screen per item, ordered most important first; HQ = numbers summary of all */
 const $=id=>document.getElementById(id),bar=$("pages"),pill=$("pill"),main=$("main");
 const btns=P.map(([n,ic],i)=>{const b=document.createElement("button");b.innerHTML=`<i>${ic}</i>${n}`;b.onclick=()=>go(i);bar.appendChild(b);return b});
-const BUILD="bfa9a5b941";  /* publish_web.py stamps this; status.json carries the live one (2026-12-21: iPad kept an old shell) */
+const BUILD="714f156a61";  /* publish_web.py stamps this; status.json carries the live one (2026-12-21: iPad kept an old shell) */
 const frames=[];let cur=-1,loadedAt=[];
 function frame(i){if(frames[i])return frames[i];const f=document.createElement("iframe");f.title=P[i][0];f.src=P[i][2]+"?app=1&t="+Date.now();
   f.onload=()=>{loadedAt[i]=Date.now();if(i===cur)$("load").style.opacity=0};main.appendChild(f);return frames[i]=f}
@@ -80,6 +80,7 @@ status();setInterval(status,10*60e3);document.addEventListener("visibilitychange
 function placePill(){const b=btns[cur];if(!b||!b.offsetWidth)return;pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px"}
 if(window.ResizeObserver){const ro=new ResizeObserver(placePill);ro.observe(bar);btns.forEach(b=>ro.observe(b))}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placePill);addEventListener("load",placePill);
+addEventListener("message",e=>{const n=e.data&&e.data.pmGo;if(!n)return;const i=P.findIndex(x=>x[0]===n);if(i>=0)go(i)});
 let start=0;try{start=Math.max(0,P.findIndex(x=>x[0]===localStorage.getItem("pm-page2")))}catch(e){}if(!(start>=0&&start<P.length))start=0;
 go(Math.min(start,P.length-1));
 </script>

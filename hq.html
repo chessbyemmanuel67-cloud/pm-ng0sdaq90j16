@@ -172,9 +172,49 @@ body[data-v=climb] .climb{flex-wrap:nowrap}body[data-v=climb] .climb .say{flex-b
 @media (max-width:560px){html,body{overflow:auto}.app{height:auto}.mid,.row{grid-template-columns:1fr}.chart{height:120px;flex:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.verdict{opacity:1;transform:none}}
 body.solo .tabs{visibility:hidden}
+.cst{display:flex;gap:clamp(14px,2.6vw,34px);flex-wrap:wrap;margin-top:4px}.cst div b{display:block;font-size:clamp(20px,2.4vw,30px);font-weight:850;letter-spacing:-.8px;font-variant-numeric:tabular-nums;color:#fff}.cst div span{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8a93a8}
+/* ===== HQ summary: numbers only, one look at everything (owner 2026-12-21) ===== */
+.sum{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:clamp(8px,1.4vh,12px)}
+.sm{position:relative;border-radius:18px;padding:clamp(10px,1.8vh,16px) clamp(12px,1.4vw,16px);background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px;cursor:pointer;
+ opacity:0;transform:translateY(12px) scale(.985);animation:smIn .8s cubic-bezier(.34,1.56,.64,1) forwards;transition:border-color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.sm:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+@keyframes smIn{to{opacity:1;transform:none}}
+.sm::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;height:90%;border-radius:50%;background:radial-gradient(closest-side,var(--gl,transparent),transparent);opacity:.35;pointer-events:none}
+.sm .k{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#8a93a8;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sm .k .go{font-size:13px;color:#5a6276;letter-spacing:0}
+.sm .v{font-size:clamp(24px,3.1vw,36px);font-weight:850;letter-spacing:-1.2px;line-height:1;font-variant-numeric:tabular-nums}
+.sm .v small{font-size:.42em;font-weight:700;letter-spacing:0;color:#8a93a8;margin-left:4px}
+.sm .s{font-size:12px;color:#aeb6c7;font-variant-numeric:tabular-nums;display:flex;gap:10px;flex-wrap:wrap}.sm .s b{color:#fff}
+.chipx{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.3px;white-space:nowrap}
+.mt{position:relative;height:7px;border-radius:5px;background:rgba(255,255,255,.08);margin-top:auto;overflow:visible}
+.mt i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transform-origin:left;animation:mtg 1.2s cubic-bezier(.34,1.56,.64,1) .2s both}
+.mt u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:#fff;opacity:.85}
+@keyframes mtg{from{transform:scaleX(0)}}
+.rows{display:flex;flex-direction:column;gap:7px;min-height:0;flex:1;justify-content:space-between;overflow:hidden}
+.rw{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center}
+.rw .th{width:30px;aspect-ratio:9/14;border-radius:6px;background:#1a1f2c center/cover}
+.rw .t{font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw .n{text-align:right;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}.rw .n span{display:block;font-size:10px;font-weight:700}
+.nwb{display:grid;grid-template-columns:minmax(52px,.42fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.nwb .th{border-radius:10px;background:#1a1f2c center/cover;min-height:0}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-content:start}
+.st div b{display:block;font-size:clamp(16px,1.9vw,22px);font-weight:850;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.st div span{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a93a8}
+.spk{flex:1;min-height:40px;display:flex;align-items:flex-end;gap:2px}
+.spk i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#7cc8ff,rgba(124,200,255,.25));transform-origin:bottom;animation:spg .9s cubic-bezier(.34,1.56,.64,1) both}
+.spk i.pk{background:linear-gradient(180deg,#ffc46b,#ff7a45)}.spk i.run{background:repeating-linear-gradient(135deg,rgba(124,200,255,.5) 0 3px,transparent 3px 6px)}
+@keyframes spg{from{transform:scaleY(0)}}
+.ax{display:flex;justify-content:space-between;font-size:9.5px;color:#5a6276;font-weight:700}
+.nxl{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.nxi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;font-size:12px}
+.nxi .w{font-weight:800;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}.nxi .w span{color:#8a93a8;font-weight:700;margin-left:4px}
+.nxi .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d4d9e4;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+@media (max-width:900px){.sum{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.sum{grid-template-columns:1fr;grid-template-rows:none}.sm{min-height:120px}}
+
 </style>
 </head>
-<body data-only="today" data-title="Peak Mainz HQ">
+<body data-only="sum" data-title="Peak Mainz HQ">
 <div class="bg"><canvas id="stars"></canvas></div>
 <main class="app" id="app">
   <header class="top">
@@ -192,6 +232,7 @@ body.solo .tabs{visibility:hidden}
   </section>
 
   <section class="card climb" id="climb" data-v="climb"></section>
+  <section class="sum" id="sum" data-v="sum"></section>
 
   <section class="row" id="row" data-v="shorts"></section>
   <section class="row todo" id="todo" data-v="todo"></section>
@@ -265,14 +306,15 @@ $("climb").innerHTML=`<div class="tot"><span class="n" data-c="${eng}" data-m="1
 function sayClimb(){
   if(done10)return "Goal reached.";
   const hits=Math.max(.5,Math.round((M.hits_needed||1)*2)/2);  /* same "1.5 hits" as the Plan page */
+  const ST=a=>`<div class="cst">${a.map(([v,l,c])=>`<div><b${c?` style="color:${c}"`:""}>${v}</b><span>${l}</span></div>`).join("")}</div>`;
   const fc=proj>=T10?`On course for <b>10M</b> by 20 Jan if new Shorts do our usual.`:`On course for about <b>${fK(proj)}</b> by 20 Jan: we need about <b>${hits} more hit${hits!==1?"s":""}</b> like our best.`;
-  if(ratio>=.95)return fc;
+  const base=[[fK(proj),"forecast 20 Jan",proj>=T10?"var(--mint)":"var(--gold)"],[proj>=T10?"0":hits,"more hits needed","var(--gold)"]];
   const sch=(S.schedule||{}), SLT=(sch.slots&&sch.slots.length?sch.slots:["17:00","22:00"]);
   const at=(d,hm)=>new Date(`${d}T${/^\d\d:\d\d$/.test(hm)?hm:"23:59"}:00+02:00`), now=Date.now();
   let slots=0;for(let d=new Date(now);d<=tgt;d.setDate(d.getDate()+1)){const iso=d.toLocaleDateString("en-CA",{timeZone:"Africa/Johannesburg"});slots+=SLT.filter(s=>at(iso,s)>now).length}
   const booked=(sch.plan||[]).filter(p=>{const w=at(p[0],p[3]);return w>now&&w<=tgt}).length;
   const nReady=(S.ready||[]).length, mk=(S.current||{}).title;
-  return `${fc}<br><span class="cu">Catch-up:</span> <b>${booked} of ${slots}</b> posting slots booked · <b>${nReady}</b> ready${mk?` · making <b>${mk.split(":")[0]}</b>`:""}.<span class="lv"> A usual Short adds ~${fK(M.median_short)}; a hit like our best adds ~${fK(M.best_short)}.</span>`;
+  return ST(base.concat([[`${booked}/${slots}`,"slots booked"],[nReady,"ready to post"],[fK(M.median_short),"usual Short"],[fK(M.best_short),"our best"]]));
 }
 
 /* ---- three things worth knowing ---- */
@@ -327,9 +369,56 @@ if(cur.title)todoCards.push(`<div class="card mini"><div class="ic">🛠️</div
   <div class="s">${esc(cur.stage||"")}</div></div></div>`);
 $("todo").innerHTML=todoCards.join("");$("todo").style.setProperty("--n",todoCards.length);
 
+
+/* ===== HQ summary build ===== */
+(function(){const el=$("sum");if(!el)return;
+const go=(name,url)=>`data-go="${name}" data-url="${url}"`;
+const NU="https://app.notion.com/p/";
+const pctN=(a,b)=>Math.round(a/Math.max(1,b)*100);
+const toneC={mint:"var(--mint)",gold:"var(--gold)",ember:"var(--ember)"}[tone[0]]||"var(--gold)";
+const chip=(txt,c)=>`<span class="chipx" style="background:color-mix(in srgb,${c} 18%,transparent);color:${c}">${txt}</span>`;
+const todayV=projE?Math.round(projE):Math.round(tE);
+const t1=`<div class="sm" style="--gl:${toneC};animation-delay:.02s" ${go("HQ","")}><div class="k">Today ${chip(T.running?"live":"latest",toneC)}</div>
+ <div class="v">${fK(tE)}<small>engaged</small></div><div class="s"><span>pace <b>${projE?fK(projE):"–"}</b></span><span>need <b>${fK(need)}</b></span></div>
+ <div class="mt"><i style="width:${Math.min(100,pctN(tE,need))}%;background:linear-gradient(90deg,#7cc8ff,${toneC})"></i>${projE?`<u style="left:${Math.min(100,pctN(projE,need))}%" title="where today's pace ends"></u>`:""}</div></div>`;
+const t2=`<div class="sm" style="--gl:${toneC};animation-delay:.06s"><div class="k">${Y.sast?"Yesterday":"Last full day"} ${chip(tone[2],toneC)}</div>
+ <div class="v">${fK(Y.engaged)}<small>engaged</small></div><div class="s"><span><b>${pctN(Y.engaged,need)}%</b> of need</span><span>×<b>${(need/Math.max(1,Y.engaged)).toFixed(1)}</b> to catch up</span></div>
+ <div class="mt"><i style="width:${Math.min(100,pctN(Y.engaged,need))}%;background:${toneC}"></i></div></div>`;
+const t3=`<div class="sm" style="--gl:var(--mint);animation-delay:.1s" ${go("10M climb",NU+"43c3d641a3108107abb2cf1268cecd4f")}><div class="k">10M climb <span class="go">›</span></div>
+ <div class="v">${fK(eng)}<small>/ 10M</small></div><div class="s"><span><b>${pct.toFixed(1)}%</b></span><span><b>${dl}</b> days left</span><span>forecast <b>${fK(proj)}</b></span></div>
+ <div class="mt"><i style="width:${pct}%;background:linear-gradient(90deg,#5ef0b1,#7cc8ff)"></i><u style="left:${ppct}%;background:var(--gold)" title="forecast"></u></div></div>`;
+const hn=Math.max(.5,Math.round((M.hits_needed||1)*2)/2);
+const t4=`<div class="sm" style="--gl:var(--gold);animation-delay:.14s" ${go("10M climb",NU+"43c3d641a3108107abb2cf1268cecd4f")}><div class="k">Hits needed <span class="go">›</span></div>
+ <div class="v" style="color:var(--gold)">${done10?"0":hn}<small>× ${fK(M.best_short)}</small></div><div class="s"><span>usual Short <b>${fK(M.median_short)}</b></span><span>gap <b>${fK(M.gap)}</b></span></div>
+ <div class="mt"><i style="width:${Math.min(100,pctN(proj,T10))}%;background:var(--gold)"></i></div></div>`;
+/* going off: top 3 by last 6 h */
+const rows=Object.entries(vids).filter(([,v])=>(v.h||[]).length>=12).map(([yt,v])=>{const h=v.h.slice(-24),l6=h.slice(-6).reduce((a,b)=>a+b,0),p6=h.slice(-12,-6).reduce((a,b)=>a+b,0);return{yt,title:v.title,l6,ch:p6?(l6-p6)/p6:0}}).sort((a,b)=>b.l6-a.l6).slice(0,5);
+const wind=new Set((P.wind||[]).map(w=>w.yt));
+const c1=`<div class="sm" style="animation-delay:.18s" ${go("Going off",NU+"43c3d641a310817eb34cfc09fc78640a")}><div class="k">Going off · last 6 h <span class="go">›</span></div><div class="rows">${rows.map(r=>{const c=wind.has(r.yt)?"var(--gold)":r.ch>.25?"var(--mint)":r.ch<-.25?"#ff8b95":"#8a93a8",a=wind.has(r.yt)?"🔥":r.ch>.25?"▲"+Math.round(r.ch*100)+"%":r.ch<-.25?"▼"+Math.round(-r.ch*100)+"%":"●";
+ return `<div class="rw"><div class="th" ${img(r.yt)}></div><div class="t">${esc(r.title)}</div><div class="n">${fK(r.l6)}<span style="color:${c}">${a}</span></div></div>`}).join("")}</div></div>`;
+/* newest */
+const H=M.hit,K=M.hook;
+const c2=nw?`<div class="sm" style="animation-delay:.22s" ${go("Newest",NU+"43d3d641a31081dfbea0d0c103834fb9")}><div class="k">Newest · ${esc(nw.age)} <span class="go">›</span></div><div class="nwb"><div class="th" ${img(nw.yt)}></div><div class="st">
+ <div><b>${fK(nw.views)}</b><span>views</span></div><div><b style="color:${nw.vs&&nw.vs.viewed==="up"?"var(--mint)":nw.vs&&nw.vs.viewed==="down"?"#ff8b95":"#fff"}">${nw.viewed??"–"}%</b><span>stayed${K?` · usual ${K.usual}%`:""}</span></div>
+ <div><b>${H?H.x+"×":"–"}</b><span>hit pace</span></div><div><b>${fK(nw.likes)}</b><span>likes</span></div></div></div></div>`:`<div class="sm"><div class="k">Newest</div><div class="v">–</div></div>`;
+/* last 24 h */
+const ch=((S.hourly||{}).channel||[]).slice(-24),tot=ch.reduce((a,b)=>a+b,0),prev=((S.hourly||{}).channel||[]).slice(-48,-24).reduce((a,b)=>a+b,0),mx=Math.max(...ch.slice(0,-1),1),pk=ch.slice(0,-1).indexOf(mx),dd=prev?Math.round((tot-prev)/prev*100):0;
+const c3=`<div class="sm" style="animation-delay:.26s" ${go("Live views",NU+"43c3d641a31081c49571fe7cfd0fc321")}><div class="k">Last 24 h <span class="go">›</span></div>
+ <div class="v" style="font-size:clamp(20px,2.4vw,28px)">${fK(tot)}<small>views</small> <span style="font-size:12px;font-weight:800;color:${dd>=0?"var(--mint)":"#ff8b95"}">${dd>=0?"▲":"▼"}${Math.abs(dd)}%</span></div>
+ <div class="spk">${ch.map((v,i)=>`<i class="${i===ch.length-1?"run":i===pk?"pk":""}" style="height:${Math.max(4,Math.min(100,v/mx*100))}%;animation-delay:${.3+i*.015}s"></i>`).join("")}</div><div class="ax"><span>−24 h</span><span>now</span></div></div>`;
+/* coming up */
+const rdy=Object.fromEntries((S.ready||[]).map(r=>[String(r.nn),r])),curN=((cur.note||"").match(/#(\d+)/)||[])[1];
+const rel=d=>{const h=(d-Date.now())/36e5;return h<0?"now":h<24?Math.round(h)+" h":Math.round(h/24)+" d"};
+const c4=`<div class="sm" style="animation-delay:.3s" ${go("Coming up",NU+"43d3d641a31081f7aac3efa451b06676")}><div class="k">Coming up ${ready.length?chip(ready.length+" need you","#ff8b95"):""}<span class="go">›</span></div><div class="nxl">${plan.slice(0,6).map(p=>{const r=rdy[p[2]],c=r?"#ff5d6c":p[2]===curN?"var(--ice)":"#5a6276";const d=new Date(`${p[0]}T${p[3]||"17:00"}:00+02:00`);
+ return `<div class="nxi"><span class="w"><i class="dot" style="background:${c};margin-right:6px"></i>${d.toLocaleDateString("en-GB",{weekday:"short",timeZone:"Africa/Johannesburg"})} ${p[3]}<span>${rel(d)}</span></span><span class="t">#${esc(p[2])} ${esc(String(p[1]).replace(/\s*\(pilot\)/i,""))}</span></div>`}).join("")}</div>${cur.title?`<div class="s" style="margin-top:auto;border-top:1px solid rgba(255,255,255,.07);padding-top:8px"><span>🛠️ making <b>${esc(String(cur.title).split(":")[0])}</b></span><span>step <b>${esc(String(cur.stage||"").toLowerCase())}</b> ${Math.max(1,(S.stages||[]).indexOf(cur.stage)+1)}/${Math.max(1,(S.stages||[]).length-1)}</span></div>`:""}</div>`;
+el.innerHTML=t1+t2+t3+t4+c1+c2+c3+c4;
+el.addEventListener("click",e=>{const c=e.target.closest("[data-go]");if(!c||!c.dataset.go||c.dataset.go==="HQ")return;
+ if(/app=1/.test(location.search))parent.postMessage({pmGo:c.dataset.go},"*");else if(c.dataset.url)window.open(c.dataset.url,"_top")});
+})();
+
 /* one screen per menu item, no tabs inside (owner 2026-12-21): render.py sets <body data-only="today|climb"> */
 const ONLY=document.body.dataset.only;
-const ALLTABS=[["today","Today"],["yday","Yesterday"],["climb","10M climb"],["todo","To do",ready.length]];
+const ALLTABS=[["sum","HQ"],["today","Today"],["yday","Yesterday"],["climb","10M climb"],["todo","To do",ready.length]];
 const TABS=ONLY?ALLTABS.filter(x=>x[0]===ONLY):ALLTABS;
 if(ONLY){document.body.classList.add("solo");if(document.body.dataset.title){const h=document.querySelector(".top h1");h.firstChild.textContent=document.body.dataset.title}}
 const tabsEl=$("tabs"),tp=$("tp");
@@ -463,6 +552,9 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 /* one-tab pages (2026-12-21 slim): no tab switcher to show */
 .ftabs:has(button:only-of-type){visibility:hidden}
 .fbar:has(.ftabs button:only-of-type) .fdots{visibility:hidden}
+
+/* owner 2026-12-21: numbers, not explaining sentences */
+.fdesc{display:none!important}
 </style><script>/* fit mode pager: groups every [data-tab] block into one view per tab, so the whole dashboard
    fits Notion's frame with no dragging. Tap a tab, swipe, or press the arrow keys. */
 (function(){

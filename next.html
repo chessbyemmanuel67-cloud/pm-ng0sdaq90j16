@@ -148,7 +148,7 @@ body{font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.005em}
 .go-head{display:flex;align-items:center;gap:14px;padding:14px 18px}
 .go-head .pulse{width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 14px var(--ember);flex:none;animation:gp 1.8s ease-in-out infinite}
 @keyframes gp{50%{transform:scale(1.5);opacity:.5}}
-.go-head p{font-size:clamp(13.5px,1.5vw,16px);font-weight:600;color:#e6e9f2;line-height:1.35}.go-head p b{color:var(--gold)}
+.go-head p{font-size:clamp(13.5px,1.5vw,16px);font-weight:600;color:#e6e9f2;line-height:1.35}.go-head p b{color:#fff}.go-head p{display:flex;gap:clamp(14px,3vw,36px);flex-wrap:wrap}.gst{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a93a8}.gst b{font-size:18px;letter-spacing:-.4px;margin-right:6px;text-transform:none}
 .go-list{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;padding:2px}
 .go-row{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1.6fr) 110px;gap:14px;align-items:center;padding:10px 14px;border-radius:16px;
  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);opacity:0;transform:translateY(10px);animation:rise .8s var(--spring) forwards;text-decoration:none;color:inherit}
@@ -392,7 +392,8 @@ const rows=Object.entries(V).map(([yt,v])=>{const h=(v.h||[]).slice(-24);if(h.le
 const wind=new Set((P.wind||[]).map(w=>w.yt));
 const st=r=>wind.has(r.yt)?["c-wind","🔥 Second wind"]:r.ch==null?["c-st","New"]:r.ch>.25?["c-up","▲ Rising "+Math.round(r.ch*100)+"%"]:r.ch<-.25?["c-dn","▼ Cooling "+Math.round(-r.ch*100)+"%"]:["c-st","● Steady"];
 const lead=rows[0];
-document.getElementById("goSay").innerHTML=lead?`Right now YouTube is pushing <b>${esc(lead.title)}</b>: ${K(lead.l6)} views in the last 6 hours, ${Math.round(lead.d24/tot24*100)}% of the channel's day.${rows.filter(r=>r.ch>.25).length>1?` ${rows.filter(r=>r.ch>.25).length} Shorts are rising.`:""}`:"No hourly numbers yet.";
+const nUp=rows.filter(r=>r.ch>.25).length,nDn=rows.filter(r=>r.ch<-.25).length,l6all=(H.channel||[]).slice(-6).reduce((a,b)=>a+b,0);
+document.getElementById("goSay").innerHTML=lead?`<span class="gst"><b>${K(l6all)}</b> channel views · last 6 h</span><span class="gst"><b style="color:var(--gold)">${Math.round(lead.d24/tot24*100)}%</b> from #1</span><span class="gst"><b style="color:var(--mint)">${nUp}</b> rising</span><span class="gst"><b style="color:#ff8b95">${nDn}</b> cooling</span><span class="gst"><b style="color:var(--gold)">${(P.wind||[]).length}</b> second wind</span>`:"–";
 document.getElementById("goList").innerHTML=rows.map((r,i)=>{const mx=Math.max(...r.h,1),[c,l]=st(r);
   return `<a class="go-row${i===0?" lead":""}" href="${yurl(r.yt)}" target="_blank" rel="noopener" style="animation-delay:${.05+i*.05}s">
    <div class="th" style="${IM(r.yt)}"></div>
@@ -406,7 +407,7 @@ if(F){
   const r=byYt[F.yt]||{};
   document.getElementById("nwPoster").style.cssText=IM(F.yt);
   document.getElementById("nwPoster").innerHTML=`<div class="cap"><span class="sx-chip c-new">Newest</span><h3 style="margin-top:8px">${esc(F.title)}</h3><div class="age">${esc(F.age)} old · ${K(F.views)} views</div></div>`;
-  const call=!HT?"":HT.call==="too early"?"Too early to judge: hits take off on day 2":HT.call==="hit pace"?"🔥 On hit pace":HT.call==="could break out"?"Could break out":"Normal pace";
+  const call=!HT?"":HT.call==="too early"?"Too early (under 36 h)":HT.call==="hit pace"?"🔥 On hit pace":HT.call==="could break out"?"Could break out":"Normal pace";
   document.getElementById("nwCall").textContent=call;
   const vs=F.vs||{},arrow=d=>d==="up"?`<span style="color:var(--mint)">▲ above our usual</span>`:d==="down"?`<span style="color:#ff8b95">▼ below our usual</span>`:"about our usual";
   document.getElementById("nwTiles").innerHTML=[
@@ -527,6 +528,9 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 /* one-tab pages (2026-12-21 slim): no tab switcher to show */
 .ftabs:has(button:only-of-type){visibility:hidden}
 .fbar:has(.ftabs button:only-of-type) .fdots{visibility:hidden}
+
+/* owner 2026-12-21: numbers, not explaining sentences */
+.fdesc{display:none!important}
 </style><script>/* fit mode pager: groups every [data-tab] block into one view per tab, so the whole dashboard
    fits Notion's frame with no dragging. Tap a tab, swipe, or press the arrow keys. */
 (function(){
