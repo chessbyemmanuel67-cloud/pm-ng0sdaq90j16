@@ -326,7 +326,7 @@ if(cur.title)todoCards.push(`<div class="card mini"><div class="ic">🛠️</div
   <div class="s">${esc(cur.stage||"")}</div></div></div>`);
 $("todo").innerHTML=todoCards.join("");$("todo").style.setProperty("--n",todoCards.length);
 
-const TABS=[["today","Today"],["yday","Yesterday"],["climb","10M climb"],["shorts","Shorts"],["todo","To do",ready.length]];
+const TABS=[["today","Today"],["yday","Yesterday"],["climb","10M climb"],["todo","To do",ready.length]];
 const tabsEl=$("tabs"),tp=$("tp");
 tabsEl.insertAdjacentHTML("beforeend",TABS.map(([k,l,n])=>`<button role="tab" data-k="${k}">${l}${n?`<b class="bd">${n}</b>`:""}</button>`).join(""));
 function placeTp(){const b=tabsEl.querySelector("button.on");if(!b)return;tp.style.left=b.offsetLeft+"px";tp.style.width=b.offsetWidth+"px"}
