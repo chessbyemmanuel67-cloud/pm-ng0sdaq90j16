@@ -204,12 +204,12 @@ body.solo .tabs{visibility:hidden}
 .spk i.pk{background:linear-gradient(180deg,#ffc46b,#ff7a45)}.spk i.run{background:repeating-linear-gradient(135deg,rgba(124,200,255,.5) 0 3px,transparent 3px 6px)}
 @keyframes spg{from{transform:scaleY(0)}}
 .ax{display:flex;justify-content:space-between;font-size:9.5px;color:#5a6276;font-weight:700}
-.nxl{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.nxl{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;flex:1}
 .nxi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;font-size:12px}
 .nxi .w{font-weight:800;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}.nxi .w span{color:#8a93a8;font-weight:700;margin-left:4px}
 .nxi .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d4d9e4;font-weight:600}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
-@media (max-width:900px){.sum{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:900px),(max-aspect-ratio:5/4){.sum{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:560px){.sum{grid-template-columns:1fr;grid-template-rows:none}.sm{min-height:120px}}
 
 </style>
@@ -412,6 +412,8 @@ const rel=d=>{const h=(d-Date.now())/36e5;return h<0?"now":h<24?Math.round(h)+" 
 const c4=`<div class="sm" style="animation-delay:.3s" ${go("Coming up",NU+"43d3d641a31081f7aac3efa451b06676")}><div class="k">Coming up ${ready.length?chip(ready.length+" need you","#ff8b95"):""}<span class="go">›</span></div><div class="nxl">${plan.slice(0,6).map(p=>{const r=rdy[p[2]],c=r?"#ff5d6c":p[2]===curN?"var(--ice)":"#5a6276";const d=new Date(`${p[0]}T${p[3]||"17:00"}:00+02:00`);
  return `<div class="nxi"><span class="w"><i class="dot" style="background:${c};margin-right:6px"></i>${d.toLocaleDateString("en-GB",{weekday:"short",timeZone:"Africa/Johannesburg"})} ${p[3]}<span>${rel(d)}</span></span><span class="t">#${esc(p[2])} ${esc(String(p[1]).replace(/\s*\(pilot\)/i,""))}</span></div>`}).join("")}</div>${cur.title?`<div class="s" style="margin-top:auto;border-top:1px solid rgba(255,255,255,.07);padding-top:8px"><span>🛠️ making <b>${esc(String(cur.title).split(":")[0])}</b></span><span>step <b>${esc(String(cur.stage||"").toLowerCase())}</b> ${Math.max(1,(S.stages||[]).indexOf(cur.stage)+1)}/${Math.max(1,(S.stages||[]).length-1)}</span></div>`:""}</div>`;
 el.innerHTML=t1+t2+t3+t4+c1+c2+c3+c4;
+const fitR=()=>el.querySelectorAll(".rows,.nxl").forEach(L=>{L.style.position="relative";const k=[...L.children];k.forEach(c=>c.style.display="");const H=L.clientHeight;if(!H)return;let h=false;k.forEach(c=>{if(h||c.offsetTop+c.offsetHeight>H+1){c.style.display="none";h=true}})});
+fitR();addEventListener("resize",()=>requestAnimationFrame(fitR));setTimeout(fitR,400);
 el.addEventListener("click",e=>{const c=e.target.closest("[data-go]");if(!c||!c.dataset.go||c.dataset.go==="HQ")return;
  if(/app=1/.test(location.search))parent.postMessage({pmGo:c.dataset.go},"*");else if(c.dataset.url)window.open(c.dataset.url,"_top")});
 })();
