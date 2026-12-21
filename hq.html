@@ -171,9 +171,10 @@ body[data-v=climb] .climb{flex-wrap:nowrap}body[data-v=climb] .climb .say{flex-b
 }
 @media (max-width:560px){html,body{overflow:auto}.app{height:auto}.mid,.row{grid-template-columns:1fr}.chart{height:120px;flex:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.verdict{opacity:1;transform:none}}
+body.solo .tabs{visibility:hidden}
 </style>
 </head>
-<body>
+<body data-only="today" data-title="Peak Mainz HQ">
 <div class="bg"><canvas id="stars"></canvas></div>
 <main class="app" id="app">
   <header class="top">
@@ -248,7 +249,7 @@ const projE=full>=6&&frac>0?fullV/frac*share:0, tE=T.views*share;
 const TL=!T.ok?"Today":T.running?"Today so far":new Date(T.d+"T12:00:00+02:00").toLocaleDateString("en-GB",{weekday:"long"})+" (latest data)";
 $("today").innerHTML=`<div class="lab">${TL}<i>${T.ok?`midnight to ${T.through}`:""}</i></div>
   <div class="big"><span class="n" data-c="${tE}">${Math.round(tE).toLocaleString("en-US")}</span><span>engaged views (about)</span></div>
-  <div class="sub">${!T.ok?"No hourly numbers in this update":projE?`${fK(T.views)} views so far · on course for about <b>${fK(projE)}</b> engaged today (${Math.round(projE/need*100)}% of the need)`:`${fK(T.views)} views so far · too early in the day to call`}</div>
+  <div class="sub">${!T.ok?"No hourly numbers in this update":projE?`At this pace we end today on about <b>${fK(projE)}</b> engaged views: ${Math.round(projE/need*100)}% of the ${fK(need)} we need`:`${fK(T.views)} views so far · too early in the day to call`}</div>
   <div class="chart" id="c24"></div><div class="leg"><i class="sw"></i>views each hour <i class="sw g"></i>what each hour needs</div>`;
 
 /* ---- the climb: forecast = old Shorts fading as usual + new Shorts doing our usual (the model every page uses) ---- */
@@ -326,7 +327,11 @@ if(cur.title)todoCards.push(`<div class="card mini"><div class="ic">🛠️</div
   <div class="s">${esc(cur.stage||"")}</div></div></div>`);
 $("todo").innerHTML=todoCards.join("");$("todo").style.setProperty("--n",todoCards.length);
 
-const TABS=[["today","Today"],["yday","Yesterday"],["climb","10M climb"],["todo","To do",ready.length]];
+/* one screen per menu item, no tabs inside (owner 2026-12-21): render.py sets <body data-only="today|climb"> */
+const ONLY=document.body.dataset.only;
+const ALLTABS=[["today","Today"],["yday","Yesterday"],["climb","10M climb"],["todo","To do",ready.length]];
+const TABS=ONLY?ALLTABS.filter(x=>x[0]===ONLY):ALLTABS;
+if(ONLY){document.body.classList.add("solo");if(document.body.dataset.title){const h=document.querySelector(".top h1");h.firstChild.textContent=document.body.dataset.title}}
 const tabsEl=$("tabs"),tp=$("tp");
 tabsEl.insertAdjacentHTML("beforeend",TABS.map(([k,l,n])=>`<button role="tab" data-k="${k}">${l}${n?`<b class="bd">${n}</b>`:""}</button>`).join(""));
 function placeTp(){const b=tabsEl.querySelector("button.on");if(!b)return;tp.style.left=b.offsetLeft+"px";tp.style.width=b.offsetWidth+"px"}
@@ -343,7 +348,7 @@ let sx=null,sy=0;addEventListener("touchstart",e=>{if(e.target.closest(".row")&&
 addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
   if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*.7)return;const i=TABS.findIndex(x=>x[0]===document.body.dataset.v);
   const j=i+(dx<0?1:-1);if(j>=0&&j<TABS.length)show(TABS[j][0],true)},{passive:true});
-let startTab="today";try{startTab=(decodeURIComponent(location.hash.slice(1)).toLowerCase()||localStorage.getItem("pm-hq-tab")||"today")}catch(e){}
+let startTab="today";if(ONLY)startTab=ONLY;else try{startTab=(decodeURIComponent(location.hash.slice(1)).toLowerCase()||localStorage.getItem("pm-hq-tab")||"today")}catch(e){}
 show(startTab,false);addEventListener("resize",placeTp);document.fonts&&document.fonts.ready.then(placeTp);
 
 /* ---- charts ---- */

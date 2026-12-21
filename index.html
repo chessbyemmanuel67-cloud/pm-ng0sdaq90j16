@@ -51,10 +51,10 @@ main iframe.on{opacity:1;visibility:visible;transform:none;transition:opacity .4
   <main id="main"><div class="load" id="load"><div><b></b>Loading</div></div></main>
 </div>
 <script>
-const P=[["HQ","⛰️","hq.html"],["Views","📊","report.html"],["Shorts","🎬","scoreboard.html"],["Plan","🎯","plan.html"]];  /* 2026-12-21: one specialised section each, focused tabs inside */
+const P=[["HQ","⛰️","hq.html"],["Live views","📈","report.html"],["Going off","🔥","scoreboard.html"],["Newest","🆕","newest.html"],["Coming up","🗓️","next.html"],["10M climb","🎯","plan.html"]];  /* owner 2026-12-21: one screen per menu item, no tabs inside */
 const $=id=>document.getElementById(id),bar=$("pages"),pill=$("pill"),main=$("main");
 const btns=P.map(([n,ic],i)=>{const b=document.createElement("button");b.innerHTML=`<i>${ic}</i>${n}`;b.onclick=()=>go(i);bar.appendChild(b);return b});
-const BUILD="42abd9db21";  /* publish_web.py stamps this; status.json carries the live one (2026-12-21: iPad kept an old shell) */
+const BUILD="bfa9a5b941";  /* publish_web.py stamps this; status.json carries the live one (2026-12-21: iPad kept an old shell) */
 const frames=[];let cur=-1,loadedAt=[];
 function frame(i){if(frames[i])return frames[i];const f=document.createElement("iframe");f.title=P[i][0];f.src=P[i][2]+"?app=1&t="+Date.now();
   f.onload=()=>{loadedAt[i]=Date.now();if(i===cur)$("load").style.opacity=0};main.appendChild(f);return frames[i]=f}
@@ -74,7 +74,7 @@ addEventListener("resize",()=>{const b=btns[cur];if(b){pill.style.transition="no
 /* badge on Plan when something waits on you; red refresh button when two hourly refreshes were missed */
 async function status(){try{const s=await (await fetch("status.json?t="+Date.now(),{cache:"no-store"})).json();
   if(s.build&&BUILD.indexOf("__")<0&&s.build!==BUILD){location.replace("./?v="+s.build);return}  /* a newer app is live: reload into it */
-  const pb=btns[P.findIndex(x=>x[0]==="Plan")];let bd=pb.querySelector(".bd");if(s.needs>0){if(!bd){bd=document.createElement("b");bd.className="bd";pb.appendChild(bd)}bd.textContent=s.needs;pb.title=(s.what||[]).join(" · ")}else if(bd)bd.remove();
+  const pb=btns[P.findIndex(x=>x[0]==="Coming up")];let bd=pb.querySelector(".bd");if(s.needs>0){if(!bd){bd=document.createElement("b");bd.className="bd";pb.appendChild(bd)}bd.textContent=s.needs;pb.title=(s.what||[]).join(" · ")}else if(bd)bd.remove();
   const old=s.updated&&pmOld(s.updated);$("rf").classList.toggle("old",!!old);$("rf").title=old?"Numbers are old: a refresh didn't finish":"Refresh"}catch(e){}}
 status();setInterval(status,10*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)status()});
 function placePill(){const b=btns[cur];if(!b||!b.offsetWidth)return;pill.style.left=b.offsetLeft+"px";pill.style.width=b.offsetWidth+"px"}
