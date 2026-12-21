@@ -346,6 +346,10 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 /* inside the iPad app the app bar already names the page: drop the repeated logo + title, keep the tabs and clock */
 .inapp .top .brand,.inapp .fbrand{display:none!important}
 .inapp .fbar{justify-content:space-between}
+
+/* one-tab pages (2026-12-21 slim): no tab switcher to show */
+.ftabs:has(button:only-of-type){visibility:hidden}
+.fbar:has(.ftabs button:only-of-type) .fdots{visibility:hidden}
 </style><script>/* fit mode pager: groups every [data-tab] block into one view per tab, so the whole dashboard
    fits Notion's frame with no dragging. Tap a tab, swipe, or press the arrow keys. */
 (function(){

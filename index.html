@@ -51,7 +51,7 @@ main iframe.on{opacity:1;visibility:visible;transform:none;transition:opacity .4
   <main id="main"><div class="load" id="load"><div><b></b>Loading</div></div></main>
 </div>
 <script>
-const P=[["HQ","⛰️","hq.html"],["Report","📊","report.html"],["Scoreboard","🏆","scoreboard.html"],["Plan","🎯","plan.html"],["Story Lab","🎞️","story-lab.html"],["Guide","🧭","guide.html"]];
+const P=[["HQ","⛰️","hq.html"],["Hourly","📊","report.html"],["All Shorts","🏆","scoreboard.html"],["Plan","🎯","plan.html"]];  /* slimmed 2026-12-21: Story Lab + Guide retired */
 const $=id=>document.getElementById(id),bar=$("pages"),pill=$("pill"),main=$("main");
 const btns=P.map(([n,ic],i)=>{const b=document.createElement("button");b.innerHTML=`<i>${ic}</i>${n}`;b.onclick=()=>go(i);bar.appendChild(b);return b});
 const frames=[];let cur=-1,loadedAt=[];

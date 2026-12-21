@@ -142,7 +142,7 @@ body{font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:-.005em}
 @media(max-width:760px){.dc .tt{display:none}.dc{padding:3px 5px}.plan,.track,.f48{grid-template-columns:1fr}.pside .math,.pnote,.tnote,.f48 .rule{display:none}}
 .fit .wrap{padding:0}
 </style></head>
-<body data-fname="Plan to 10M" data-ficon="🎯" data-fsub="Peak Mainz · 10M by 20 Jan" data-forder="10M plan|Ready to post|On track|First 48 h"><div class="aura"></div><div class="grain"></div>
+<body data-fname="Plan to 10M" data-ficon="🎯" data-fsub="Peak Mainz · 10M by 20 Jan" data-forder="10M plan|Ready to post"><div class="aura"></div><div class="grain"></div>
 <div class="wrap">
  <div class="plan" data-tab="10M plan" data-desc="What is left to reach 10M, where it should come from, and every posting slot until 1 Feb." data-fill>
   <div class="glass pside rise">
@@ -208,7 +208,7 @@ $("math").innerHTML=[
  [`${shortsLeft} new Shorts, ${perDay===2?"two":"one"} a day, at our usual ${fmt(med)}`,fmt(typical),""],
  [`Still missing: about <b style="color:var(--gold)">${hits<1.05?"1":hits.toFixed(1)}</b> hit${hits>=1.05?"s":""} like our best (${fmt(best)})`,fmt(left),"hit"]
 ].map(([l,v,c],i)=>`<div class="mrow ${c} rise" style="animation-delay:${.2+i*.08}s"><span>${l}</span><b>${v}</b></div>`).join("");
-$("pnote").innerHTML=`Posting every slot keeps us in the game, but <b>hits get us to 10M</b>. That is why the Story Lab ranks stories by proof they can be a hit.`;
+$("pnote").innerHTML=`Posting every slot keeps us in the game, but <b>hits get us to 10M</b>. That is why Claude picks stories with proof they can be a hit.`;
 const SL=(S.schedule||{}).slots||["17:00","22:00"],plan={};sched.forEach(([d,t,n,sl])=>{(plan[d]=plan[d]||[]).push({t,n,sl})});
 Object.values(plan).forEach(a=>{a.forEach((x,i)=>x.sl=x.sl||SL[i]||SL[0]);a.sort((x,y)=>x.sl.localeCompare(y.sl))});
 const slotOf=n=>{for(const a of Object.values(plan))for(const x of a)if(x.n===n)return x.sl;return SL[0]};
@@ -354,6 +354,10 @@ html.fit,html.fit body{height:100%;overflow:hidden}
 /* inside the iPad app the app bar already names the page: drop the repeated logo + title, keep the tabs and clock */
 .inapp .top .brand,.inapp .fbrand{display:none!important}
 .inapp .fbar{justify-content:space-between}
+
+/* one-tab pages (2026-12-21 slim): no tab switcher to show */
+.ftabs:has(button:only-of-type){visibility:hidden}
+.fbar:has(.ftabs button:only-of-type) .fdots{visibility:hidden}
 </style><script>/* fit mode pager: groups every [data-tab] block into one view per tab, so the whole dashboard
    fits Notion's frame with no dragging. Tap a tab, swipe, or press the arrow keys. */
 (function(){
