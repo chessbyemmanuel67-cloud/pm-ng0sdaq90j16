@@ -173,11 +173,11 @@ const ratio=Y.engaged/Math.max(1,need);
 const tone=done10?["mint","79,240,176","10M reached"]:ratio>=1.15?["mint","79,240,176","Ahead"]:ratio>=.95?["mint","79,240,176","On track"]:ratio>=.6?["gold","255,196,107","Behind"]:["ember","255,122,69","Way behind"];
 document.documentElement.style.setProperty("--v",`var(--${tone[0]})`);document.documentElement.style.setProperty("--vrgb",tone[1]);
 
-/* ---- top right: when the numbers are from, and the next update (hourly 06:30-23:30) ---- */
+/* ---- top right: when the numbers are from, and the next update (hourly 06:00-23:00) ---- */
 const up=new Date(S.updated), ageH=(Date.now()-up)/36e5;
 const hhmm=d=>d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Johannesburg"});
-/* old numbers = two hourly runs in a row missed (runs 06:30-23:30 SAST, owner 2026-12-21) */function pmOld(u){const off=72e5,M=6e4;function slotBefore(t){const z=new Date(t+off),day=Date.UTC(z.getUTCFullYear(),z.getUTCMonth(),z.getUTCDate()),m=z.getUTCHours()*60+z.getUTCMinutes();let s;if(m<390)s=day-30*M;else s=day+(Math.floor((m-30)/60)*60+30)*M;return s-off}const fin=slotBefore(Date.now()-45*M);return new Date(u).getTime()<fin-60*M}
-const nextRef=(()=>{const m=hhmm(new Date()).split(":").reduce((a,b)=>a*60+ +b);if(m<390||m>=1410)return "06:30";const h=Math.floor((m-30)/60)+1;return String(h).padStart(2,"0")+":30"})(), isOld=pmOld(S.updated);
+/* old numbers = two hourly runs in a row missed (runs on the hour 06:00-23:00 SAST, owner 2026-12-21) */function pmOld(u){const off=72e5,M=6e4;function slotBefore(t){const z=new Date(t+off),day=Date.UTC(z.getUTCFullYear(),z.getUTCMonth(),z.getUTCDate()),m=z.getUTCHours()*60+z.getUTCMinutes();let s;if(m<360)s=day-60*M;else s=day+Math.floor(m/60)*60*M;return s-off}const fin=slotBefore(Date.now()-45*M);return new Date(u).getTime()<fin-60*M}
+const nextRef=(()=>{const m=hhmm(new Date()).split(":").reduce((a,b)=>a*60+ +b);if(m<360||m>=1380)return "06:00";return String(Math.floor(m/60)+1).padStart(2,"0")+":00"})(), isOld=pmOld(S.updated);
 $("live").innerHTML=`<span class="dot"></span><span>Numbers from <b>${hhmm(up)}</b>${isOld?` · <b style="color:#ff8b95">${Math.round(ageH)} h old</b>`:""}<br>next update ${nextRef}</span>`;
 if(isOld)$("live").classList.add("old");
 
@@ -528,8 +528,8 @@ html.fit,html.fit body{height:100%;overflow:hidden}
   addEventListener("scroll",off,true);
 })();
 
-/* old-numbers warning: the dashboards refresh hourly 06:30-23:30. If two runs in a row were missed (e.g. Studio signed out), say so plainly. */
-/* old numbers = two hourly runs in a row missed (runs 06:30-23:30 SAST, owner 2026-12-21) */function pmOld(u){const off=72e5,M=6e4;function slotBefore(t){const z=new Date(t+off),day=Date.UTC(z.getUTCFullYear(),z.getUTCMonth(),z.getUTCDate()),m=z.getUTCHours()*60+z.getUTCMinutes();let s;if(m<390)s=day-30*M;else s=day+(Math.floor((m-30)/60)*60+30)*M;return s-off}const fin=slotBefore(Date.now()-45*M);return new Date(u).getTime()<fin-60*M}
+/* old-numbers warning: the dashboards refresh hourly 06:00-23:00. If two runs in a row were missed (e.g. Studio signed out), say so plainly. */
+/* old numbers = two hourly runs in a row missed (runs on the hour 06:00-23:00 SAST, owner 2026-12-21) */function pmOld(u){const off=72e5,M=6e4;function slotBefore(t){const z=new Date(t+off),day=Date.UTC(z.getUTCFullYear(),z.getUTCMonth(),z.getUTCDate()),m=z.getUTCHours()*60+z.getUTCMinutes();let s;if(m<360)s=day-60*M;else s=day+Math.floor(m/60)*60*M;return s-off}const fin=slotBefore(Date.now()-45*M);return new Date(u).getTime()<fin-60*M}
 (function(){
   const D=document;let up=null;try{up=typeof S!=="undefined"&&S.updated?new Date(S.updated):null}catch(e){}
   if(!up||isNaN(up))return;
