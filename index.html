@@ -28,6 +28,7 @@ nav{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px 8px;bac
 .pages button i{font-style:normal;margin-right:4px}
 @media (min-width:1400px){.pages button{font-size:14px;padding:10px 12px}}
 @media (max-width:1120px){.pages button{padding:7px 9px;display:grid;justify-items:center;gap:4px;font-size:11.5px}.pages button i{margin:0;font-size:17px}}
+@media (max-width:900px) and (min-width:701px){.logo{display:none}nav{padding:8px 8px 6px;gap:7px}.pages{gap:0}.pages button{padding:7px 4px}}
 .pages button.on{color:#1b0f05}
 .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:10px;background:linear-gradient(140deg,var(--gold),var(--ember));box-shadow:0 6px 20px -6px rgba(255,140,70,.85);transition:left .55s var(--spring),width .55s var(--spring)}
 .rf{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--spring),color .3s}
@@ -56,7 +57,7 @@ main iframe.on{opacity:1;visibility:visible;transform:none;transition:opacity .4
 const P=[["HQ","⛰️","hq.html"],["On Fire","🔥","scoreboard.html"],["Fresh Drop","🆕","newest.html"],["On Deck","🗓️","next.html"],["Pulse","📈","report.html"],["The Climb","🎯","plan.html"],["Playbook","🧠","playbook.html"],["Hit DNA","🧬","dna.html"],["Hooks","🪝","hooks.html"],["Crowd","👥","crowd.html"],["Rivals","👀","rivals.html"],["Vault","💎","vault.html"]];  /* owner 2026-12-22: 12 pages, better names, no tabs inside. First six = what is happening, last six = how to win */
 const $=id=>document.getElementById(id),bar=$("pages"),pill=$("pill"),main=$("main");
 const btns=P.map(([n,ic],i)=>{const b=document.createElement("button");b.innerHTML=`<i>${ic}</i>${n}`;b.onclick=()=>go(i);bar.appendChild(b);return b});
-const BUILD="d4f5d64dab";  /* publish_web.py stamps this; status.json carries the live one (2026-12-21: iPad kept an old shell) */
+const BUILD="d3831d1875";  /* publish_web.py stamps this; status.json carries the live one (2026-12-21: iPad kept an old shell) */
 const frames=[];let cur=-1,loadedAt=[];
 function frame(i){if(frames[i])return frames[i];const f=document.createElement("iframe");f.title=P[i][0];f.src=P[i][2]+"?app=1&t="+Date.now();
   f.onload=()=>{loadedAt[i]=Date.now();if(i===cur)$("load").style.opacity=0};main.appendChild(f);return frames[i]=f}
