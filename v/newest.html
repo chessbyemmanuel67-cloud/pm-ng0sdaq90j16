@@ -494,7 +494,7 @@ next(){const w=MK[0],rd=(S.ready||[]).length,op=OPEN?`${dayS(OPEN.at)} ${OPEN.tm
  i:[{q:".mkc .c",g:"info",s:"The bars fill in five steps: script and voice, footage, edit and checks, final, ready."},
  {k:"Story race",g:"info",s:"Five lights per story: it went big before, strong ending, moment on video, enough film, facts checked."}]}},
 
-live(){const t=GO[0],e=D24*share;return{a:[R24>=.05?"good":R24>-.15?"ok":"bad",R24>=.05?"The channel is growing today":R24>-.15?"The channel is steady today":"The channel is slower today",`<b>${f(D24)}</b> views in 24 hours. About <b>${f(e)}</b> count for the 10M, and we need ${f(need)}.`],
+live(){const t=GO[0],e=D24*share;return{a:[R24>=.05?"good":R24>-.15?"ok":"bad",R24>=.05?"The channel is growing today":R24>-.15?"The channel is steady today":"The channel is slower today",`<b data-l24="short">${f(D24)}</b> views in 24 hours. About <b>${f(e)}</b> count for the 10M, and we need ${f(need)}.`],
  i:[{q:".live-c",g:"info",s:"The bright line is all your views. The coloured part is one Short. The more it fills, the more that one carries us."},
  {q:".live-c",r:"#rgG",g:"info",s:"The gold part is my guess for the next 6 hours. In our test, 8 of 10 real results landed inside it."}]}},
 
@@ -560,7 +560,7 @@ function livePaint(){const n=LVN;if(!n||Date.now()-new Date(n.at)>15*6e4){docume
  /* YouTube's public counter runs behind Studio on a fast Short (23 Dec: 1.30M public, 1.58M in Studio). So: Studio's number + the new views since that read, and never less than what is on screen */
  document.querySelectorAll("[data-lv]").forEach(el=>{const i=el.dataset.lv,b=+el.dataset.b||0,pv=n.v[i],same=n.g&&n.since===H.read;if(!pv||(!same&&pv<=b))return;roll(el,Math.max(el._v||0,pv,b+(same?n.g[i]||0:0)),fin);dot(el)});
  /* last 24 hours = the Studio hours that still count + the real new views since that read */
- if(n.g&&n.since===H.read&&CH.length>=25){const h=Math.max(0,(new Date(n.at)-new Date(n.since))/36e5),q=CH.slice(-24);let off=0;for(let i=0;i<Math.min(24,h);i++)off+=q[i]*Math.min(1,h-i);const tot=sum(q)-off+sum(Object.values(n.g));document.querySelectorAll("[data-l24]").forEach(el=>{roll(el,tot,el.dataset.l24==="f"?fin:full);dot(el)})}
+ if(n.g&&n.since===H.read&&CH.length>=25){const h=Math.max(0,(new Date(n.at)-new Date(n.since))/36e5),q=CH.slice(-24);let off=0;for(let i=0;i<Math.min(24,h);i++)off+=q[i]*Math.min(1,h-i);const tot=sum(q)-off+sum(Object.values(n.g));document.querySelectorAll("[data-l24]").forEach(el=>{roll(el,tot,el.dataset.l24==="f"?fin:el.dataset.l24==="short"?f:full);dot(el)})}
  document.querySelectorAll("[data-lh]").forEach(el=>{el.textContent=n.h?" · +"+full(n.h)+" in the last hour":""})}
 setInterval(livePaint,6e4);
 let CX=[];function chips(a){CX=a;clock()}
