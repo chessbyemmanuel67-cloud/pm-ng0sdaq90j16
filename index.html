@@ -331,7 +331,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="ce3923f2fe";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="b29fa0f060";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Guesses","How big we think they get","#guesses",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
@@ -832,6 +832,8 @@ div.wx-ln{cursor:default}div.wx-ln:hover{transform:none;background:rgba(255,255,
 .tfr,.knw .kn,.ti2,.lrw:has(.pic),.ldc .pic,.gtn .pic:not(.hid){cursor:pointer}.tfr,.knw .kn{transition:transform .35s var(--spring),border-color .25s}.tfr:hover,.knw .kn:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc,var(--ac)) 60%,transparent)}
 /* a rival's Short on an upright screen: video on top, its numbers below at full width (they were cut off beside it) */
 @media (max-aspect-ratio:1/1),(max-width:760px){.sheet .dv.rvw{display:flex;flex-direction:column;overflow-y:auto;gap:14px;scrollbar-width:none}.sheet .dv.rvw::-webkit-scrollbar{display:none}.sheet .dv.rvw>.vid{flex:none;align-self:center;width:min(100%,400px);height:auto;max-width:none;aspect-ratio:9/16}.sheet .dv.rvw>.stk{display:flex;flex-direction:column;flex:none;gap:10px}.sheet .dv.rvw>.stk>*{flex:none}}
+
+.wx-bar button{white-space:nowrap}
 </style><script>/* iPad and iPhone: Safari turns a tap on a plain card or row into a click only when a box around it has its own click handler; listeners on the window or document do not count. Without this, only real buttons work on the owner's tablet (found on an iPad, 25 Dec). */
 (()=>{const on=e=>{if(e.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&!e.onclick)e.onclick=()=>{}};document.documentElement.style.webkitTapHighlightColor="transparent";[...document.body.children].forEach(on);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(on))).observe(document.body,{childList:true})})();
 /* The watch screen: one place for every video (owner 25 Dec 2026). It takes over short(), other(), review() and script() from app.html,
