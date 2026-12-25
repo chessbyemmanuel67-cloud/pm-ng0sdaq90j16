@@ -331,7 +331,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="a3f8bc2c88";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="e0aa4fe0f6";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Guesses","How big we think they get","#guesses",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
@@ -818,7 +818,7 @@ div.wx-ln{cursor:default}div.wx-ln:hover{transform:none;background:rgba(255,255,
 .wx .sv g[data-y]{cursor:pointer}
 .wx-c textarea{width:100%;min-height:90px}
 @media (max-aspect-ratio:1/1),(max-width:760px){
-  .wx,.wx.wide{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;gap:var(--g)}
+  .wx,.wx.wide{display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:var(--g)}
   .wx>*{flex:none}
   .wx .wx-l,.wx.wide .wx-l{width:min(100%,calc(58dvh*.5625));align-self:center}
   .wx.wide .wx-l{width:100%}
@@ -828,6 +828,7 @@ div.wx-ln{cursor:default}div.wx-ln:hover{transform:none;background:rgba(255,255,
 @media (max-width:520px){.wx .wx-l{width:min(100%,300px)}.wx-n{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-pair{grid-template-columns:minmax(0,1fr)}.wx-g{height:210px}}
 @media (prefers-reduced-motion:no-preference){.wx-r>*{animation:wxin .6s var(--spring) backwards}.wx-r>:nth-child(2){animation-delay:.05s}.wx-r>:nth-child(3){animation-delay:.1s}.wx-r>:nth-child(4){animation-delay:.15s}.wx-r>:nth-child(n+5){animation-delay:.2s}}
 @keyframes wxin{from{opacity:0;transform:translateY(14px)}}
+.tfr,.knw .kn,.ti2,.lrw:has(.pic),.ldc .pic,.gtn .pic:not(.hid){cursor:pointer}.tfr,.knw .kn{transition:transform .35s var(--spring),border-color .25s}.tfr:hover,.knw .kn:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc,var(--ac)) 60%,transparent)}
 </style><script>/* The watch screen: one place for every video (owner 25 Dec 2026). It takes over short(), other(), review() and script() from app.html,
    so it must load after app.html's own script. publish_web.py and test_copy.py put it into the page. */
 (()=>{
@@ -888,14 +889,14 @@ function watch(y,rv){const C=D.curves[y],own=S1(y),r=own||{yt:y,title:(C&&C.titl
  if(h)hours("hr",h);if(own)dots(r)}
 
 /* a film we may retell, a planned Short, or a Short our viewers watched */
-function film(y){const s=D.stories.find(x=>x.yt===y),p=D.plan.find(x=>x.yt===y),w=D.watching.find(x=>x[0]===y),k="yt:"+y;if(!s&&!p&&!w)return closeSheet();
+function film(y){const s=D.stories.find(x=>x.yt===y),p=D.plan.find(x=>x.yt===y),w=D.watching.find(x=>x[0]===y),k="yt:"+y;if(!s&&!p&&!w){const ch=((D.taste||{}).channels||[]).find(c=>c[3]===y);return peek(y,ch?ch[0]:"")}
  const t=p?p.t:s?s.title:w[1],vw=(s&&s.views)||(p&&p.views)||(w?f(w[3]):""),ty=s&&s.lane,same=ty?D.shorts.filter(r=>r.type===ty).sort((a,b)=>b.engaged-a.engaged).slice(0,4):[];
  const scr=p&&D.coach&&D.coach.scripts.find(x=>x.nn===p.nn),ours=p?unlisted(p.no||p.nn):"";
  const rel=w?D.watching.filter(x=>x[0]!==y).sort((a,b)=>b[3]-a[3]).slice(0,8).map(x=>row(x[0],x[1],x[2],f(x[3]))):same.map(r=>row(r.yt,r.title,"",f(r.engaged)));
  $("sheet").innerHTML=head(t,(ty?`<span class="tag" style="--cc:var(--vio)">${esc(ty)}</span>`:"")+(p?`<span class="tag" style="--cc:var(--mint)">${p.no?"#"+esc(p.no)+", ":""}${dday(p.d)} ${p.tm}</span>`:"")+star(k))+
  `<div class="wx ${w?"":"wide"}"><div class="wx-l">${vid(y,w?{}:{h:1})}${bar()}<p class="wx-tag">${w?"The Short our viewers watched":"The film the story comes from"}</p></div><div class="wx-r">
  ${ours?`<button class="btn hot" data-o="our:${ours}:${esc(p.nn)}">Watch our finished version</button>`:""}
- <div class="wx-n"><div class="c" style="--cc:var(--vio)"><div class="k">${w?esc(w[2]):"Views on the original"}</div><b>${esc(vw||"Not counted")}</b>${w?`<small>posted ${dday(w[4])}</small>`:""}</div>${p?`<div class="c" style="--cc:var(--mint)"><div class="k">Where it is</div><b style="font-size:19px">${esc(p.stage)}</b><small>planned ${dday(p.d)} ${p.tm}</small></div>`:""}</div>
+ <div class="wx-n">${vw?`<div class="c" style="--cc:var(--vio)"><div class="k">${w?esc(w[2]):"Views on the original"}</div><b>${esc(vw)}</b>${w?`<small>posted ${dday(w[4])}</small>`:""}</div>`:""}${p?`<div class="c" style="--cc:var(--mint)"><div class="k">Where it is</div><b style="font-size:19px">${esc(p.stage)}</b><small>planned ${dday(p.d)} ${p.tm}</small></div>`:""}</div>
  ${s?card("Why this story",t2(s.why),"var(--ac2)")+card("Proof it works",t2(s.proof),"var(--mint)"):""}
  ${scr?`<button class="btn" data-o="script:${esc(scr.nn)}">Read the script</button>`:""}
  ${rel.length?card(w?"They also watched":"How this kind did for us",`<div class="wx-rows">${rel.join("")}</div>`,"var(--ice)",w?"views":"engaged views"):""}
@@ -903,8 +904,8 @@ function film(y){const s=D.stories.find(x=>x.yt===y),p=D.plan.find(x=>x.yt===y),
  wireV(y);wireBar()}
 
 /* our own upload that is not public yet */
-function ours(y,nn){const s=D.coach&&D.coach.scripts.find(x=>x.nn===nn),p=D.plan.find(x=>x.nn===nn),t=(s&&s.title)||(p&&p.t)||"Our new Short";
- $("sheet").innerHTML=head(t,'<span class="tag" style="--cc:var(--mint)">Uploaded, not public yet</span>')+`<div class="wx"><div class="wx-l">${vid(y,{p:(s&&s.pic)||(p&&p.yt)||y})}${bar()}</div><div class="wx-r">${s?card("My verdict",t2(s.verdict),"var(--mint)")+card("The script",`<div class="wx-lines">${s.lines.map(l=>`<button class="wx-ln" data-j="${l.a}"><u>${mmss(l.a)}</u><span>${esc(l.t)}</span></button>`).join("")}</div>`,"var(--vio)","tap a line to watch from there")+`<button class="btn" data-o="script:${esc(nn)}">Open the script page</button>`:""}${note("yt:"+y,"What would you change?")}</div></div>`;
+function ours(y,nn){const s=D.coach&&D.coach.scripts.find(x=>x.nn===nn),p=D.plan.find(x=>x.nn===nn),rd=(D.ready||[]).find(x=>(x.unlisted||"").includes(y)),mk=(D.making||[]).find(x=>rd&&String(x.no)===String(+rd.nn)),t=(s&&s.title)||(rd&&rd.title)||(p&&p.t)||"Our new Short";
+ $("sheet").innerHTML=head(t,'<span class="tag" style="--cc:var(--mint)">Uploaded, not public yet</span>')+`<div class="wx"><div class="wx-l">${vid(y,{p:(s&&s.pic)||(p&&p.yt)||(mk&&mk.yt)||y})}${bar()}</div><div class="wx-r">${card("Not public yet",`<p class="wx-t">Our finished video. Press Watch to see it.</p><p class="wx-m">Its numbers start when it goes public.</p>`,"var(--mint)")}${s?card("My verdict",t2(s.verdict),"var(--mint)")+card("The script",`<div class="wx-lines">${s.lines.map(l=>`<button class="wx-ln" data-j="${l.a}"><u>${mmss(l.a)}</u><span>${esc(l.t)}</span></button>`).join("")}</div>`,"var(--vio)","tap a line to watch from there")+`<button class="btn" data-o="script:${esc(nn)}">Open the script page</button>`:""}${note("yt:"+y,"What would you change?")}</div></div>`;
  wireV(y);wireBar();$("sheet").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>jump(+b.dataset.j,0))}
 
 /* a script on Coach: the video beside it (ours when there is one, else the film it comes from) */
@@ -912,8 +913,9 @@ function scriptPage(nn){const S=D.coach.scripts,i=S.findIndex(s=>s.nn===nn),s=S[
  const p=D.plan.find(x=>x.nn===nn),posted=s.yt&&S1(s.yt)?s.yt:"",up=posted?"":unlisted(s.no||s.nn),src=posted||up?"":(p&&p.yt)||"",y=posted||up||src,mine=!!(posted||up),end=s.lines[s.lines.length-1].a+6,cover=s.pic||y;
  const left=y?`${vid(y,src?{h:1,p:cover}:{p:cover})}${bar()}<p class="wx-tag">${posted?"Our Short":up?"Our upload, not public yet":"Not made yet. This is the film it comes from."}</p>`:`<div class="vid v"><div class="pic" ${bgi(cover,1)}></div></div><p class="wx-tag">Not made yet, so there is nothing to play.</p>`;
  const lines=`<div class="wx-lines">${s.lines.map(l=>{const body=`<u>${mmss(l.a)}</u><span>${l.voice?'<span class="tag" style="--cc:var(--vio)">Real voice</span> ':""}${esc(l.t)}${l.flag?`<small class="dn">${esc(l.flag)}</small>${l.better?`<small class="wx-m">${/^Keep it/.test(l.better)?"Decision":"Better"}: ${esc(l.better)}</small>`:""}`:l.ok?`<small class="up">${esc(l.ok)}</small>`:""}</span>`,c=l.flag?"bad":l.ok?"good":"";return mine?`<button class="wx-ln ${c}" data-j="${l.a}">${body}</button>`:`<div class="wx-ln ${c}">${body}</div>`}).join("")}</div>`;
- $("sheet").innerHTML=head(s.title,`<span class="tag" style="--cc:var(--ac2)">#${esc(s.no||s.nn)}, ${esc(s.stage)}</span>${star("script:"+nn)}${arrows(i,S.length)}`)+
+ $("sheet").innerHTML=head(s.title,`<span class="tag" style="--cc:var(--ac2)">#${esc(s.no||s.nn)}</span>${star("script:"+nn)}${arrows(i,S.length)}`)+
  `<div class="wx ${src?"wide":""}"><div class="wx-l">${left}</div><div class="wx-r">${posted?`<button class="btn hot" data-o="yt:${posted}">See all its numbers</button>`:""}
+ ${s.stage?card("Where it is",t2(s.stage),"var(--ac2)"):""}
  ${card("My verdict",t2(s.verdict),"var(--mint)")}
  ${s.predict?card("My guess, not a fact",`<div class="pd"><div class="tl2"><i style="left:${s.predict.a/end*100}%;width:${(s.predict.b-s.predict.a)/end*100}%"></i></div><b>${mmss(s.predict.a)} to ${mmss(s.predict.b)}</b><span>${esc(s.predict.say)}</span></div>${s.predict.fix?`<p class="wx-m">What we do about it</p><p class="wx-t">${esc(s.predict.fix)}</p>`:""}`,"var(--red)",s.result?esc(s.result):"checked after posting"):""}
  ${s.peak?card("Peak's answer",t2(s.peak.short||s.peak.say),"var(--gold)"):""}
@@ -922,12 +924,36 @@ function scriptPage(nn){const S=D.coach.scripts,i=S.findIndex(s=>s.nn===nn),s=S[
  wireArrows(S.map(x=>x.nn),i,"script:");if(y){wireV(y);wireBar()}
  $("sheet").querySelectorAll("button[data-j]").forEach(b=>b.onclick=()=>jump(+b.dataset.j,0))}
 
+/* a picture of a video we know nothing more about (a channel's example, say): just play it */
+function peek(y,t){$("sheet").innerHTML=head(t||"The video",star("yt:"+y))+`<div class="wx"><div class="wx-l">${vid(y)}${bar()}</div><div class="wx-r">${note("yt:"+y,"What can we learn from it?")}</div></div>`;wireV(y);wireBar()}
+
+/* every card with a video picture opens that video (owner: "most things are not clickable") */
+const busy="[data-a],[data-o],[data-tk],[data-bf],[data-gl],[data-ll],[data-gw],[data-lb],[data-lk],[data-mk],[data-n],button,a,summary,input,textarea,select,label,.vid,.gwb";
+const picId=e=>{const m=e&&/img\/u?([\w-]{11})(?:\.b)?\.webp/.exec(e.style.backgroundImage||"");return m?m[1]:""};
+const cardOf=t=>t.closest(".ti2,.lrw,.ldc,.gtn,.pgr,.bfp");
+document.addEventListener("click",e=>{if(e.defaultPrevented||!D||e.target.closest(".pic.hid"))return;
+ const tf=e.target.closest(".tfr");if(tf){filmCheck(tf);return}
+ const kn=e.target.closest(".knw .kn");if(kn){go("Lessons");return}
+ if(e.target.closest(busy))return;
+ const c=cardOf(e.target),pc=e.target.closest('.pic,[style*="background-image"]')||(c&&c.querySelector('.pic[style]')),y=picId(pc);if(!y||(c&&c.querySelector(".pic.hid")))return;
+ pop(0);const h=c&&c.querySelector("h2,h3,b");open((known(y)?"yt:":"peek:")+y+(known(y)?"":":"+(h?h.textContent:"")))});
+const known=y=>S1(y)||D.curves[y]||D.stories.some(x=>x.yt===y)||D.plan.some(x=>x.yt===y)||D.watching.some(x=>x[0]===y);
+/* Stories: a film we checked opens with the question, the answer and the film itself */
+function filmCheck(el){const t=(el.querySelector("h3")||{}).textContent,x=WK&&WK.track&&(WK.track.film||[]).find(q=>q.t===t);if(!x)return;const k=String(x.k).replace(/[a-z]$/,""),s=WK.track.stories.find(q=>q.k===x.k||q.k===k||q.t===x.t),y=s&&s.yt,lab={wait:"In line",now:"Watching now",good:"Good",bad:"Not good"};
+ pop(`<div class="bfp" style="--cc:${x.s==="good"?"#54e0a4":x.s==="bad"?"#ff7480":"#ffc46b"}">${y&&pic(y,1)?`<div class="pic" ${bgi(y,1)}></div>`:""}<h2>${esc(x.t)}</h2><p><b>${lab[x.s]||""}</b></p><p>${esc(x.q||"")}</p><p class="mn">${esc(x.r||"No answer yet")}</p>${y?`<button class="btn hot" data-o="yt:${y}">Watch the film</button>`:""}</div>`)}
+
 short=y=>watch(y,0);
 review=y=>watch(y,1);
 other=film;
 script=scriptPage;
 /* "our:<video>:<plan number>" = an upload that is not public yet */
+/* "make:<folder number>" (the Videos page): our finished upload if there is one, else the script, else the film */
 const was=open;
-open=function(k,quiet){if(!D||!k.startsWith("our:"))return was(k,quiet);const[,y,nn]=k.split(":");stopV();draws=[];$("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false");main.classList.add("back");ours(y,nn);if(!quiet){H.push(k);history.pushState({pm:1},"")}redraw()};
+const mine=(k,quiet,fn)=>{stopV();draws=[];$("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false");main.classList.add("back");$("sheet").scrollTop=0;fn();if(!quiet){H.push(k);history.pushState({pm:1},"")}redraw()};
+open=function(k,quiet){if(!D)return was(k,quiet);const a=k.split(":");
+ if(a[0]==="our")return mine(k,quiet,()=>ours(a[1],a[2]));
+ if(a[0]==="peek")return mine(k,quiet,()=>peek(a[1],a.slice(2).join(":")));
+ if(a[0]==="make"){const n=a[1],s=D.coach&&D.coach.scripts.find(x=>String(x.no)===n),p=D.plan.find(x=>String(x.no)===n||x.nn===n),u=unlisted(n);if(u)return open("our:"+u+":"+((s&&s.nn)||(p&&p.nn)||n),quiet);if(!s&&p&&p.yt)return open("yt:"+p.yt,quiet);if(!s){const m=(D.making||[]).find(x=>String(x.no)===n),y=(m&&m.yt)||a[2];if(y)return open("yt:"+y,quiet)}return was("make:"+n,quiet)}
+ return was(k,quiet)};
 })();
 </script></body></html>
