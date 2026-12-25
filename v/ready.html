@@ -450,7 +450,7 @@ next(){const paint=()=>{const RC=((S.feed||{}).race||[]),LN=MK.filter(m=>!heldM(
  ${part("Being made",A.length?`${A.length} on the way`:"",A.length?`<div class="vrs">${A.map(mkRow).join("")}</div>`:'<p class="odn">Nothing is being built right now.</p>')}
  ${WT?`<div class="c vr wts" data-go="Stories" style="--cc:#ffc46b"><div class="vrt"><h3>Stories ready to make</h3><p>See them in Stories, strongest first</p></div><div class="vre"><b>Open</b></div></div>`:""}
  ${NX.length?part("Up next","stories with my GO",`<div class="vrs">${NX.map(x=>row({yt:x.yt,t:x.t,p:esc((x.next||"").split(",")[0]),e:"<b>GO</b>",cc:"#54e0a4"})).join("")}</div>`):""}
- ${HD.length?part("On hold","they wait for your word",`<div class="vrs hold">${HD.map(([n,t,y,s])=>row({yt:y,at:`data-mk="${esc(n)}"`,cc:"#a98bff",t,e:`<b>${esc(s)}</b><span>#${esc(n)}</span>`})).join("")}</div>`):""}
+ ${HD.length?part("On hold","not being made now",`<div class="vrs hold">${HD.map(([n,t,y,s])=>row({yt:y,at:`data-mk="${esc(n)}"`,cc:"#a98bff",t,e:`<b>${esc(s)}</b><span>#${esc(n)}</span>`})).join("")}</div>`):""}
  ${OPEN?`<p class="frt">First free time to post: <b>${dayT(OPEN.at)}</b></p>`:""}`;if(window.pmHead)pmHead()};paint();READYP=paint;setInterval(paint,6e4)},
 
 ready(){let L=[];const st=r=>r.hold?["Waiting for your word","#a98bff"]:r.unlisted?["Uploaded","#54e0a4"]:["Upload is next","#ffc46b"],late=r=>r.at&&Date.now()-new Date(r.at)>9e5;
