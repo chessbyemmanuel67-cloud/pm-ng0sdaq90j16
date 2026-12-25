@@ -331,7 +331,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="351d102141";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="a3f8bc2c88";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Guesses","How big we think they get","#guesses",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
@@ -766,4 +766,168 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 addEventListener("offline",()=>toast("No internet. These are the last numbers I saved"));addEventListener("online",()=>{status();refresh(true)});if(navigator.onLine===false)setTimeout(()=>toast("No internet. These are the last numbers I saved"),1200);
 
 </script>
-</body></html>
+<style>/* The watch screen (owner 25 Dec 2026: "when I click on the video I want to watch it, rewatch it, and see the stats by the side").
+   Every class starts with wx so it can never clash with a style elsewhere (the old Short screen went blank because ".sho" was also the shooting star). */
+.wx{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}
+.wx-l{display:flex;flex-direction:column;gap:10px;min-height:0;width:clamp(220px,calc((100dvh - 232px)*.5625),34vw)}
+.wx-l .vid.v{width:100%;height:auto;max-width:none;aspect-ratio:9/16;flex:none;align-self:stretch;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.wx-l .vid.h{width:100%;flex:none}
+.wx.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.wx.wide .wx-l{width:auto}
+.wx .vid .pic{background-size:cover;background-position:center}
+.wx .vid.h .pic{background-size:cover}
+.wx-r{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;display:flex;flex-direction:column;gap:var(--g);padding-bottom:6px}
+.wx-r>*{flex:none}
+.wx-bar{display:flex;gap:8px}
+.wx-bar button{flex:1;min-height:44px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:13.5px;font-weight:750;cursor:pointer;transition:transform .35s var(--spring),background .2s}
+.wx-bar button:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.wx-bar button:active{transform:scale(.95)}
+.wx-bar button.go{background:linear-gradient(140deg,var(--ac2),var(--ac));color:#1b0f05;border-color:transparent}
+.wx-say{min-height:4.4em;display:grid;place-content:center;text-align:center;font-weight:750;font-size:15.5px;line-height:1.35;padding:0 6px}
+.wx-say span{color:var(--dim);transition:color .12s}.wx-say span.s{color:var(--ink)}.wx-say span.x{color:var(--ac2)}
+.wx-tag{font-size:12.5px;font-weight:700;color:var(--mute);text-align:center}
+.wx-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:var(--g)}
+.wx-n .c{padding:13px 15px}
+.wx-n .k{font-size:11.5px}
+.wx-n b{display:block;font-size:clamp(24px,2.7vw,36px);font-weight:800;letter-spacing:-1px;margin:6px 0 2px;font-variant-numeric:tabular-nums;line-height:1.05}
+.wx-n small{display:block;font-size:12px;font-weight:650;color:var(--mute);line-height:1.35}
+.wx-n small i{font-style:normal;color:#54e0a4}.wx-n small i.dn{color:#ff7480}
+.wx-c{padding:16px 18px;min-height:0}
+.wx-c>.k{margin-bottom:10px}
+.wx-g{height:250px;position:relative}.wx-g.sm{height:170px}.wx-g.dots{height:260px}
+.wx-t{font-size:15.5px;font-weight:700;line-height:1.45}
+.wx-t+.wx-t{margin-top:8px}
+.wx-m{color:var(--mute);font-weight:650;font-size:13.5px;line-height:1.45;margin-top:5px}
+.wx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.wx-pair>:only-child{grid-column:1/-1}
+.wx-q{text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .35s var(--spring),border-color .25s}
+.wx-q:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc) 60%,transparent)}.wx-q:active{transform:scale(.98)}
+.wx-q q{display:block;font-size:15.5px;font-weight:750;line-height:1.4;margin:4px 0 8px}
+.wx-go{margin-left:auto;font-style:normal;font-size:12px;font-weight:750;color:var(--mute)}
+.wx-lines{display:flex;flex-direction:column;gap:6px}
+.wx-ln{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;text-align:left;width:100%;padding:11px 13px;border:0;border-left:3px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;transition:background .2s,transform .35s var(--spring),border-color .2s}
+.wx-ln:hover{background:rgba(255,255,255,.09);transform:translateX(3px)}
+.wx-ln u{text-decoration:none;color:var(--mute);font-weight:700;font-size:12.5px;padding-top:2px}
+.wx-ln span{font-weight:650;font-size:14.5px;line-height:1.4}
+.wx-ln small{display:block;margin-top:4px;font-size:13px;font-weight:700}
+.wx-ln.good{border-left-color:var(--mint)}.wx-ln.bad{border-left-color:var(--red)}
+.wx-ln.on{background:linear-gradient(100deg,rgba(255,160,80,.24),rgba(255,122,69,.08));border-left-color:var(--ac2)}
+div.wx-ln{cursor:default}div.wx-ln:hover{transform:none;background:rgba(255,255,255,.04)}
+.wx-gs{display:inline-block;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:800;background:rgba(255,196,107,.16);color:#ffc46b;margin-bottom:9px}
+.wx-gs.right{background:rgba(84,224,164,.15);color:#54e0a4}.wx-gs.wrong{background:rgba(255,116,128,.15);color:#ff7480}
+.wx-rows{display:flex;flex-direction:column;gap:8px}
+.wx-rows .li{cursor:pointer;transition:transform .35s var(--spring)}.wx-rows .li:hover{transform:translateX(4px)}
+.wx .sv g[data-y]{cursor:pointer}
+.wx-c textarea{width:100%;min-height:90px}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+  .wx,.wx.wide{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;gap:var(--g)}
+  .wx>*{flex:none}
+  .wx .wx-l,.wx.wide .wx-l{width:min(100%,calc(58dvh*.5625));align-self:center}
+  .wx.wide .wx-l{width:100%}
+  .wx-r{overflow:visible}
+  .wx-n b{font-size:25px}
+}
+@media (max-width:520px){.wx .wx-l{width:min(100%,300px)}.wx-n{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-pair{grid-template-columns:minmax(0,1fr)}.wx-g{height:210px}}
+@media (prefers-reduced-motion:no-preference){.wx-r>*{animation:wxin .6s var(--spring) backwards}.wx-r>:nth-child(2){animation-delay:.05s}.wx-r>:nth-child(3){animation-delay:.1s}.wx-r>:nth-child(4){animation-delay:.15s}.wx-r>:nth-child(n+5){animation-delay:.2s}}
+@keyframes wxin{from{opacity:0;transform:translateY(14px)}}
+</style><script>/* The watch screen: one place for every video (owner 25 Dec 2026). It takes over short(), other(), review() and script() from app.html,
+   so it must load after app.html's own script. publish_web.py and test_copy.py put it into the page. */
+(()=>{
+const card=(title,body,cc,hint)=>body?`<div class="c wx-c" style="--cc:${cc||"var(--ac2)"}"><div class="k">${title}${hint?`<i>${hint}</i>`:""}</div>${body}</div>`:"";
+const med=a=>{const s=a.slice().sort((x,y)=>x-y);return s.length?s[s.length>>1]:0};
+const t2=(a,b)=>`${a?`<p class="wx-t">${esc(a)}</p>`:""}${b?`<p class="wx-m">${esc(b)}</p>`:""}`;
+const arrows=(i,n)=>i<0?"":`<button class="ib" id="pv" aria-label="Previous" ${i?"":"disabled"}>${ic("l")}</button><button class="ib" id="nx" aria-label="Next" ${i<n-1?"":"disabled"}>${ic("r")}</button>`;
+const wireArrows=(L,i,pre)=>{if($("pv"))$("pv").onclick=()=>open(pre+L[i-1],1);if($("nx"))$("nx").onclick=()=>open(pre+L[i+1],1)};
+const unlisted=no=>{const r=(D.ready||[]).find(x=>String(+x.nn)===String(+no)),m=r&&/([\w-]{11})(?:\?|$)/.exec(r.unlisted||"");return m?m[1]:""};
+
+/* the buttons under the picture: play, go back, slow down. They work before the video has loaded too */
+const bar=()=>`<div class="wx-bar"><button class="go" id="wxp">Watch</button><button id="wx0">Restart</button><button id="wxb">Back 5 s</button><button id="wxs">Speed 1x</button></div>`;
+function wireBar(){const p=$("wxp");if(!p)return;const R=[1,.5,.75,1.5];let k=0;
+ p.onclick=()=>{if(!V)return;if(!V.fr)return startV(V.from||0);cmd(V.play?"pauseVideo":"playVideo")};
+ $("wx0").onclick=()=>{if(V){V.from=0;startV(0)}};
+ $("wxb").onclick=()=>{if(V){if(V.fr)startV(Math.max(0,(V.t||0)-5));else startV(0)}};
+ $("wxs").onclick=()=>{if(!V)return;k=(k+1)%R.length;$("wxs").textContent="Speed "+R[k]+"x";if(!V.fr)startV(V.from||0);cmd("setPlaybackRate",[R[k]]);setTimeout(()=>cmd("setPlaybackRate",[R[k]]),1800)};
+ const lab=setInterval(()=>{if(!p.isConnected)return clearInterval(lab);const t=V&&V.fr&&V.play?"Pause":"Watch";if(p.textContent!==t)p.textContent=t},300)}
+
+/* one tile per number, with where it stands among our Shorts */
+function tiles(r){const A=D.shorts,put=(name,val,show,g,cc,fmt)=>{if(val==null||val!==val)return"";const u=med(A.map(g).filter(x=>x===x&&x!=null)),up=g(r)>=u;return`<div class="c" style="--cc:${cc}"><div class="k">${name}</div><b>${show}</b><small>${ord(rank(r,g))} of ${A.length} · <i class="${up?"":"dn"}">usual ${fmt(u)}</i></small></div>`};
+ const per=x=>x.likes/Math.max(1,x.engaged)*100,subk=x=>x.subs/Math.max(1,x.engaged)*1e3,N=WK&&WK.num,lh=N&&N.hg&&N.hg[r.yt];
+ return`<div class="wx-n">${put("Views",r.views,f(r.views),x=>x.views,"#ff7a45",f)}${put("Stayed",r.stayed,Math.round(r.stayed)+"%",x=>x.stayed,"#54e0a4",v=>Math.round(v)+"%")}${put("Watched, on average",r.avd,esc(r.avd),x=>sec(x.avd),"#a98bff",mmss)}${put("Engaged views",r.engaged,f(r.engaged),x=>x.engaged,"#ffc46b",f)}${put("Likes",r.likes,f(r.likes),x=>x.likes,"#ff7480",f)}${put("New subscribers",r.subs,f(r.subs),x=>x.subs,"#7cc8ff",f)}${r.engaged?put("Likes per 100",per(r),per(r).toFixed(1),per,"#ff9a6b",v=>v.toFixed(1)):""}${r.engaged?put("Subs per 1,000",subk(r),subk(r).toFixed(1),subk,"#b6f28f",v=>v.toFixed(1)):""}${lh!=null?`<div class="c" style="--cc:#54e0a4"><div class="k">Last hour</div><b>+${f(lh)}</b><small>views, ${WK.num.at?"read "+ago(WK.num.at):"live"}</small></div>`:""}</div>`}
+
+/* what we guessed before the numbers came, and what really happened */
+function guess(y){const g=(D.guesses||[]).find(x=>x.yt===y);if(!g)return"";const st=g.state==="right"?["right","We were right"]:g.state==="wrong"?["wrong","We were wrong"]:["","Not checked yet"],u=g.full||{};
+ const main=`<span class="wx-gs ${st[0]}">${st[1]}</span><p class="wx-t">${esc(g.guess)}</p><p class="wx-m">${esc(g.why||"")}</p>${g.got?`<p class="wx-t" style="margin-top:12px">What happened: ${esc(g.got)}</p>`:g.check?`<p class="wx-m">${esc(g.check)}</p>`:""}${g.cause?`<p class="wx-m">Why: ${esc(g.cause)}</p>`:""}${g.lesson?`<p class="wx-t" style="margin-top:10px">Lesson: ${esc(g.lesson)}</p>`:""}`;
+ const study=[["Why it went as it did",u.went],["What was good",u.well],["What we keep",u.keep],["What went wrong",u.wrong],["What we do better",u.better]].filter(q=>q[1]).map(([t,x])=>`<p class="wx-m" style="margin-top:12px">${t}</p><p class="wx-t">${esc(x)}</p>`).join("");
+ return card("Our guess",main,"var(--gold)")+card("What we learned from it",study,"var(--mint)",u.sure?esc(u.sure):"")}
+
+/* every dot is one of our Shorts: tap one to open it */
+function dots(r){draw("wxd",(el,W,H)=>{const M=[["Engaged",x=>Math.log10(Math.max(x.engaged,500)),x=>f(x.engaged)],["Stayed",x=>x.stayed,x=>Math.round(x.stayed)+"%"],["Watched",x=>sec(x.avd),x=>x.avd],["Likes per 100",x=>x.likes/Math.max(1,x.engaged)*100,x=>(x.likes/Math.max(1,x.engaged)*100).toFixed(1)],["Subs per 1,000",x=>x.subs/Math.max(1,x.engaged)*1e3,x=>(x.subs/Math.max(1,x.engaged)*1e3).toFixed(1)]],rh=H/M.length,L=W<420?88:108,R=58;let s="";
+ M.forEach(([l,g,fm],q)=>{const a=D.shorts.map(g),lo=Math.min(...a),hi=Math.max(...a),x=v=>L+(W-L-R)*(v-lo)/((hi-lo)||1),Y=rh*(q+.5);s+=`<path class="gl" d="M${L} ${Y}H${W-R}"/><text x="0" y="${Y+4}" class="w">${l}</text>`;D.shorts.forEach(z=>{if(z.yt!==r.yt)s+=`<g data-y="${z.yt}"><title>${esc(z.title)}: ${fm(z)}</title><circle cx="${x(g(z))}" cy="${Y}" r="11" fill="transparent"/><circle cx="${x(g(z))}" cy="${Y}" r="5" fill="#8a8496" fill-opacity=".6"/></g>`});s+=`<circle cx="${x(g(r))}" cy="${Y}" r="15" fill="var(--ac)" opacity=".25"/><circle cx="${x(g(r))}" cy="${Y}" r="8" fill="var(--ac2)" stroke="#14131c" stroke-width="2"/><text class="w" x="${W}" y="${Y+5}" text-anchor="end" style="font-size:16px;font-weight:800">${fm(r)}</text>`});
+ el.innerHTML=`<svg class="sv" viewBox="0 0 ${W} ${H}">${s}</svg>`;el.querySelectorAll("g[data-y]").forEach(g=>g.onclick=()=>open("yt:"+g.dataset.y))})}
+
+const jump=(t,priv)=>{if(!priv&&V){V.from=t;startV(t)}};
+
+/* one of our own Shorts */
+function watch(y,rv){const C=D.curves[y],own=S1(y),r=own||{yt:y,title:(C&&C.title)||"Older Short",priv:C&&C.pub?0:1,old:1,stayed:C&&C.stayed},h0=D.hourly.videos[y],h=h0&&h0.slice(Math.max(0,Math.min(h0.findIndex(v=>v>0),h0.length-12))),k="yt:"+y,priv=!!r.priv;
+ const R=D.coach?D.coach.reviews:[],rev=R.find(x=>x.yt===y),L=rv?R.map(x=>x.yt):seq(),i=L.indexOf(y),age=r.posted?(Date.now()-new Date(r.posted+"T17:00:00+02:00"))/864e5:99;
+ const scr=D.coach&&D.coach.scripts.find(s=>s.yt===y);
+ const nums=own?tiles(r):r.stayed?`<div class="wx-n"><div class="c" style="--cc:#54e0a4"><div class="k">Stayed</div><b>${Math.round(r.stayed)}%</b><small>${priv?"now private":"older Short"}</small></div></div>`:"";
+ const revCards=rev?`<div class="wx-pair">${[[rev.weak,"Where they left","var(--red)"],[rev.good,"What held them","var(--mint)"]].map(([o,t,c])=>`<button class="c wx-c wx-q" style="--cc:${c}" data-j="${o.a}"><div class="k">${t}<i class="wx-go">▶ ${mmss(o.a)}</i></div><q>${esc(o.line.replace(/^[“"]+|[”"]+$/g,""))}</q><p class="wx-m">${esc(o.why)}</p></button>`).join("")}</div>${card("Next time",`<p class="wx-t">${esc(rev.next)}</p>`,"var(--ac2)")}`:"";
+ const graph=C?card("Still watching",'<div class="wx-g" id="cv"></div>',"var(--ac)","drag it, the video follows"):card("Still watching",`<p class="wx-m">${age<3?"No watch graph yet. It comes after the first day.":"We have no watch graph for this one."}</p>`);
+ const moments=C&&C.m.length?card("Moments that mattered",`<div class="wx-lines">${C.m.map(([a,b,t,w])=>`<button class="wx-ln ${t==="drop"?"bad":"good"}" data-j="${a}"><u>${mmss(a)}</u><span>${esc(w)}<small class="${t==="drop"?"dn":"up"}">${t==="drop"?"people left here":"this held them"}</small></span></button>`).join("")}</div>`,"var(--mint)",priv?"":"tap to watch it"):"";
+ const words=C?card("Every line",`<div class="wx-lines" id="wxw">${C.l.map(l=>`<button class="wx-ln" data-j="${l[0][1]}" data-t="${l[0][1]}"><u>${mmss(l[0][1])}</u><span>${esc(l.map(w=>w[0]).join(" "))}</span></button>`).join("")}</div>`,"var(--vio)",priv?"":"tap a line to watch from there"):scr?card("The script",`<div class="wx-lines">${scr.lines.map(l=>`<button class="wx-ln" data-j="${l.a}" data-t="${l.a}"><u>${mmss(l.a)}</u><span>${esc(l.t)}</span></button>`).join("")}</div>`,"var(--vio)"):"";
+ const same=D.shorts.filter(x=>x.type&&x.type===r.type&&x.yt!==y).sort((a,b)=>b.engaged-a.engaged).slice(0,4);
+ $("sheet").innerHTML=head(r.title,(r.type?`<span class="tag" style="--cc:var(--ac2)">${esc(r.type)}</span>`:"")+(r.posted?`<span class="tag" style="--cc:#cfc9d8">${age<3?"New, ":""}${dday(r.posted)}</span>`:"")+star(k)+arrows(i,L.length))+
+ `<div class="wx"><div class="wx-l">${vid(y,{priv})}${priv?'<p class="wx-tag">This one is private, so it can not play here.</p>':bar()}${C?'<div class="wx-say" id="sy"></div>':""}</div><div class="wx-r">${own?`<p class="sum">${sumS(r,C,age)}</p>`:""}${rv?revCards:""}${nums}${graph}${h?card("Views per hour",'<div class="wx-g sm" id="hr"></div>',"var(--ice)",h.length<h0.length?"since it went out, drag it":"last 48 h, drag it"):""}${guess(y)}${rv?"":revCards}${moments}${words}${own?card("Against all our Shorts",'<div class="wx-g dots" id="wxd"></div>',"var(--mint)","each dot is a Short, tap one"):""}${same.length?card("Same kind of story",`<div class="wx-rows">${same.map(x=>row(x.yt,x.title,"",f(x.engaged))).join("")}</div>`,"var(--vio)","engaged views"):""}${note(k,"What do you want to remember?")}</div></div>`;
+ wireArrows(L,i,rv?"review:":"yt:");
+ const lines=[...$("sheet").querySelectorAll("[data-t]")];let on=-1,li=-1;
+ const show=(t,playing)=>{let q=-1;lines.forEach((e,n)=>{if(+e.dataset.t<=t+.05)q=n});if(q!==on){lines[on]&&lines[on].classList.remove("on");lines[q]&&lines[q].classList.add("on");on=q}
+  if(!C)return;const W=C.l,sy=$("sy");if(!sy)return;const j=W.findIndex((l,n)=>!W[n+1]||W[n+1][0][1]>t);if(j!==li){li=j;sy.innerHTML="<div>"+W[j].map(([w])=>`<span>${esc(w)}</span>`).join(" ")+"</div>"}let a=-1;W[j].forEach(([,s],n)=>{if(s<=t+.05)a=n});sy.querySelectorAll("span").forEach((e,n)=>e.className=n<a?"s":n===a?"x":"");const cv=$("cv");if(cv){cv._last=t;cv._set&&cv._set(t)}};
+ const from=rv&&rev?Math.max(0,rev.weak.a-3):0;
+ wireV(y,from,t=>{if(!C||t<=C.c.length+1)show(C?Math.min(t,C.c.length-1):t,1)});wireBar();
+ if(C){curveIn("cv",C,rev&&rv?{m:[[rev.weak.a,rev.weak.b,"drop"],[rev.good.a,rev.good.b,"hold"]]}:{});$("cv")._last=rv&&rev?rev.weak.a:0;show(rv&&rev?rev.weak.a:0);scrub("cv",(t,end)=>{show(t);if(V){V.from=t;if(end&&V.fr)startV(t)}})}
+ $("sheet").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const t=Math.max(0,+b.dataset.j-.6);show(+b.dataset.j);jump(t,priv);if(!priv&&innerWidth<innerHeight)$("sheet").querySelector(".wx").scrollTo({top:0,behavior:"smooth"})});
+ if(h)hours("hr",h);if(own)dots(r)}
+
+/* a film we may retell, a planned Short, or a Short our viewers watched */
+function film(y){const s=D.stories.find(x=>x.yt===y),p=D.plan.find(x=>x.yt===y),w=D.watching.find(x=>x[0]===y),k="yt:"+y;if(!s&&!p&&!w)return closeSheet();
+ const t=p?p.t:s?s.title:w[1],vw=(s&&s.views)||(p&&p.views)||(w?f(w[3]):""),ty=s&&s.lane,same=ty?D.shorts.filter(r=>r.type===ty).sort((a,b)=>b.engaged-a.engaged).slice(0,4):[];
+ const scr=p&&D.coach&&D.coach.scripts.find(x=>x.nn===p.nn),ours=p?unlisted(p.no||p.nn):"";
+ const rel=w?D.watching.filter(x=>x[0]!==y).sort((a,b)=>b[3]-a[3]).slice(0,8).map(x=>row(x[0],x[1],x[2],f(x[3]))):same.map(r=>row(r.yt,r.title,"",f(r.engaged)));
+ $("sheet").innerHTML=head(t,(ty?`<span class="tag" style="--cc:var(--vio)">${esc(ty)}</span>`:"")+(p?`<span class="tag" style="--cc:var(--mint)">${p.no?"#"+esc(p.no)+", ":""}${dday(p.d)} ${p.tm}</span>`:"")+star(k))+
+ `<div class="wx ${w?"":"wide"}"><div class="wx-l">${vid(y,w?{}:{h:1})}${bar()}<p class="wx-tag">${w?"The Short our viewers watched":"The film the story comes from"}</p></div><div class="wx-r">
+ ${ours?`<button class="btn hot" data-o="our:${ours}:${esc(p.nn)}">Watch our finished version</button>`:""}
+ <div class="wx-n"><div class="c" style="--cc:var(--vio)"><div class="k">${w?esc(w[2]):"Views on the original"}</div><b>${esc(vw||"Not counted")}</b>${w?`<small>posted ${dday(w[4])}</small>`:""}</div>${p?`<div class="c" style="--cc:var(--mint)"><div class="k">Where it is</div><b style="font-size:19px">${esc(p.stage)}</b><small>planned ${dday(p.d)} ${p.tm}</small></div>`:""}</div>
+ ${s?card("Why this story",t2(s.why),"var(--ac2)")+card("Proof it works",t2(s.proof),"var(--mint)"):""}
+ ${scr?`<button class="btn" data-o="script:${esc(scr.nn)}">Read the script</button>`:""}
+ ${rel.length?card(w?"They also watched":"How this kind did for us",`<div class="wx-rows">${rel.join("")}</div>`,"var(--ice)",w?"views":"engaged views"):""}
+ ${note(k,w?"What can we learn from it?":"How should we tell it?")}</div></div>`;
+ wireV(y);wireBar()}
+
+/* our own upload that is not public yet */
+function ours(y,nn){const s=D.coach&&D.coach.scripts.find(x=>x.nn===nn),p=D.plan.find(x=>x.nn===nn),t=(s&&s.title)||(p&&p.t)||"Our new Short";
+ $("sheet").innerHTML=head(t,'<span class="tag" style="--cc:var(--mint)">Uploaded, not public yet</span>')+`<div class="wx"><div class="wx-l">${vid(y,{p:(s&&s.pic)||(p&&p.yt)||y})}${bar()}</div><div class="wx-r">${s?card("My verdict",t2(s.verdict),"var(--mint)")+card("The script",`<div class="wx-lines">${s.lines.map(l=>`<button class="wx-ln" data-j="${l.a}"><u>${mmss(l.a)}</u><span>${esc(l.t)}</span></button>`).join("")}</div>`,"var(--vio)","tap a line to watch from there")+`<button class="btn" data-o="script:${esc(nn)}">Open the script page</button>`:""}${note("yt:"+y,"What would you change?")}</div></div>`;
+ wireV(y);wireBar();$("sheet").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>jump(+b.dataset.j,0))}
+
+/* a script on Coach: the video beside it (ours when there is one, else the film it comes from) */
+function scriptPage(nn){const S=D.coach.scripts,i=S.findIndex(s=>s.nn===nn),s=S[i];if(!s)return closeSheet();
+ const p=D.plan.find(x=>x.nn===nn),posted=s.yt&&S1(s.yt)?s.yt:"",up=posted?"":unlisted(s.no||s.nn),src=posted||up?"":(p&&p.yt)||"",y=posted||up||src,mine=!!(posted||up),end=s.lines[s.lines.length-1].a+6,cover=s.pic||y;
+ const left=y?`${vid(y,src?{h:1,p:cover}:{p:cover})}${bar()}<p class="wx-tag">${posted?"Our Short":up?"Our upload, not public yet":"Not made yet. This is the film it comes from."}</p>`:`<div class="vid v"><div class="pic" ${bgi(cover,1)}></div></div><p class="wx-tag">Not made yet, so there is nothing to play.</p>`;
+ const lines=`<div class="wx-lines">${s.lines.map(l=>{const body=`<u>${mmss(l.a)}</u><span>${l.voice?'<span class="tag" style="--cc:var(--vio)">Real voice</span> ':""}${esc(l.t)}${l.flag?`<small class="dn">${esc(l.flag)}</small>${l.better?`<small class="wx-m">${/^Keep it/.test(l.better)?"Decision":"Better"}: ${esc(l.better)}</small>`:""}`:l.ok?`<small class="up">${esc(l.ok)}</small>`:""}</span>`,c=l.flag?"bad":l.ok?"good":"";return mine?`<button class="wx-ln ${c}" data-j="${l.a}">${body}</button>`:`<div class="wx-ln ${c}">${body}</div>`}).join("")}</div>`;
+ $("sheet").innerHTML=head(s.title,`<span class="tag" style="--cc:var(--ac2)">#${esc(s.no||s.nn)}, ${esc(s.stage)}</span>${star("script:"+nn)}${arrows(i,S.length)}`)+
+ `<div class="wx ${src?"wide":""}"><div class="wx-l">${left}</div><div class="wx-r">${posted?`<button class="btn hot" data-o="yt:${posted}">See all its numbers</button>`:""}
+ ${card("My verdict",t2(s.verdict),"var(--mint)")}
+ ${s.predict?card("My guess, not a fact",`<div class="pd"><div class="tl2"><i style="left:${s.predict.a/end*100}%;width:${(s.predict.b-s.predict.a)/end*100}%"></i></div><b>${mmss(s.predict.a)} to ${mmss(s.predict.b)}</b><span>${esc(s.predict.say)}</span></div>${s.predict.fix?`<p class="wx-m">What we do about it</p><p class="wx-t">${esc(s.predict.fix)}</p>`:""}`,"var(--red)",s.result?esc(s.result):"checked after posting"):""}
+ ${s.peak?card("Peak's answer",t2(s.peak.short||s.peak.say),"var(--gold)"):""}
+ ${card("The script",lines,"var(--vio)",mine?"tap a line to watch from there":"green = strong, red = weak")}
+ ${note("script:"+nn,"Your thoughts on this script",nsend(s))}</div></div>`;
+ wireArrows(S.map(x=>x.nn),i,"script:");if(y){wireV(y);wireBar()}
+ $("sheet").querySelectorAll("button[data-j]").forEach(b=>b.onclick=()=>jump(+b.dataset.j,0))}
+
+short=y=>watch(y,0);
+review=y=>watch(y,1);
+other=film;
+script=scriptPage;
+/* "our:<video>:<plan number>" = an upload that is not public yet */
+const was=open;
+open=function(k,quiet){if(!D||!k.startsWith("our:"))return was(k,quiet);const[,y,nn]=k.split(":");stopV();draws=[];$("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false");main.classList.add("back");ours(y,nn);if(!quiet){H.push(k);history.pushState({pm:1},"")}redraw()};
+})();
+</script></body></html>
