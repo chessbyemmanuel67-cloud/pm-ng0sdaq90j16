@@ -330,6 +330,37 @@ body[data-page=home] #ans{justify-content:flex-start}body[data-page=home] #ans .
 .vx-mini:active,.vx-post:active,.vx-win:active{transform:scale(.97)}.vx-mini,.vx-post,.vx-win{transition:transform .3s var(--spring)}
 @media(max-width:560px){.vx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-arr{display:none}.vx-pill{font-size:11px;padding:6px 9px}.vx-ring{width:36px;height:36px}.vx-left{font-size:12.5px}.vx-post>div{left:11px;right:11px}.vx-mini{flex-basis:112px;width:112px}}
 @media(prefers-reduced-motion:reduce){.vx-r{opacity:1;transform:none}.vx-post i.bg{animation:none}}
+
+#g .vz{grid-column:1/-1;max-width:760px;width:100%;margin:0 auto;padding:12px 14px 96px;--sp:104px}
+#g .vz section{margin-top:var(--sp)}#g .vz h2{font-size:28px;font-weight:750;letter-spacing:-.025em;margin:0 0 34px}#g .vz .lvd{display:none}
+.vz-hero{position:relative;text-align:center;padding-top:30px;cursor:pointer}
+.vz-amb{position:absolute;inset:0 4% 26%;background-size:cover;background-position:center;filter:blur(90px) saturate(1.5);opacity:.42;border-radius:50%;pointer-events:none}
+.vz-shot{position:relative;width:min(390px,76%);aspect-ratio:9/15;margin:0 auto;border-radius:36px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+.vz-shot i{position:absolute;inset:0;background-size:cover;background-position:center;animation:vxkb 18s ease-in-out infinite alternate}
+.vz-play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:transform .45s var(--spring)}
+.vz-play:after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.vz-hero:active .vz-shot{transform:scale(.98)}.vz-shot{transition:transform .45s var(--spring)}
+.vz-eye{position:relative;margin-top:44px;color:var(--gold);font-weight:750;font-size:15px;font-variant-numeric:tabular-nums}
+#g .vz .vz-hero h3{position:relative;font-size:clamp(26px,5vw,38px);line-height:1.15;letter-spacing:-.03em;font-weight:750;margin:12px auto 0;max-width:15em;text-wrap:balance}
+.vz-sub{position:relative;margin-top:12px;color:var(--mute);font-size:15px}
+.vz-then{display:flex;flex-direction:row!important;align-items:center;gap:20px;margin-top:64px;padding:18px;border-radius:28px;background:linear-gradient(150deg,rgba(124,200,255,.12),rgba(255,255,255,.035));cursor:pointer}
+.vz-then i,.vz-big i{display:block;flex:0 0 72px;width:72px;height:100px;border-radius:18px;background-size:cover;background-position:center}
+.vz-then div{min-width:0}.vz-then small{display:block;color:#7cc8ff;font-weight:750;font-size:14px;font-variant-numeric:tabular-nums}.vz-then b{display:block;margin-top:6px;font-size:19px;line-height:1.3;font-weight:700}
+.vz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 28px}
+.vz-card{cursor:pointer;min-width:0;transition:transform .45s var(--spring)}.vz-card:active{transform:scale(.97)}
+.vz-card i{display:block;aspect-ratio:4/5;border-radius:28px;background-size:cover;background-position:center;box-shadow:0 30px 50px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.09)}
+#g .vz .vz-card h3{margin:18px 4px 0;font-size:17px;line-height:1.35;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vz-card p{margin:8px 4px 0;color:var(--mute);font-size:14px}.vz-card p b{color:#fff;font-size:15px;font-weight:750}
+.vz-all{display:block;margin:56px auto 0;padding:16px 34px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.05);color:inherit;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.vz-big{display:flex;flex-direction:row!important;align-items:center;gap:24px;padding:26px 0;cursor:pointer;border-top:1px solid rgba(255,255,255,.08)}
+.vz-big:first-of-type{border-top:0;padding-top:0}.vz-big em{flex:0 0 26px;font-style:normal;font-size:30px;font-weight:800;color:var(--cc)}
+.vz-big div{min-width:0}.vz-big b{display:block;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--cc)}.vz-big s{display:block;text-decoration:none;margin-top:10px;font-size:15px;line-height:1.35;color:var(--mute)}
+.vz details{border-top:1px solid rgba(255,255,255,.09)}.vz details:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
+.vz summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:30px 4px;font-size:20px;font-weight:700;cursor:pointer;list-style:none}.vz summary::-webkit-details-marker{display:none}
+.vz summary span{color:var(--mute);font-weight:650;font-size:16px}.vz summary span:after{content:"›";display:inline-block;margin-left:14px;font-size:22px;transition:transform .35s var(--spring)}.vz details[open] summary span:after{transform:rotate(90deg)}
+.vz details .vz-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px;padding:4px 0 40px}
+@media(max-width:560px){#g .vz{--sp:80px;padding:4px 2px 80px}.vz-shot{width:84%;border-radius:30px}.vz-grid{gap:36px 16px}.vz-card i{border-radius:20px}#g .vz .vz-card h3{font-size:14px;margin-top:12px}.vz details .vz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.vz-shot i{animation:none}}
 </style></head><body data-page="live">
 <div class="amb" id="amb"></div><div class="amb2"></div>
 <div class="app"><header><h1>Pulse</h1><div class="chips" id="chips"></div></header><div class="grid" id="g"></div></div><div id="tt"></div>
@@ -466,6 +497,7 @@ const vxRail=L=>{const rail=document.querySelector(".vx-rail");if(!rail)return;c
  const set=()=>{if(!rail.clientWidth)return false;rail.scrollLeft=at(cl(VXI,0,cards.length-1));lay();return true};if(!set()&&window.ResizeObserver){const o=new ResizeObserver(()=>{if(!rail.isConnected||set())o.disconnect()});o.observe(rail)}};
 const vxShow=()=>{const els=[...document.querySelectorAll(".vx-r")];if(VXseen||!window.IntersectionObserver)return els.forEach(e=>e.classList.add("in"));const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target);VXseen=true}}),{threshold:.08});els.forEach(e=>o.observe(e))};
 setInterval(()=>document.querySelectorAll("[data-cx]").forEach(e=>{e.textContent=vxLeft(new Date(e.dataset.cx))}),1000);
+let VZALL=false;const VZO=new Set();
 const pages={
 home(){amb((GO[0]||{}).yt);
  const A=MK.filter(m=>!heldM(m)).slice(0,4);
@@ -510,18 +542,23 @@ newest(){if(!N4.length){$("g").innerHTML=`<div class="c" style="grid-column:1/-1
  paint();document.querySelectorAll(".pk").forEach(r=>r.onclick=()=>{k=+r.dataset.i;paint();scrollTo({top:0,behavior:"smooth"})})},
 
 next(){const paint=()=>{const RC=((S.feed||{}).race||[]),LN=MK.filter(m=>!heldM(m)),A=LN.filter(bld),TS=((LVN&&LVN.tr)||(S.feed||{}).track||[]).filter(q=>q.s==="script"),WT=TS.length||LN.length-A.length,R=rdL(),RO=R.filter(r=>!r.hold),busy=new Set(MK.map(m=>m.yt).concat((S.ready||[]).map(r=>r.yt))),NX=RC.filter(x=>x.say==="GO"&&!busy.has(x.yt)&&!/reserve/i.test(x.next||"")).slice(0,6),HD=R.filter(r=>r.hold).map(r=>[r.nn,r.title,r.yt,"Finished"]).concat(MK.filter(m=>heldM(m)&&!keptM(m)).map(m=>[m.no,m.t,m.yt,m.stage])),KP=MK.filter(keptM);amb((A[0]||RO[0]||{}).yt);
- const rr=r=>{const d=r.at&&new Date(r.at),late=d&&Date.now()-d>9e5&&r.unlisted,id=(r.unlisted||"").split("/").pop();return row({yt:r.yt,at:`data-mk="${esc(r.nn)}"`,cc:late?"#ffc46b":"#54e0a4",t:r.title,p:late?"It is time to make it public":r.unlisted?"Uploaded. It goes public by itself":r.approved?"Upload is next":"Needs your yes",mid:late?`<a class="rb2" target="_blank" rel="noopener" href="https://studio.youtube.com/video/${id}/edit">Open in Studio</a>`:"",e:d?`<b>${dayT(d)}</b><span data-cd="${r.at}">${d>Date.now()?"in "+until(d):"now"}</span>`:`<b>No time yet</b><span>#${esc(r.nn)}</span>`})};
- const UP=RO.filter(r=>r.unlisted&&r.at&&new Date(r.at)>Date.now()-9e5).slice(0,2),REST=RO.filter(r=>!UP.includes(r)),SH=vxShorts(),TOP=[...SH].sort((a,b)=>b.views-a.views).slice(0,3),keepY=VXseen?document.scrollingElement.scrollTop:0;
- $("g").innerHTML=`<div class="vx">${UP.length?`<div class="vx-prem">${UP.map(vxPost).join("")}</div>`:""}
- ${REST.length?part("Ready to post","",`<div class="vrs">${REST.map(rr).join("")}</div>`):""}
- ${A.length?part("Being made",`${A.length} on the way`,`<div class="vrs">${A.map(mkRow).join("")}</div>`):""}
- ${SH.length?`<section><h2>Your Shorts<small>swipe through all ${SH.length}</small></h2>${vxStage(SH)}</section>`:""}
- ${TOP.length===3?`<section><h2>Your three biggest</h2><div class="vx-pod vx-r">${[1,0,2].map(i=>{const r=TOP[i],c=["#ffc46b","#cfd8e8","#ff9a62"][i];return`<div class="vx-win" data-yt="${r.yt}" style="--cc:${c}"><i style="${vxBg(r.yt,1)}"><em>${i+1}</em></i><b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b><s>${esc(r.title)}</s></div>`}).join("")}</div></section>`:""}
- ${WT?`<div class="c vr wts" data-go="Stories" style="--cc:#ffc46b;margin-top:30px"><div class="vrt"><h3>The next stories</h3><p>See them in Stories</p></div><div class="vre"><b>Open</b></div></div>`:""}
- ${NX.length?part("Up next","stories with my GO",`<div class="vrs">${NX.map(x=>row({yt:x.yt,t:x.t,p:esc((x.next||"").split(",")[0]),e:"<b>GO</b>",cc:"#54e0a4"})).join("")}</div>`):""}
- ${KP.length?part("Previews kept","no 4K",`<div class="vx-strip vx-r">${KP.map(m=>vxMini(m.t,m.yt,"#"+esc(m.no),m.no)).join("")}</div>`):""}
- ${HD.length?part("On hold","not being made now",`<div class="vx-strip vx-r" style="opacity:.75">${HD.map(([n,t,y,st])=>vxMini(t,y,esc(st),n)).join("")}</div>`):""}
- ${OPEN?`<p class="frt">First free time to post: <b>${dayT(OPEN.at)}</b></p>`:""}</div>`;vxRail(SH);vxShow();if(keepY)document.scrollingElement.scrollTop=keepY;if(window.pmHead)pmHead()};paint();READYP=paint;setInterval(paint,6e4)},
+ const UP=RO.filter(r=>r.unlisted&&r.at&&new Date(r.at)>Date.now()-9e5).sort((a,b)=>String(a.at).localeCompare(String(b.at))),REST=RO.filter(r=>!UP.includes(r)),SH=vxShorts(),TOP=[...SH].sort((a,b)=>b.views-a.views).slice(0,3),keepY=VXseen?document.scrollingElement.scrollTop:0;
+ const when=d=>dayT(d).replace(/\s*\d\d:\d\d$/,"").toLowerCase()+" at "+hm(d),
+ day=x=>x?new Date(x+"T12:00:00+02:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",",""):"",
+ card=(at,yt,t,p)=>`<div class="vz-card vx-r" ${at}><i style="${vxBg(yt,1)}"></i><h3>${esc(t)}</h3><p>${p}</p></div>`,
+ pub=r=>card(`data-yt="${r.yt}"`,r.yt,r.title,`<b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b> views<span style="display:block;margin-top:2px;font-size:13px">${day(r.posted)}</span>`),
+ fold=(k,title,list)=>list.length?`<details data-k="${k}"${VZO.has(k)?" open":""}><summary>${title}<span>${list.length}</span></summary><div class="vz-grid">${list.join("")}</div></details>`:"",
+ H=UP[0]||SH[0],isUp=!!UP[0];
+ const more=fold("made","Being made",A.map(m=>card(`data-mk="${esc(m.no)}"`,m.yt,m.t,esc(m.stage||""))))+fold("rest","Ready to post",REST.map(r=>card(`data-mk="${esc(r.nn)}"`,r.yt,r.title,r.unlisted?"Uploaded":r.approved?"Upload is next":"Needs your yes")))+fold("next","Up next",NX.map(x=>card(`data-yt="${x.yt}"`,x.yt,x.t,"GO")))+fold("kept","Previews kept",KP.map(m=>card(`data-mk="${esc(m.no)}"`,m.yt,m.t,"Preview, no 4K")))+fold("hold","On hold",HD.map(([n,t,y,st])=>card(`data-mk="${esc(n)}"`,y,t,esc(st))));
+ $("g").innerHTML=`<div class="vz"><b class="p" style="display:none"></b>${H?`<div class="vz-hero vx-r" ${isUp?`data-mk="${esc(H.nn)}" data-pic="${esc(H.yt||"")}"`:`data-yt="${H.yt}"`}><div class="vz-amb" style="${vxBg(H.yt,1)}"></div><div class="vz-shot"><i style="${vxBg(H.yt,1)}"></i><span class="vz-play"></span></div>
+ <div class="vz-eye">${isUp?`Goes public ${when(new Date(H.at))} · <span data-cx="${H.at}">${vxLeft(new Date(H.at))}</span>`:"Your newest Short"}</div><h3>${esc(H.title)}</h3><p class="vz-sub">Tap to watch</p></div>`:""}
+ ${UP.slice(1,3).map(r=>`<div class="vz-then vx-r" data-mk="${esc(r.nn)}" data-pic="${esc(r.yt||"")}"><i style="${vxBg(r.yt,1)}"></i><div><small>Then ${when(new Date(r.at))} · <span data-cx="${r.at}">${vxLeft(new Date(r.at))}</span></small><b>${esc(r.title)}</b></div></div>`).join("")}
+ ${SH.length?`<section><h2>Your Shorts</h2><div class="vz-grid">${SH.slice(0,VZALL?999:6).map(pub).join("")}</div>${!VZALL&&SH.length>6?`<button class="vz-all">Show all ${SH.length}</button>`:""}</section>`:""}
+ ${TOP.length===3?`<section><h2>Your three biggest</h2>${TOP.map((r,i)=>`<div class="vz-big vx-r" data-yt="${r.yt}" style="--cc:${["#ffc46b","#cfd8e8","#ff9a62"][i]}"><em>${i+1}</em><i style="${vxBg(r.yt,1)}"></i><div><b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b><s>${esc(r.title)}</s></div></div>`).join("")}</section>`:""}
+ ${more?`<section>${more}</section>`:""}</div>`;
+ const all=document.querySelector(".vz-all");if(all)all.onclick=()=>{VZALL=true;paint()};
+ document.querySelectorAll(".vz details").forEach(d=>d.addEventListener("toggle",()=>{d.open?VZO.add(d.dataset.k):VZO.delete(d.dataset.k);if(d.open)d.querySelectorAll(".vx-r").forEach(e=>e.classList.add("in"))}));
+ vxShow();if(keepY)document.scrollingElement.scrollTop=keepY;if(window.pmHead)pmHead()};paint();READYP=paint;setInterval(paint,6e4)},
 
 ready(){let L=[];const st=r=>r.hold?["Waiting for your word","#a98bff"]:r.unlisted?["Uploaded","#54e0a4"]:["Upload is next","#ffc46b"],late=r=>r.at&&Date.now()-new Date(r.at)>9e5;
  const paint=()=>{L=(S.ready||[]).filter(r=>!(r.unlisted&&LVN&&LVN.v&&r.unlisted.split("/").pop()in LVN.v));amb((L[0]||{}).yt);chips([`<b>${L.length}</b> finished`]);
@@ -664,7 +701,7 @@ newest(v){v=v||N4[0];if(!v)return{a:["info","Nothing new yet","This page fills w
 
 next(){const A=MK.filter(m=>!heldM(m)&&bld(m)),R=rdL().filter(r=>!r.hold),no=R.filter(r=>!r.unlisted&&!r.approved).length,r=R.filter(x=>x.at&&new Date(x.at)>Date.now())[0],pv=A.filter(m=>/^waiting for your yes/i.test(m.now||"")).length,left=A.length-pv;
  if(pv&&!no&&!R.length)return{a:["good",`${pv} preview${pv>1?"s wait":" waits"} for your yes`,left?`${left} more ${left>1?"are":"is"} still being made.`:""],i:[]};
- const up=R.filter(x=>x.unlisted&&x.at&&new Date(x.at)>Date.now());if(up.length&&up.length===R.length)return{a:["good",`${up.length} Short${up.length>1?"s go":" goes"} public ${up.every(x=>iso(new Date(x.at))===iso(new Date()))?"today":"next"}`,A.length?`${A.length} more being made.`:`First one at ${hm(new Date(up[0].at))}. Swipe below to see all your Shorts.`],i:[]};
+ const up=R.filter(x=>x.unlisted&&x.at&&new Date(x.at)>Date.now());if(up.length&&up.length===R.length)return{a:["good",`${up.length} Short${up.length>1?"s go":" goes"} public ${up.every(x=>iso(new Date(x.at))===iso(new Date()))?"today":"next"}`,A.length?`${A.length} more being made.`:`First one at ${hm(new Date(up[0].at))}.`],i:[]};
  return{a:[no?"ok":A.length||R.length?"good":"ok",no?`${no} Short${no>1?"s":""} need${no>1?"":"s"} your yes`:R.length?`${R.length} Short${R.length>1?"s":""} ready to post`:A.length?`${A.length} Short${A.length>1?"s":""} being made`:"Nothing is ready yet",r?`Next: ${dayT(new Date(r.at))}.`:A[0]?`Closest to done: ${esc(A[0].t)}.`:""],
  i:A.length?[{q:".vr .steps",g:"info",s:"The bar fills in five steps: script and voice, footage, edit and checks, final, ready."}]:[]}},
 
