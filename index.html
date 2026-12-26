@@ -417,6 +417,24 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 @media(min-width:1150px){.view.cm.pad.on.scr:has(.tfs)>.sx>.lr2.lr2.lr2{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(hover:hover) and (min-width:701px){.view.cm:has(.tfs)>.sx>.lr2>.lrw:hover{transform:translateY(-6px)}}
 
+
+/* Engine Room, owner 26 Dec "same design, better structure": the two in charge on top, then one patch of sky for each team */
+.sko{margin-top:22px}
+.sko0{display:flex;justify-content:center;gap:clamp(24px,12vw,220px);position:relative;padding:4px 0 18px}
+.sko0::before{content:"";position:absolute;left:35%;right:35%;top:44px;border-top:1.5px dashed rgba(255,217,160,.45)}
+.sko1{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.skt1{grid-column:span 2;padding:16px 12px 18px;border-radius:28px;background:linear-gradient(170deg,rgba(30,24,62,.66),rgba(16,13,32,.72));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 44px -30px #000;backdrop-filter:blur(10px)}
+.skt1:nth-child(-n+2){grid-column:span 3}
+.skt1>h3{margin:0 6px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:750;color:#fff}
+.skt1>h3 small{font-size:13px;font-weight:650;color:#b9aedb}
+.skt1>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 6px;align-items:start}
+.sko .skw1,.sko .skw1:not(.core){position:static;width:auto;min-width:0;margin:0;transform:none}
+.sko .skw1:hover{transform:translateY(-3px)}
+.sko .skw1.core{width:230px}
+.skt1 .skw1 strong{font-size:14px;line-height:1.25}
+.skt1 .skw1 em{font-size:12.5px}
+@media(max-width:1180px){.sko1{grid-template-columns:repeat(2,minmax(0,1fr))}.skt1,.skt1:nth-child(-n+2){grid-column:span 1}.skt1:nth-child(2),.skt1:nth-child(5){grid-column:1/-1}}
+@media(max-width:700px){.sko1{grid-template-columns:1fr}.skt1.skt1.skt1{grid-column:1}.skt1>div{grid-template-columns:repeat(3,minmax(0,1fr))}.sko0{gap:12px}.sko .skw1.core{width:50%}.sko0::before{display:none}}
 </style></head><body>
 <div class="app">
   <nav><button class="logo" id="lg" aria-label="Summit, go to HQ"><svg viewBox="0 0 48 30"><path d="M2 28 18 4l9 14 6-8 13 18Z" fill="url(#lgd)"/><path d="m18 4-5 7.500 5 2.500 4.500-3Z" fill="#fff"/><defs><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc46b"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs></svg><b>Summit</b></button><div class="pages" id="pages"></div>
@@ -425,7 +443,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="c973f9e185";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="98aa52d5ff";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
@@ -563,19 +581,8 @@ const SKN=(()=>{let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;return[.
 const skW=()=>{const v=frames["Engine Room"];return v?Math.min(1240,v.clientWidth-(innerWidth>700?52:36)):0};
 function sky(v,C){return`<div class="sky" aria-hidden="true"><i class="au a1" style="animation-delay:-${Math.round(Date.now()/1e3)%46}s"></i><i class="au a2" style="animation-delay:-${Math.round(Date.now()/1e3)%62}s"></i><svg preserveAspectRatio="none" viewBox="0 0 100 100"></svg>${SKN.map(([x,y,r,t])=>`<u style="left:${x.toFixed(1)}%;top:${(y*.86).toFixed(1)}%;width:${(r*2).toFixed(1)}px;height:${(r*2).toFixed(1)}px;opacity:${(.25+t*.6).toFixed(2)}"></u>`).join("")}<i class="sho"></i><svg class="rdg" preserveAspectRatio="none" viewBox="0 0 1200 200"><path d="M0 120L110 70 190 105 320 30 430 96 540 58 660 120 780 44 900 104 1010 66 1110 110 1200 78V200H0Z" fill="#241a45" opacity=".75"/><path d="M0 160L150 112 260 150 400 92 520 146 690 104 820 156 980 100 1090 148 1200 122V200H0Z" fill="#120f22"/></svg></div>`}
 const hpT=n=>`${n} ${n===1?"helper":"helpers"}`,moons=(c,g)=>{const n=Math.min(9,c.helpers||0),T=g?9:12,t=Date.now()/1e3%T;return n?`<s>${Array.from({length:n},(_,i)=>`<q style="--k:${(i/n).toFixed(3)};animation-delay:-${(t+i*T/n).toFixed(2)}s"></q>`).join("")}</s>`:""};
-function skyStars(C){const W=skW()||1200,wide=W>=880,G=erGrp(C),at={};let ln="",pu="",n="",tt="",y=58,H=0;
- G.forEach(([t,L],g)=>{const max=g?Math.max(2,Math.floor(W/(wide?178:160))):2,rows=Math.ceil(L.length/max),per=Math.ceil(L.length/rows);
-  if(g){tt+=`<h3 style="left:50%;top:${y}px">${t}</h3>`;y+=62}
-  L.forEach(([c,i],k)=>{const r=Math.floor(k/per),q=k-r*per,m=Math.min(per,L.length-r*per),gap=Math.min(g?230:420,W/m),x=W/2+(q-(m-1)/2)*gap,yy=y+r*178+(g&&q%2?16:0);at[i]=[x,yy,g];
-   n+=`<button class="skw1 ${g?"":"core"} ${c.busy?"":"off"}" data-er="c${i}" style="--cc:${c.c};left:${x.toFixed(0)}px;top:${yy.toFixed(0)}px"><span class="sst"><i></i><b>${esc(c.name[0])}</b>${moons(c,g)}</span><strong>${esc(c.name)}</strong>${c.helpers?`<em class="skhp">${hpT(c.helpers)}</em>`:""}<em>${c.busy?esc(c.act):c.at?"Resting "+ago(c.at).replace(/ ago$/,""):"Resting"}</em></button>`});
-  y+=(rows-1)*178+(g?170:185);H=y});
- const bend=(a,b,k)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return`M${a[0].toFixed(0)} ${a[1].toFixed(0)}Q${(mx-dy*k).toFixed(0)} ${(my+dx*k).toFixed(0)} ${b[0].toFixed(0)} ${b[1].toFixed(0)}`};
- G.forEach(([t,L],g)=>{L.forEach(([c,i],k)=>{const a=at[i];if(!g){if(k)ln+=`<path d="${bend(at[L[0][1]],a,-.12)}" class="on" stroke="#ffd9a0"/>`;return}
-   if(k)ln+=`<path d="${bend(at[L[k-1][1]],a,.08)}"/>`;
-   const core=(G[0][1].map(q=>at[q[1]]).sort((u,z)=>Math.hypot(u[0]-a[0],u[1]-a[1])-Math.hypot(z[0]-a[0],z[1]-a[1])))[0];
-   if(c.busy&&core){const ed=a[0]<W/2?-W*.05:W*1.05,d=wide?bend(a,core,.14):`M${a[0].toFixed(0)} ${a[1]}C${ed.toFixed(0)} ${a[1]} ${ed.toFixed(0)} ${core[1]} ${core[0].toFixed(0)} ${core[1]}`;ln+=`<path d="${d}" class="on" stroke="${c.c}"/>`;pu+=`<circle r="3.6" fill="#fff" style="filter:drop-shadow(0 0 7px ${c.c})"><animateMotion dur="${3.2+k*.5}s" repeatCount="indefinite" path="${d}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .4 1"/></circle>`}});
- });
- return`<div class="skc ${wide?W<1150?"mid":"":"tall"}" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${ln}${pu}</svg>${tt}${n}</div>`}
+function skyStars(C){const G=erGrp(C),star=(c,i,g)=>`<button class="skw1 ${g?"":"core"} ${c.busy?"":"off"}" data-er="c${i}" style="--cc:${c.c}"><span class="sst"><i></i><b>${esc(c.name[0])}</b>${moons(c,g)}</span><strong>${esc(c.name)}</strong>${c.helpers?`<em class="skhp">${hpT(c.helpers)}</em>`:""}<em>${c.busy?esc(c.act):c.at?"Resting "+ago(c.at).replace(/ ago$/,""):"Resting"}</em></button>`;
+ return`<div class="sko"><div class="sko0">${G[0][1].map(([c,i])=>star(c,i,0)).join("")}</div><div class="sko1">${G.slice(1).map(([t,L])=>{const on=L.filter(([c])=>c.busy).length;return`<section class="skt1" data-n="${L.length}"><h3>${t}<small>${on?`${on} of ${L.length} shining`:"all resting"}</small></h3><div>${L.map(([c,i])=>star(c,i,1)).join("")}</div></section>`}).join("")}</div></div>`}
 let skR;addEventListener("resize",()=>{clearTimeout(skR);skR=setTimeout(()=>{if(cur==="Engine Room"&&WK)crew(1)},180)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-er]");if(!b||!WK)return;const k=b.dataset.er[0],i=+b.dataset.er.slice(1);if(k==="a"){erAll=!erAll;return crew(1)}if(k==="h"){erH=i;return crew(1)}if(k==="s"){const x=WK.found.items[i],e=ESS[x.s],l=(t,v)=>v?`<p class="mn"><b>${t}:</b> ${esc(v)}</p>`:"";return pop(`<div class="bfp" style="--cc:${e[0]}"><h2>${esc(x.l)}</h2>${x.d?`<p>${esc(x.d)}</p>`:""}${l("Advisor",x.n)}${l("Ending",x.end)}${l("Proof",x.proof)}${l("Strong",x.best)}${l("Weak",x.weak)}${l("Dropped because",x.why)}<p class="mn">${e[1]}${x.id?`. Story number ${x.id}`:""}</p></div>`)}const x=k==="c"?WK.chats[i]:WK.issues[i],s=k==="i"?ERS[x.state]||ERS.open:0;
  pop(`<div class="bfp" style="--cc:${k==="c"?x.c:s[0]}"><h2>${esc(x.name||x.t)}</h2>${k==="c"?`<p>${x.busy?esc(x.act):"Resting"}</p>${x.helpers?`<p>Using ${hpT(x.helpers)} right now</p>`:""}<p class="mn">${esc(x.job)}. ${x.at?"Last busy "+ago(x.at)+".":""}</p>`:`<p>${esc(x.d)}</p><p class="mn">${s[1]}. ${esc(x.who)} ${/ and /.test(x.who)?"handle":"handles"} it.</p>`}</div>`)});
