@@ -389,26 +389,32 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 /* Competitors: two even rows of their biggest */
 @media(min-width:1000px){.view.cm.cmpt .lr2{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(min-width:1700px){.view.cm.cmpt .lr2{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
-/* Stories: story cards with big pictures, the strongest one large */
+/* Stories, owner 26 Dec "cleaner, more creative": one banner, a numbered poster shelf, a three-lane film board */
 @media(min-width:701px){
-.view.cm.pad.on.scr:has(.tfs)>.sx>.lr2.lr2{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:0!important;gap:0!important;overflow:hidden;position:relative;min-height:0;text-align:left;grid-column:auto!important;transition:transform .35s var(--spring)}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw>.pic{width:100%!important;height:auto!important;aspect-ratio:4/5;border-radius:0!important;flex:none;background-size:cover;background-position:center 30%}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw>div:not(.pic){padding:11px 14px 14px}
+.view.cm.pad.on.scr:has(.tfs)>.sx.sx:has(>.lr2),.view.cm.pad.on.scr:has(.tfs)>.sx.sx:has(>.tfs){grid-column:1/-1}
+.view.cm.pad.on.scr:has(.tfs)>.sx>.lr2.lr2.lr2{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px;counter-reset:st}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw{counter-increment:st;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:0!important;gap:0!important;overflow:visible;position:relative;min-height:0;text-align:left;grid-column:auto!important;background:none!important;border:0!important;box-shadow:none!important;transition:transform .4s var(--spring)}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw>.pic{width:100%!important;height:auto!important;aspect-ratio:4/5;border-radius:22px!important;flex:none;background-size:cover;background-position:center 30%;box-shadow:0 22px 34px -22px #000}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw::after{content:counter(st);position:absolute;left:10px;top:2px;font-size:58px;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.92);filter:drop-shadow(0 3px 10px rgba(0,0,0,.75));pointer-events:none}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw>div:not(.pic){padding:10px 4px 0}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw h3{font-size:15px;line-height:1.28;white-space:normal}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw p{white-space:normal;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw>b{position:absolute;left:8px;top:8px;margin:0;padding:5px 10px;border-radius:11px;background:rgba(10,9,16,.82)}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child{grid-column:span 2!important;grid-row:span 2;border-color:rgba(84,224,164,.55);box-shadow:0 24px 46px -26px rgba(84,224,164,.65)}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>.pic{aspect-ratio:auto;flex:1;min-height:320px}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child h3{font-size:22px}
-.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child p{font-size:15px}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw p{display:none}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw>b{position:absolute;right:10px;top:10px;margin:0;padding:5px 10px;border-radius:11px;background:rgba(10,9,16,.82)}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child{grid-column:1/-1!important;flex-direction:row!important;align-items:stretch!important;overflow:hidden;border-radius:30px;min-height:340px;background:radial-gradient(90% 140% at 100% 0,rgba(84,224,164,.28),transparent 60%),linear-gradient(120deg,#1d2a2b,#15141f 70%)!important;border:1px solid rgba(84,224,164,.4)!important;box-shadow:0 34px 60px -34px rgba(84,224,164,.55)!important}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>.pic{width:38%!important;max-width:460px;aspect-ratio:auto;border-radius:0!important;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>div:not(.pic){align-self:center;padding:30px 36px 30px 16px;flex:1}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>div:not(.pic)::before{content:"Strongest story right now";display:block;font-size:14px;font-weight:750;color:#54e0a4;margin-bottom:12px}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child h3{font-size:clamp(28px,3.4vw,52px);line-height:1.06;letter-spacing:-.045em}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child p{display:block;font-size:17px;margin-top:14px;max-width:560px}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child::after{left:auto;right:24px;top:auto;bottom:-28px;font-size:210px;-webkit-text-stroke:2px rgba(84,224,164,.35);filter:none}
+/* the film board: watching now, next, answered */
+.view.cm.pad.on.scr:has(.tfs)>.sx>.tfs.tfs{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:12px 16px;padding:18px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(32,29,45,.7),rgba(15,14,22,.75))}
+.view.cm .tfs>.tfr{grid-column:3!important;margin:0;align-self:start}
+.view.cm .tfs>.tfr.now{grid-column:1!important}.view.cm .tfs>.tfr.wait{grid-column:2!important}
 }
-@media(hover:hover) and (min-width:701px){.view.cm:has(.tfs)>.sx>.lr2>.lrw:hover{transform:translateY(-4px)}}
-@media(min-width:1500px){
-.view.cm.pad.on.scr:has(.tfs)>.sx.sx:has(>.lr2){grid-column:span 8}
-.view.cm.pad.on.scr:has(.tfs)>.sx.sx:has(>.tfs){grid-column:span 4}
-.view.cm.pad.on.scr:has(.tfs)>.sx>.lr2.lr2{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+@media(min-width:1150px){.view.cm.pad.on.scr:has(.tfs)>.sx>.lr2.lr2.lr2{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(hover:hover) and (min-width:701px){.view.cm:has(.tfs)>.sx>.lr2>.lrw:hover{transform:translateY(-6px)}}
+
 </style></head><body>
 <div class="app">
   <nav><button class="logo" id="lg" aria-label="Summit, go to HQ"><svg viewBox="0 0 48 30"><path d="M2 28 18 4l9 14 6-8 13 18Z" fill="url(#lgd)"/><path d="m18 4-5 7.500 5 2.500 4.500-3Z" fill="#fff"/><defs><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc46b"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs></svg><b>Summit</b></button><div class="pages" id="pages"></div>
@@ -417,7 +423,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="064eac73d6";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="4b4ca9d6ad";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
