@@ -361,6 +361,15 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 }
 
 .view .pic:not([style*="url"]),#sheet .pic:not([style*="url"]){background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 22%,#262438),#171622)}
+
+/* Lessons, owner 26 Dec: hints lower and in cards, the sky fades out softly on every side */
+.view.cm.pad.on>.gsky{grid-column:auto!important;width:auto!important;max-width:none!important;left:0;right:0;margin:0;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.view.cm>.sx:has(>.tls2){margin-top:52px!important}
+.view.cm .sx>.tls2{gap:14px}
+.view.cm .sx>.tls2>div{padding:20px 20px 20px 22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--cc) 26%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--cc) 14%,rgba(26,23,38,.92)),rgba(17,16,26,.9) 65%);box-shadow:0 14px 30px -22px color-mix(in srgb,var(--cc) 70%,transparent)}
+.view.cm .sx>.tls2>div::before{left:0;top:20px;bottom:20px;height:auto;width:4px;border-radius:0 4px 4px 0;box-shadow:0 0 14px var(--cc)}
+.view.cm .sx>.tls2 p{color:#c3bdd0}
+@media(max-width:560px){.view.cm .sx>.tls2{grid-template-columns:1fr}.view.cm>.sx:has(>.tls2){margin-top:36px!important}}
 </style></head><body>
 <div class="app">
   <nav><button class="logo" id="lg" aria-label="Summit, go to HQ"><svg viewBox="0 0 48 30"><path d="M2 28 18 4l9 14 6-8 13 18Z" fill="url(#lgd)"/><path d="m18 4-5 7.500 5 2.500 4.500-3Z" fill="#fff"/><defs><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc46b"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs></svg><b>Summit</b></button><div class="pages" id="pages"></div>
@@ -369,7 +378,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="681098c575";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="883f629417";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
