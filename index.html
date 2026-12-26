@@ -435,6 +435,48 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 .skt1 .skw1 em{font-size:12.5px}
 @media(max-width:1180px){.sko1{grid-template-columns:repeat(2,minmax(0,1fr))}.skt1,.skt1:nth-child(-n+2){grid-column:span 1}.skt1:nth-child(2),.skt1:nth-child(5){grid-column:1/-1}}
 @media(max-width:700px){.sko1{grid-template-columns:1fr}.skt1.skt1.skt1{grid-column:1}.skt1>div{grid-template-columns:repeat(3,minmax(0,1fr))}.sko0{gap:12px}.sko .skw1.core{width:50%}.sko0::before{display:none}}
+
+/* Coach, owner 26 Dec "cleaner, more creative": two clear rules, one script banner and a shelf, a wall of drop times */
+@media(min-width:701px){
+.view.cm.pad.on.scr:has(.knw)>.sx.sx{grid-column:1/-1}
+.view.cm.pad.on.scr:has(.knw)>.sx:has(>.knw){order:-1}
+.view.cm.pad.on.scr:has(.knw)>header,.view.cm.pad.on.scr:has(.knw)>p{order:-2}
+.view.cm:has(.knw)>.sx>.knw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.view.cm .knw>.kn{position:relative;overflow:hidden;padding:26px 30px;border-radius:30px;border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);background:radial-gradient(90% 150% at 100% 0,color-mix(in srgb,var(--cc) 24%,transparent),transparent 62%),linear-gradient(150deg,rgba(32,29,45,.9),rgba(15,14,22,.9))}
+.view.cm .knw>.kn h3{font-size:clamp(22px,2.3vw,34px);line-height:1.1;letter-spacing:-.035em;margin:8px 0}
+.view.cm .knw>.kn small{font-size:15px}
+.view.cm:has(.knw)>.sx>.sts.sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.view.cm .sts>.str.scr2{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden;border-radius:24px;text-align:left;transition:transform .4s var(--spring)}
+.view.cm .sts>.scr2>.pic{width:100%!important;height:auto!important;aspect-ratio:16/11;border-radius:0!important;flex:none;background-size:cover;background-position:center 30%}
+.view.cm .sts>.scr2>.stt{padding:13px 15px 4px;flex:1}
+.view.cm .sts>.scr2 p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.view.cm .sts>.scr2>.sbr{width:auto;padding:8px 15px 15px;text-align:left;align-items:stretch}
+.view.cm .sts>.scr2>.sbr .bar{width:100%}
+.view.cm .sts>.scr2:first-child{grid-column:1/-1;flex-direction:row;min-height:290px;border-color:rgba(255,196,107,.4);background:radial-gradient(90% 150% at 100% 0,rgba(255,196,107,.2),transparent 60%),linear-gradient(120deg,#241f30,#14131d 70%)}
+.view.cm .sts>.scr2:first-child>.pic{width:34%!important;max-width:420px;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.view.cm .sts>.scr2:first-child>.stt{align-self:center;padding:28px 24px}
+.view.cm .sts>.scr2:first-child h3{font-size:clamp(24px,2.8vw,40px);line-height:1.1;letter-spacing:-.04em}
+.view.cm .sts>.scr2:first-child p{font-size:17px;margin-top:12px}
+.view.cm .sts>.scr2:first-child>.sbr{width:230px;align-self:center;padding:0 30px 0 0}
+.view.cm.pad.on.scr:has(.knw)>.sx>.lr2.lr2{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.view.cm:has(.knw)>.sx>.lr2>.lrw{display:block;position:relative;padding:0;overflow:hidden;aspect-ratio:4/5;border-radius:24px;grid-column:auto!important;text-align:left;transition:transform .4s var(--spring)}
+.view.cm:has(.knw)>.sx>.lr2>.lrw>.pic{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0!important;background-size:cover;background-position:center}
+.view.cm:has(.knw)>.sx>.lr2>.lrw>div:not(.pic){position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(8,7,13,.94) 62%)}
+.view.cm:has(.knw)>.sx>.lr2>.lrw h3{white-space:normal;font-size:15px;line-height:1.28}
+.view.cm:has(.knw)>.sx>.lr2>.lrw>b{position:absolute;left:12px;top:10px;margin:0;font-size:34px;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 14px #000,0 0 6px #000}
+}
+@media(min-width:1150px){.view.cm.pad.on.scr:has(.knw)>.sx>.lr2.lr2{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(hover:hover){.view.cm .sts>.scr2:hover,.view.cm:has(.knw)>.sx>.lr2>.lrw:hover{transform:translateY(-5px)}}
+/* Today: the plan as a road across the page, finished work as tiles under it */
+@media(min-width:1000px){
+.view.cm.on .tdy{display:block}
+.view.cm.on .tdy>.sx{margin:0 0 26px}
+.view.cm.on .tdy>.sx:first-child>:not(.sxh){background:none;border:0;box-shadow:none;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
+.view.cm.on .tdy>.sx:first-child>:not(.sxh)>*{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0;padding:22px;min-height:170px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(34,30,48,.85),rgba(15,14,22,.85))}
+.view.cm.on .tdy>.sx:first-child>:not(.sxh)>*::before,.view.cm.on .tdy>.sx:first-child>:not(.sxh)>*::after{display:none!important}
+.view.cm.on .tdy>.sx:last-child>:not(.sxh){background:none;border:0;box-shadow:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.view.cm.on .tdy>.sx:last-child>:not(.sxh)>*{margin:0;padding:15px 16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(30,27,42,.8),rgba(15,14,22,.8))}
+}
 </style></head><body>
 <div class="app">
   <nav><button class="logo" id="lg" aria-label="Summit, go to HQ"><svg viewBox="0 0 48 30"><path d="M2 28 18 4l9 14 6-8 13 18Z" fill="url(#lgd)"/><path d="m18 4-5 7.500 5 2.500 4.500-3Z" fill="#fff"/><defs><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc46b"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs></svg><b>Summit</b></button><div class="pages" id="pages"></div>
@@ -443,7 +485,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="98aa52d5ff";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="aadadffb02";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
