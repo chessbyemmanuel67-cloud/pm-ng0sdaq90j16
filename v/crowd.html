@@ -291,6 +291,45 @@ body[data-page=home] #ans{justify-content:flex-start}body[data-page=home] #ans .
 /* HQ boxes since 25 Dec 2026: needs you, last hour, newest Short, 2nd newest. Next post went (owner: it posts by itself; it stands on Today) */
 @media (max-width:700px){.nlh{font-size:13.5px}.h4>.shc{height:222px}}
 .h4 #ndc.nd2{cursor:pointer}.h4 #ndc .ndn{display:block;font-size:52px;font-weight:800;line-height:1;letter-spacing:-2px;margin:10px 0 0;color:#fff}.h4 #ndc ul{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:10px}.h4 #ndc li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;font-weight:750;line-height:1.3;color:#fff}.h4 #ndc li em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#ffc46b;margin-top:2px}.h4 #ndc small{display:block;font-size:13px;font-weight:600;color:var(--mute);line-height:1.35;margin-top:8px}@media (max-width:1240px){.h4 #ndc .ndn{font-size:38px;margin-top:4px}.h4 #ndc li span{font-size:13.5px}.h4 #ndc ul{gap:7px}}
+</style><style>
+/* Videos as a show (owner 26 Dec: "make it an experience and the best") */
+.vx-r{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .6s ease,transform .75s var(--spring)}.vx-r.in{opacity:1;transform:none}
+.vx>section,.vx>div+section{margin-top:44px}.vx h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}.vx h2 small{color:var(--mute);font-size:13.5px;font-weight:600}
+.vx-prem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vx-post{position:relative;aspect-ratio:3/4;max-height:520px;width:100%;border-radius:26px;overflow:hidden;cursor:pointer;background:#17151f;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -22px color-mix(in srgb,var(--cc) 75%,transparent)}
+.vx-post i.bg{position:absolute;inset:0;background-size:cover;animation:vxkb 16s ease-in-out infinite alternate}@keyframes vxkb{from{transform:scale(1.02)}to{transform:scale(1.13) translateY(-2%)}}
+.vx-post::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,13,.55),transparent 30%,transparent 46%,rgba(8,7,13,.94))}
+.vx-post>div{position:absolute;z-index:1;left:16px;right:16px}
+.vx-top{top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vx-pill{padding:7px 12px;border-radius:99px;background:rgba(12,11,19,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:800;color:var(--cc)}
+.vx-ring{width:46px;height:46px;transform:rotate(-90deg);filter:drop-shadow(0 0 7px var(--cc))}.vx-ring circle{fill:rgba(12,11,19,.55);stroke:rgba(255,255,255,.16);stroke-width:5}.vx-ring circle+circle{fill:none;stroke:var(--cc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.vx-bot{bottom:16px}.vx-time{font-size:clamp(34px,8vw,58px);font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.vx-left{margin-top:4px;color:var(--cc);font-weight:750;font-size:14px;font-variant-numeric:tabular-nums}
+.vx-bot h3{margin-top:9px;font-size:clamp(15px,2.4vw,19px);line-height:1.25;font-weight:750}
+.vx-stage{position:relative;margin:0 -6px}
+.vx-glow{position:absolute;inset:6% 18% 30%;background-size:cover;background-position:center;filter:blur(70px) saturate(1.7);opacity:.5;transition:background-image .5s;pointer-events:none}
+.vx-rail{--cw:clamp(196px,34vw,270px);position:relative;display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - var(--cw)/2) 26px;perspective:1100px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vx-rail::-webkit-scrollbar{display:none}
+.vx-card{flex:0 0 var(--cw);aspect-ratio:9/14;position:relative;border-radius:24px;overflow:hidden;scroll-snap-align:center;cursor:pointer;background:#17151f center/cover;border:1px solid rgba(255,255,255,.14);box-shadow:0 26px 46px -20px #000;margin:0 -5px;will-change:transform}
+.vx-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(8,7,13,.92))}
+.vx-card b{position:absolute;z-index:1;left:14px;bottom:12px;font-size:30px;font-weight:800;letter-spacing:-1px}.vx-card b small{display:block;font-size:12px;letter-spacing:0;color:var(--mute);font-weight:700}
+.vx-card.on{border-color:color-mix(in srgb,var(--gold) 80%,transparent);box-shadow:0 30px 60px -20px rgba(255,150,70,.55)}
+.vx-arr{position:absolute;top:42%;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(14,13,21,.72);color:var(--ink);font-size:22px;cursor:pointer}.vx-arr.l{left:10px}.vx-arr.r{right:10px}
+.vx-info{text-align:center}.vx-info h3{font-size:clamp(18px,3vw,23px);font-weight:750;line-height:1.3;max-width:560px;margin:0 auto;min-height:2.6em}.vx-info p{color:var(--mute);font-size:13.5px;margin-top:2px}
+.vx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.vx-stat{border-radius:18px;padding:14px 6px;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 17%,rgba(24,22,33,.9)),rgba(17,16,25,.9));border:1px solid color-mix(in srgb,var(--cc) 30%,transparent)}
+.vx-stat b{display:block;font-size:clamp(20px,4vw,30px);font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.vx-stat s{text-decoration:none;color:var(--mute);font-size:12px;font-weight:700}
+.vx-bar{display:block;height:5px;margin:8px 14% 0;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.vx-bar u{display:block;height:100%;background:var(--cc);border-radius:9px;transform-origin:left;transition:transform .7s var(--spring)}
+.vx-pod{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:10px;align-items:end}
+.vx-win{cursor:pointer;text-align:center;min-width:0}.vx-win i{display:block;position:relative;aspect-ratio:9/13;border-radius:20px;background:#17151f center/cover;border:2px solid color-mix(in srgb,var(--cc) 70%,transparent);box-shadow:0 20px 40px -18px var(--cc)}
+.vx-win em{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--cc);color:#12111a}
+.vx-win b{display:block;margin-top:24px;font-size:clamp(21px,4.4vw,34px);font-weight:800;letter-spacing:-1px;color:var(--cc)}.vx-win s{text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:12.5px;line-height:1.35}
+.vx .vx-strip{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none}.vx-strip::-webkit-scrollbar{display:none}
+.vx-mini{flex:0 0 132px;min-width:0;width:132px;scroll-snap-align:start;cursor:pointer}.vx-mini i{display:block;aspect-ratio:9/13;border-radius:16px;background:linear-gradient(160deg,#262338,#14131c) center/cover;border:1px solid rgba(255,255,255,.1)}
+.vx-mini h3{margin-top:8px;font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vx-mini span{color:var(--mute);font-size:12px}
+.vx-mini:active,.vx-post:active,.vx-win:active{transform:scale(.97)}.vx-mini,.vx-post,.vx-win{transition:transform .3s var(--spring)}
+@media(max-width:560px){.vx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-arr{display:none}.vx-pill{font-size:11px;padding:6px 9px}.vx-ring{width:36px;height:36px}.vx-left{font-size:12.5px}.vx-post>div{left:11px;right:11px}.vx-mini{flex-basis:112px;width:112px}}
+@media(prefers-reduced-motion:reduce){.vx-r{opacity:1;transform:none}.vx-post i.bg{animation:none}}
 </style></head><body data-page="crowd">
 <div class="amb" id="amb"></div><div class="amb2"></div>
 <div class="app"><header><h1>Crowd</h1><div class="chips" id="chips"></div></header><div class="grid" id="g"></div></div><div id="tt"></div>
@@ -401,6 +440,32 @@ function area(el,W,Hh,a,g,col,o){if(!a||a.length<3)return none(el);if(g&&g.lengt
 /* really being made = my GO is given or it is past the script. The others are in Stories (24 Dec: the same list stood on two pages) */
 const bld=m=>{const x=((LVN&&LVN.tr)||(S.feed||{}).track||[]).find(q=>String(q.no)===String(m.no));return /^Showrunner \w+ is making/i.test(m.now||"")||m.i>=2||!!x&&(x.s==="go"||x.s==="made")};
 const row=o=>`<div class="c vr ${o.cls||""}" data-pic="${esc(o.yt||"")}" ${o.at||""} style="--cc:${o.cc||"#ffc46b"}"><div class="p" ${im(o.yt)}></div><div class="vrt"><h3>${esc(o.t)}</h3>${o.p?`<p>${o.p}</p>`:""}</div>${o.mid||""}<div class="vre">${o.e||""}</div></div>`,whyM=m=>{const x=((LVN&&LVN.tr)||(S.feed||{}).track||[]).find(q=>String(q.no)===String(m.no));return m.i<=1&&x&&x.why||m.now||""}/* the live line from Stories first: it is newer than the hourly list */,mkRow=m=>row({yt:m.yt,at:`data-mk="${esc(m.no)}"`,t:m.t,p:esc(whyM(m)),mid:bars(m.i),e:`<b>${esc(m.stage)}</b><span>#${esc(m.no)}</span>`}),heldM=m=>/^(on hold|preview kept)/i.test(m.now||""),keptM=m=>/^preview kept/i.test(m.now||""),rdL=()=>(S.ready||[]).filter(r=>!(r.unlisted&&LVN&&LVN.v&&r.unlisted.split("/").pop()in LVN.v)),dayT=d=>(iso(d)===iso(new Date())?"Today":dayS(d))+" "+hm(d);
+/* ---------- Videos as a show ---------- */
+let VXI=1,VXseen=false;
+const vxBg=(yt,L)=>{const h=(S.hqc||{})[yt],u=h?h.u:yt&&((L&&S.big[yt])||S.imgs[yt]);return u?`background-image:url(${u});${h?`background-position:center ${h.p}%;`:""}`:""};
+const vxShorts=()=>{const hide=new Set([...(S.private||[]),...Object.entries(S.off_public||{}).filter(([,t])=>new Date(t)>Date.now()).map(([y])=>y)]),m={};
+ (S.results||[]).forEach(r=>{if(r.yt&&!hide.has(r.yt))m[r.yt]={...r}});
+ (S.first48||[]).forEach(x=>{if(!x.yt||hide.has(x.yt))return;const o=m[x.yt]||(m[x.yt]={yt:x.yt,title:x.title,posted:(x.at||"").slice(0,10)});o.views=Math.max(o.views||0,x.views||0);o.likes=Math.max(o.likes||0,x.likes||0)});
+ return Object.values(m).filter(r=>r.views).sort((a,b)=>String(b.posted||"").localeCompare(String(a.posted||"")))};
+const vxLeft=d=>{let t=Math.max(0,Math.floor((d-Date.now())/1e3));const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return t?`in ${h?h+" h ":""}${String(m).padStart(2,"0")} m ${String(t%60).padStart(2,"0")} s`:"going public now"};
+const vxPost=(r,i)=>{const d=new Date(r.at),c=i?"#7cc8ff":"#ffc46b",q=cl(1-(d-Date.now())/864e5,.02,1),L=125.7;return`<div class="vx-post vx-r" data-mk="${esc(r.nn)}" data-pic="${esc(r.yt||"")}" style="--cc:${c};transition-delay:${i*90}ms"><i class="bg" style="${vxBg(r.yt,1)}animation-delay:${-i*7}s"></i>
+ <div class="vx-top"><span class="vx-pill">${dayT(d).replace(/\s*\d\d:\d\d$/,"")}</span><svg class="vx-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20" stroke-dasharray="${L}" stroke-dashoffset="${(L*(1-q)).toFixed(1)}"/></svg></div>
+ <div class="vx-bot"><div class="vx-time">${hm(d)}</div><div class="vx-left" data-cx="${r.at}">${vxLeft(d)}</div><h3>${esc(r.t||r.title)}</h3></div></div>`};
+const vxMini=(t,y,sub,mk)=>`<div class="vx-mini" data-mk="${esc(mk)}" data-pic="${esc(y||"")}"><i style="${vxBg(y)}"></i><h3>${esc(t)}</h3><span>${sub}</span></div>`;
+const vxStage=L=>`<div class="vx-stage vx-r"><div class="vx-glow"></div><div class="vx-rail">${L.map(r=>`<div class="vx-card" data-yt="${r.yt}" style="${vxBg(r.yt,1)}"><b><span data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</span><small>views</small></b></div>`).join("")}</div><button class="vx-arr l" aria-label="Newer">‹</button><button class="vx-arr r" aria-label="Older">›</button></div><div class="vx-info vx-r" aria-live="polite"></div>`;
+const vxCount=(el,to,fmt)=>{const t0=performance.now(),step=t=>{const q=Math.min(1,(t-t0)/650);el.textContent=fmt(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const vxInfo=r=>{const box=document.querySelector(".vx-info");if(!box)return;const tile=(c,n,label,bar)=>`<div class="vx-stat" style="--cc:${c}"><b ${label==="views"?`data-lv="${r.yt}" data-b="${r.views}">${document.querySelector(`.vx-card[data-yt="${r.yt}"] span`)?.textContent||full(n)}`:`data-n="${n??""}">${n==null?"–":""}`}</b><s>${label}</s>${bar==null?"":`<span class="vx-bar"><u style="transform:scaleX(${cl(bar/100,0,1)})"></u></span>`}</div>`;
+ box.innerHTML=`<h3>${esc(r.title)}</h3><p>${r.posted?"Posted "+new Date(r.posted+"T12:00:00+02:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",","")+". ":""}Tap the picture to watch it.</p><div class="vx-stats">${tile("#ffc46b",r.views,"views")}${tile("#54e0a4",r.stayed?Math.round(r.stayed):null,"of 100 stayed",r.stayed||null)}${tile("#ff7a9c",r.likes,"likes")}${tile("#a98bff",r.subs,"new followers")}</div>`;
+ box.querySelectorAll("b[data-n]").forEach(b=>{if(b.dataset.n!=="")vxCount(b,+b.dataset.n,v=>v>=1e4?f(v):full(Math.round(v)))})};
+const vxRail=L=>{const rail=document.querySelector(".vx-rail");if(!rail)return;const cards=[...rail.children],glow=document.querySelector(".vx-glow");let on=-1,raf=0;
+ const at=i=>cards[i].offsetLeft-(rail.clientWidth-cards[i].offsetWidth)/2;
+ const lay=()=>{raf=0;if(!rail.isConnected||!rail.clientWidth)return;/* a repaint replaced this rail: it must not write */const mid=rail.scrollLeft+rail.clientWidth/2,w=cards[0].offsetWidth||1;let best=0,bd=1e9;cards.forEach((c,i)=>{const d=(c.offsetLeft+c.offsetWidth/2-mid)/w,a=Math.abs(d);if(a<bd){bd=a;best=i}if(a<4){c.style.transform=`rotateY(${cl(-d*24,-38,38)}deg) scale(${1-Math.min(a,1.6)*.13})`;c.style.opacity=1-Math.min(a,2.4)*.24;c.style.zIndex=20-Math.round(a*3)}});
+  if(best!==on){on=best;VXI=best;cards.forEach((c,i)=>c.classList.toggle("on",i===best));glow.style.backgroundImage=cards[best].style.backgroundImage;vxInfo(L[best])}};
+ rail.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(lay)},{passive:true});
+ const go=i=>rail.scrollTo({left:at(cl(i,0,cards.length-1)),behavior:"smooth"});document.querySelector(".vx-arr.l").onclick=()=>go(on-1);document.querySelector(".vx-arr.r").onclick=()=>go(on+1);
+ const set=()=>{if(!rail.clientWidth)return false;rail.scrollLeft=at(cl(VXI,0,cards.length-1));lay();return true};if(!set()&&window.ResizeObserver){const o=new ResizeObserver(()=>{if(!rail.isConnected||set())o.disconnect()});o.observe(rail)}};
+const vxShow=()=>{const els=[...document.querySelectorAll(".vx-r")];if(VXseen||!window.IntersectionObserver)return els.forEach(e=>e.classList.add("in"));const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target);VXseen=true}}),{threshold:.08});els.forEach(e=>o.observe(e))};
+setInterval(()=>document.querySelectorAll("[data-cx]").forEach(e=>{e.textContent=vxLeft(new Date(e.dataset.cx))}),1000);
 const pages={
 home(){amb((GO[0]||{}).yt);
  const A=MK.filter(m=>!heldM(m)).slice(0,4);
@@ -446,13 +511,17 @@ newest(){if(!N4.length){$("g").innerHTML=`<div class="c" style="grid-column:1/-1
 
 next(){const paint=()=>{const RC=((S.feed||{}).race||[]),LN=MK.filter(m=>!heldM(m)),A=LN.filter(bld),TS=((LVN&&LVN.tr)||(S.feed||{}).track||[]).filter(q=>q.s==="script"),WT=TS.length||LN.length-A.length,R=rdL(),RO=R.filter(r=>!r.hold),busy=new Set(MK.map(m=>m.yt).concat((S.ready||[]).map(r=>r.yt))),NX=RC.filter(x=>x.say==="GO"&&!busy.has(x.yt)&&!/reserve/i.test(x.next||"")).slice(0,6),HD=R.filter(r=>r.hold).map(r=>[r.nn,r.title,r.yt,"Finished"]).concat(MK.filter(m=>heldM(m)&&!keptM(m)).map(m=>[m.no,m.t,m.yt,m.stage])),KP=MK.filter(keptM);amb((A[0]||RO[0]||{}).yt);
  const rr=r=>{const d=r.at&&new Date(r.at),late=d&&Date.now()-d>9e5&&r.unlisted,id=(r.unlisted||"").split("/").pop();return row({yt:r.yt,at:`data-mk="${esc(r.nn)}"`,cc:late?"#ffc46b":"#54e0a4",t:r.title,p:late?"It is time to make it public":r.unlisted?"Uploaded. It goes public by itself":r.approved?"Upload is next":"Needs your yes",mid:late?`<a class="rb2" target="_blank" rel="noopener" href="https://studio.youtube.com/video/${id}/edit">Open in Studio</a>`:"",e:d?`<b>${dayT(d)}</b><span data-cd="${r.at}">${d>Date.now()?"in "+until(d):"now"}</span>`:`<b>No time yet</b><span>#${esc(r.nn)}</span>`})};
- $("g").innerHTML=`${RO.length?part("Ready to post","",`<div class="vrs">${RO.map(rr).join("")}</div>`):""}
- ${part("Being made",A.length?`${A.length} on the way`:"",A.length?`<div class="vrs">${A.map(mkRow).join("")}</div>`:'<p class="odn">Nothing is being built right now.</p>')}
- ${WT?`<div class="c vr wts" data-go="Stories" style="--cc:#ffc46b"><div class="vrt"><h3>The next stories</h3><p>See them in Stories</p></div><div class="vre"><b>Open</b></div></div>`:""}
+ const UP=RO.filter(r=>r.unlisted&&r.at&&new Date(r.at)>Date.now()-9e5).slice(0,2),REST=RO.filter(r=>!UP.includes(r)),SH=vxShorts(),TOP=[...SH].sort((a,b)=>b.views-a.views).slice(0,3),keepY=VXseen?document.scrollingElement.scrollTop:0;
+ $("g").innerHTML=`<div class="vx">${UP.length?`<div class="vx-prem">${UP.map(vxPost).join("")}</div>`:""}
+ ${REST.length?part("Ready to post","",`<div class="vrs">${REST.map(rr).join("")}</div>`):""}
+ ${A.length?part("Being made",`${A.length} on the way`,`<div class="vrs">${A.map(mkRow).join("")}</div>`):""}
+ ${SH.length?`<section><h2>Your Shorts<small>swipe through all ${SH.length}</small></h2>${vxStage(SH)}</section>`:""}
+ ${TOP.length===3?`<section><h2>Your three biggest</h2><div class="vx-pod vx-r">${[1,0,2].map(i=>{const r=TOP[i],c=["#ffc46b","#cfd8e8","#ff9a62"][i];return`<div class="vx-win" data-yt="${r.yt}" style="--cc:${c}"><i style="${vxBg(r.yt,1)}"><em>${i+1}</em></i><b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b><s>${esc(r.title)}</s></div>`}).join("")}</div></section>`:""}
+ ${WT?`<div class="c vr wts" data-go="Stories" style="--cc:#ffc46b;margin-top:30px"><div class="vrt"><h3>The next stories</h3><p>See them in Stories</p></div><div class="vre"><b>Open</b></div></div>`:""}
  ${NX.length?part("Up next","stories with my GO",`<div class="vrs">${NX.map(x=>row({yt:x.yt,t:x.t,p:esc((x.next||"").split(",")[0]),e:"<b>GO</b>",cc:"#54e0a4"})).join("")}</div>`):""}
- ${KP.length?part("Previews kept","no 4K",`<div class="vrs hold">${KP.map(m=>row({yt:m.yt,at:`data-mk="${esc(m.no)}"`,cc:"#7cc8ff",t:m.t,e:`<b>Preview</b><span>#${esc(m.no)}</span>`})).join("")}</div>`):""}
- ${HD.length?part("On hold","not being made now",`<div class="vrs hold">${HD.map(([n,t,y,s])=>row({yt:y,at:`data-mk="${esc(n)}"`,cc:"#a98bff",t,e:`<b>${esc(s)}</b><span>#${esc(n)}</span>`})).join("")}</div>`):""}
- ${OPEN?`<p class="frt">First free time to post: <b>${dayT(OPEN.at)}</b></p>`:""}`;if(window.pmHead)pmHead()};paint();READYP=paint;setInterval(paint,6e4)},
+ ${KP.length?part("Previews kept","no 4K",`<div class="vx-strip vx-r">${KP.map(m=>vxMini(m.t,m.yt,"#"+esc(m.no),m.no)).join("")}</div>`):""}
+ ${HD.length?part("On hold","not being made now",`<div class="vx-strip vx-r" style="opacity:.75">${HD.map(([n,t,y,st])=>vxMini(t,y,esc(st),n)).join("")}</div>`):""}
+ ${OPEN?`<p class="frt">First free time to post: <b>${dayT(OPEN.at)}</b></p>`:""}</div>`;vxRail(SH);vxShow();if(keepY)document.scrollingElement.scrollTop=keepY;if(window.pmHead)pmHead()};paint();READYP=paint;setInterval(paint,6e4)},
 
 ready(){let L=[];const st=r=>r.hold?["Waiting for your word","#a98bff"]:r.unlisted?["Uploaded","#54e0a4"]:["Upload is next","#ffc46b"],late=r=>r.at&&Date.now()-new Date(r.at)>9e5;
  const paint=()=>{L=(S.ready||[]).filter(r=>!(r.unlisted&&LVN&&LVN.v&&r.unlisted.split("/").pop()in LVN.v));amb((L[0]||{}).yt);chips([`<b>${L.length}</b> finished`]);
@@ -595,6 +664,7 @@ newest(v){v=v||N4[0];if(!v)return{a:["info","Nothing new yet","This page fills w
 
 next(){const A=MK.filter(m=>!heldM(m)&&bld(m)),R=rdL().filter(r=>!r.hold),no=R.filter(r=>!r.unlisted&&!r.approved).length,r=R.filter(x=>x.at&&new Date(x.at)>Date.now())[0],pv=A.filter(m=>/^waiting for your yes/i.test(m.now||"")).length,left=A.length-pv;
  if(pv&&!no&&!R.length)return{a:["good",`${pv} preview${pv>1?"s wait":" waits"} for your yes`,left?`${left} more ${left>1?"are":"is"} still being made.`:""],i:[]};
+ const up=R.filter(x=>x.unlisted&&x.at&&new Date(x.at)>Date.now());if(up.length&&up.length===R.length)return{a:["good",`${up.length} Short${up.length>1?"s go":" goes"} public ${up.every(x=>iso(new Date(x.at))===iso(new Date()))?"today":"next"}`,A.length?`${A.length} more being made.`:`First one at ${hm(new Date(up[0].at))}. Swipe below to see all your Shorts.`],i:[]};
  return{a:[no?"ok":A.length||R.length?"good":"ok",no?`${no} Short${no>1?"s":""} need${no>1?"":"s"} your yes`:R.length?`${R.length} Short${R.length>1?"s":""} ready to post`:A.length?`${A.length} Short${A.length>1?"s":""} being made`:"Nothing is ready yet",r?`Next: ${dayT(new Date(r.at))}.`:A[0]?`Closest to done: ${esc(A[0].t)}.`:""],
  i:A.length?[{q:".vr .steps",g:"info",s:"The bar fills in five steps: script and voice, footage, edit and checks, final, ready."}]:[]}},
 
