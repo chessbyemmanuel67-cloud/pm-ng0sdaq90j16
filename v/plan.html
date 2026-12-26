@@ -357,6 +357,13 @@ body[data-page=home] #ans{justify-content:flex-start}body[data-page=home] #ans .
  #g .vx .s-pod .vx-win b{margin:0;align-self:end;font-size:clamp(26px,2.4vw,38px)}#g .vx .s-pod .vx-win s{align-self:start;margin-top:8px;font-size:14px}
  #g .vx>.s-kept,#g .vx>.s-hold{grid-column:span 6}
 }
+@media(min-width:1000px){
+ #g .vx>.vx-prem{align-self:start;height:clamp(440px,calc(100vh - 196px),760px)}#g .vx .vx-prem .vx-post{min-height:0}
+ #g .vx .s-pod .vx-pod,#g .vx .s-pod .vx-win{margin:0!important}#g .vx .s-pod .vx-pod{padding:0!important}
+ .s-stage .vx-card:not(.on) b{opacity:0}.s-stage .vx-card b{transition:opacity .25s}
+ #g .vx .s-stage .vx-stage{margin-bottom:0}#g .vx .s-stage .vx-rail{padding-top:14px!important;padding-bottom:14px!important}
+ #g .vx .s-stage .vx-info{margin:0!important;padding-top:0!important}#g .vx .s-stage .vx-info h3{margin:2px auto 6px!important;text-align:center;min-height:0!important}#g .vx .s-stage .vx-info p{margin:0 0 4px!important}
+}
 @media(min-width:1500px){
  #g .vx>.vx-prem{grid-column:span 4}#g .vx>.s-stage{grid-column:span 5}#g .vx .s-stage .vx-rail{--cw:clamp(230px,14vw,290px)}#g .vx>.s-pod{grid-column:span 3;order:0;position:static;align-self:stretch;display:flex;flex-direction:column}#g .vx .s-pod .vx-pod{flex:1}#g .vx .s-pod .vx-win{flex:1}#g .vx>.s-wall{grid-column:1/-1;order:1}
  #g .vx>.wts,#g .vx>.s-kept,#g .vx>.s-hold,#g .vx>.frt{order:2}
