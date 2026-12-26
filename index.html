@@ -402,15 +402,17 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 .view.cm:has(.tfs)>.sx>.lr2>.lrw>b{position:absolute;right:10px;top:10px;margin:0;padding:5px 10px;border-radius:11px;background:rgba(10,9,16,.82)}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child{grid-column:1/-1!important;flex-direction:row!important;align-items:stretch!important;overflow:hidden;border-radius:30px;min-height:340px;background:radial-gradient(90% 140% at 100% 0,rgba(84,224,164,.28),transparent 60%),linear-gradient(120deg,#1d2a2b,#15141f 70%)!important;border:1px solid rgba(84,224,164,.4)!important;box-shadow:0 34px 60px -34px rgba(84,224,164,.55)!important}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>.pic{width:38%!important;max-width:460px;aspect-ratio:auto;border-radius:0!important;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw>.pic[style*="icon-180"]{background:url(icon-180.png) center/46px no-repeat,radial-gradient(80% 70% at 50% 100%,rgba(255,139,74,.35),transparent 70%),linear-gradient(170deg,#221d38,#12111b)!important}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>.pic[style*="icon-180"]{display:none}
+.view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>.pic[style*="icon-180"]+div{padding-left:44px}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>div:not(.pic){align-self:center;padding:30px 36px 30px 16px;flex:1}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child>div:not(.pic)::before{content:"Strongest story right now";display:block;font-size:14px;font-weight:750;color:#54e0a4;margin-bottom:12px}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child h3{font-size:clamp(28px,3.4vw,52px);line-height:1.06;letter-spacing:-.045em}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child p{display:block;font-size:17px;margin-top:14px;max-width:560px}
 .view.cm:has(.tfs)>.sx>.lr2>.lrw:first-child::after{left:auto;right:24px;top:auto;bottom:-28px;font-size:210px;-webkit-text-stroke:2px rgba(84,224,164,.35);filter:none}
 /* the film board: watching now, next, answered */
-.view.cm.pad.on.scr:has(.tfs)>.sx>.tfs.tfs{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:12px 16px;padding:18px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(32,29,45,.7),rgba(15,14,22,.75))}
-.view.cm .tfs>.tfr{grid-column:3!important;margin:0;align-self:start}
-.view.cm .tfs>.tfr.now{grid-column:1!important}.view.cm .tfs>.tfr.wait{grid-column:2!important}
+.view.cm.pad.on.scr:has(.tfs)>.sx>.tfs.tfs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:18px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(32,29,45,.7),rgba(15,14,22,.75))}
+.view.cm .tfs>.tfr{margin:0;height:100%}
 }
 @media(min-width:1150px){.view.cm.pad.on.scr:has(.tfs)>.sx>.lr2.lr2.lr2{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(hover:hover) and (min-width:701px){.view.cm:has(.tfs)>.sx>.lr2>.lrw:hover{transform:translateY(-6px)}}
@@ -423,7 +425,7 @@ textarea{flex:1;width:100%;min-height:44px;resize:none;margin-top:8px;padding:10
 </div>
 <div class="pop" id="pop"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
 <script>
-const BUILD="4b4ca9d6ad";  /* publish_web.py stamps this; status.json carries the live one */
+const BUILD="a28367e4a4";  /* publish_web.py stamps this; status.json carries the live one */
 /* name, what it is for, page file ("#x" = drawn here), group. EXTRA pages live behind "More" until the owner puts them in the menu */
 let ALL=[["HQ","The big picture","hq.html",0],["Today","The plan and what is done","#today",0],["Videos","Being made, ready and on hold","next.html",0],["Stories","Every story and what it still needs","#stories",0],["Pulse","Views by the hour","report.html",0],["Coach","What to fix","#coach",0],["Lessons","What every Short taught us","#lessons",0],["Engine Room","Who is working right now","#crew",0],["Competitors","Channels like ours","#scout",0],["Fresh Drop","Our newest Short","newest.html",1],["On Fire","Winning right now","scoreboard.html",1],["The Climb","The road to 10M","plan.html",1],["Viewer Taste","What your viewers also watch","#taste",1],["My Board","Your own notes","#board",1]],EXTRA=["Fresh Drop","On Fire","The Climb","Viewer Taste","My Board"];
 /* taken out of the app on 24 Dec 2026 (owner: "remove tabs we don't need, but keep the data"): Learn, Vault, Playbook, Hit DNA, Hooks, Crowd. Their pages are still built in out/ and the old app is in keep/summit_2026_12_24_before. An old link goes to the page that took over */
