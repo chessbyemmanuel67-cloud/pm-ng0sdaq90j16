@@ -416,7 +416,7 @@ home(){amb((GO[0]||{}).yt);
  ${two.map(shC).join("")}
  ${ndCard()}</div>
  <div class="h5"><section><h2>Engaged views</h2><div class="c h7" data-go="Pulse"><div class="h7l"><div class="k">Today</div><b class="hn" data-ltd>${full(tE)}</b><small>${projE?`On pace for <b>${f(projE)}</b>`:"Too early to guess the end"}</small><small>We need <b>${f(need)}</b> a day</small></div><div class="h7r"><i class="nl" style="bottom:calc(26px + (100% - 52px)*${(need/mx).toFixed(3)})"></i>${days.map(d=>`<div class="${d.t?"t":""}"><b>${f(d.v)}</b><u style="height:${cl(d.v/mx*100,2,100)}%"></u><s>${d.l}</s></div>`).join("")}</div></div></section>
- ${A.length?`<section><h2>${A.some(bld)?"Being made":"Coming next"}</h2><div class="vrs mini">${A.slice(0,3).map(m=>row({yt:m.yt,at:`data-mk="${esc(m.no)}"`,t:m.t,p:esc(m.stage),mid:bars(m.i)})).join("")}</div></section>`:""}</div>`;
+ ${(UP=>A.length||UP.length?`<section><h2>${!UP.length&&A.some(bld)?"Being made":"Coming next"}</h2><div class="vrs mini">${UP.map(r=>row({yt:r.yt,at:`data-mk="${esc(r.nn)}"`,cc:"#54e0a4",t:r.title,p:`Uploaded. Goes public ${dayT(new Date(r.at))}`})).concat(A.map(m=>row({yt:m.yt,at:`data-mk="${esc(m.no)}"`,t:m.t,p:esc(m.stage),mid:bars(m.i)}))).slice(0,3).join("")}</div></section>`:"")(rdL().filter(r=>!r.hold&&r.unlisted&&new Date(r.at)>Date.now()))}</div>`;
  draw("mt",(e,w,h)=>mountain(e,w,h))},
 
 going(){let k=0;const tot=C6.n||1;chips([`<b>${f(C6.n)}</b> last 6 h`,`${chg(C6.ch)} vs same hours yesterday`]);
