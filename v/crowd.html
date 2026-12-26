@@ -330,6 +330,37 @@ body[data-page=home] #ans{justify-content:flex-start}body[data-page=home] #ans .
 .vx-mini:active,.vx-post:active,.vx-win:active{transform:scale(.97)}.vx-mini,.vx-post,.vx-win{transition:transform .3s var(--spring)}
 @media(max-width:560px){.vx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-arr{display:none}.vx-pill{font-size:11px;padding:6px 9px}.vx-ring{width:36px;height:36px}.vx-left{font-size:12.5px}.vx-post>div{left:11px;right:11px}.vx-mini{flex-basis:112px;width:112px}}
 @media(prefers-reduced-motion:reduce){.vx-r{opacity:1;transform:none}.vx-post i.bg{animation:none}}
+
+/* 26 Dec: use the width of a laptop and a big screen (owner). Below 1000 px of page nothing changes. */
+#g .vx .s-wall{display:none}
+@media(min-width:1000px){
+ body[data-page=next] #g{max-width:none!important;width:100%}
+ #g .vx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 24px;grid-column:1/-1;width:100%;max-width:2200px;margin:0 auto;align-items:stretch}
+ #g .vx>*{grid-column:1/-1;margin:0!important;min-width:0}#g .vx h2{margin:0 0 14px}
+ #g .vx>.vx-prem{grid-column:span 4;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:16px}
+ #g .vx .vx-prem .vx-post{aspect-ratio:auto;height:100%;max-height:none;min-height:320px}
+ #g .vx>.s-stage{grid-column:span 8;padding:22px 24px 20px;border-radius:30px;background:linear-gradient(165deg,rgba(255,196,107,.11),rgba(124,200,255,.06) 55%,rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+ #g .vx .s-stage .vx-rail{--cw:clamp(200px,17vw,260px)}
+ #g .vx>.s-wall{display:block;grid-column:span 8}
+ .vx-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 14px}
+ .vx .vx-tile{cursor:pointer;min-width:0;padding:0!important;background:none;border:0}.vx-tile i{display:block;position:relative;aspect-ratio:9/13;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#262338,#14131c) center/cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 30px -20px #000;transition:transform .35s var(--spring),box-shadow .35s}
+ .vx-tile i:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(8,7,14,.9))}
+ .vx-tile b{position:absolute;z-index:1;left:11px;bottom:9px;font-size:19px;font-weight:800;letter-spacing:-.03em;font-style:normal}
+ .vx-tile em{position:absolute;z-index:1;top:9px;left:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cc);color:#17141f;font-style:normal;font-weight:800;font-size:14px}
+ .vx-tile.top i{box-shadow:inset 0 0 0 2px var(--cc),0 0 26px -6px var(--cc)}
+ #g .vx .vx-tile h3{margin:9px 2px 0;font-size:13px;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .vx-tile:hover i{transform:translateY(-6px) scale(1.02)}.vx-post{transition:transform .35s var(--spring)}.vx-post:hover{transform:translateY(-4px)}
+ #g .vx>.s-pod{grid-column:span 4;align-self:start;position:sticky;top:16px}
+ #g .vx .s-pod .vx-pod{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+ #g .vx .s-pod .vx-win{display:grid!important;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;align-content:center;text-align:left;padding:14px;border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--cc) 17%,transparent),rgba(255,255,255,.03))}
+ #g .vx .s-pod .vx-win i{grid-row:1/3;width:96px;height:132px;aspect-ratio:auto}#g .vx .s-pod .vx-win:nth-child(2){order:-1}#g .vx .s-pod .vx-win em{bottom:auto;top:-8px;left:-6px;transform:none}
+ #g .vx .s-pod .vx-win b{margin:0;align-self:end;font-size:clamp(26px,2.4vw,38px)}#g .vx .s-pod .vx-win s{align-self:start;margin-top:8px;font-size:14px}
+ #g .vx>.s-kept,#g .vx>.s-hold{grid-column:span 6}
+}
+@media(min-width:1500px){
+ #g .vx>.vx-prem{grid-column:span 4}#g .vx>.s-stage{grid-column:span 5}#g .vx .s-stage .vx-rail{--cw:clamp(230px,14vw,290px)}#g .vx>.s-pod{grid-column:span 3;order:0;position:static;align-self:stretch;display:flex;flex-direction:column}#g .vx .s-pod .vx-pod{flex:1}#g .vx .s-pod .vx-win{flex:1}#g .vx>.s-wall{grid-column:1/-1;order:1}
+ #g .vx>.wts,#g .vx>.s-kept,#g .vx>.s-hold,#g .vx>.frt{order:2}
+}
 </style></head><body data-page="crowd">
 <div class="amb" id="amb"></div><div class="amb2"></div>
 <div class="app"><header><h1>Crowd</h1><div class="chips" id="chips"></div></header><div class="grid" id="g"></div></div><div id="tt"></div>
@@ -515,12 +546,12 @@ next(){const paint=()=>{const RC=((S.feed||{}).race||[]),LN=MK.filter(m=>!heldM(
  $("g").innerHTML=`<div class="vx">${UP.length?`<div class="vx-prem">${UP.map(vxPost).join("")}</div>`:""}
  ${REST.length?part("Ready to post","",`<div class="vrs">${REST.map(rr).join("")}</div>`):""}
  ${A.length?part("Being made",`${A.length} on the way`,`<div class="vrs">${A.map(mkRow).join("")}</div>`):""}
- ${SH.length?`<section><h2>Your Shorts<small>swipe through all ${SH.length}</small></h2>${vxStage(SH)}</section>`:""}
- ${TOP.length===3?`<section><h2>Your three biggest</h2><div class="vx-pod vx-r">${[1,0,2].map(i=>{const r=TOP[i],c=["#ffc46b","#cfd8e8","#ff9a62"][i];return`<div class="vx-win" data-yt="${r.yt}" style="--cc:${c}"><i style="${vxBg(r.yt,1)}"><em>${i+1}</em></i><b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b><s>${esc(r.title)}</s></div>`}).join("")}</div></section>`:""}
+ ${SH.length?`<section class="s-stage"><h2>Your Shorts<small>swipe through all ${SH.length}</small></h2>${vxStage(SH)}</section><section class="s-wall"><h2>All of them<small>newest first, tap to watch</small></h2><div class="vx-wall">${SH.map((r,i)=>{const n=TOP.findIndex(t=>t.yt===r.yt);return`<div class="vx-tile vx-r${n>=0?" top":""}" data-yt="${r.yt}" style="transition-delay:${(i%8)*40}ms${n>=0?`;--cc:${["#ffc46b","#cfd8e8","#ff9a62"][n]}`:""}"><i style="${vxBg(r.yt)}">${n>=0?`<em>${n+1}</em>`:""}<b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b></i><h3>${esc(r.title)}</h3></div>`}).join("")}</div></section>`:""}
+ ${TOP.length===3?`<section class="s-pod"><h2>Your three biggest</h2><div class="vx-pod vx-r">${[1,0,2].map(i=>{const r=TOP[i],c=["#ffc46b","#cfd8e8","#ff9a62"][i];return`<div class="vx-win" data-yt="${r.yt}" style="--cc:${c}"><i style="${vxBg(r.yt,1)}"><em>${i+1}</em></i><b data-lv="${r.yt}" data-b="${r.views}">${f(r.views)}</b><s>${esc(r.title)}</s></div>`}).join("")}</div></section>`:""}
  ${WT?`<div class="c vr wts" data-go="Stories" style="--cc:#ffc46b;margin-top:30px"><div class="vrt"><h3>The next stories</h3><p>See them in Stories</p></div><div class="vre"><b>Open</b></div></div>`:""}
  ${NX.length?part("Up next","stories with my GO",`<div class="vrs">${NX.map(x=>row({yt:x.yt,t:x.t,p:esc((x.next||"").split(",")[0]),e:"<b>GO</b>",cc:"#54e0a4"})).join("")}</div>`):""}
- ${KP.length?part("Previews kept","no 4K",`<div class="vx-strip vx-r">${KP.map(m=>vxMini(m.t,m.yt,"#"+esc(m.no),m.no)).join("")}</div>`):""}
- ${HD.length?part("On hold","not being made now",`<div class="vx-strip vx-r" style="opacity:.75">${HD.map(([n,t,y,st])=>vxMini(t,y,esc(st),n)).join("")}</div>`):""}
+ ${KP.length?`<div class="s-kept">${part("Previews kept","no 4K",`<div class="vx-strip vx-r">${KP.map(m=>vxMini(m.t,m.yt,"#"+esc(m.no),m.no)).join("")}</div>`)}</div>`:""}
+ ${HD.length?`<div class="s-hold">${part("On hold","not being made now",`<div class="vx-strip vx-r" style="opacity:.75">${HD.map(([n,t,y,st])=>vxMini(t,y,esc(st),n)).join("")}</div>`)}</div>`:""}
  ${OPEN?`<p class="frt">First free time to post: <b>${dayT(OPEN.at)}</b></p>`:""}</div>`;vxRail(SH);vxShow();if(keepY)document.scrollingElement.scrollTop=keepY;if(window.pmHead)pmHead()};paint();READYP=paint;setInterval(paint,6e4)},
 
 ready(){let L=[];const st=r=>r.hold?["Waiting for your word","#a98bff"]:r.unlisted?["Uploaded","#54e0a4"]:["Upload is next","#ffc46b"],late=r=>r.at&&Date.now()-new Date(r.at)>9e5;
